@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tier list Miss France 2027</title>
-<meta name="claude:search" content="Une tier list interactive pour classer les 31 candidates régionales de Miss France 2027 entre amis pendant la soirée. On glisse chaque écharpe dans une rangée S, A, B, C ou D, ou on touche une carte puis une rangée sur mobile. Style tricolore, bleu profond et rouge, cartes en forme d'écharpe. Classement façon tier maker, avec copie du résultat en texte.">
+<meta name="claude:search" content="Une tier list interactive pour classer les 31 candidates régionales de Miss France 2027 entre amis pendant la soirée. On peut ajouter la photo de chaque candidate depuis son appareil. On glisse chaque écharpe dans une rangée S, A, B, C ou D, ou on touche une carte puis une rangée sur mobile. Style tricolore, bleu profond et rouge, cartes en forme d'écharpe. Classement façon tier maker, avec copie du résultat en texte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -26,8 +26,8 @@ button:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:3px solid v
 .tiers{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
 .row{display:grid;grid-template-columns:clamp(70px,14vw,120px) minmax(0,1fr);border-top:1.5px solid var(--line)}
 .row:first-child{border-top:0}
-.lab{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font:800 clamp(20px,4vw,30px)/1 "Playfair Display",serif;color:#fff;outline:0}
-.lab small{display:block;font:500 12px/1.2 "DM Sans",sans-serif;margin-top:4px;opacity:.9}
+.lab{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;font:800 clamp(20px,4vw,30px)/1 "Playfair Display",serif;color:#fff;outline:0}
+.lab small{display:block;max-width:100%;overflow-wrap:anywhere;hyphens:auto;font:500 12px/1.2 "DM Sans",sans-serif;margin-top:4px;opacity:.9}
 .drop{display:flex;flex-wrap:wrap;gap:8px;padding:10px;min-height:76px;align-content:flex-start;background:var(--soft);transition:background .15s}
 .drop.over,.drop.target{background:light-dark(#dfe6fb,#22346e)}
 .pool{margin-top:20px}
@@ -35,20 +35,24 @@ button:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:3px solid v
 .pool .drop{border:1.5px dashed var(--line);border-radius:14px;background:transparent;min-height:120px}
 .chip{position:relative;display:flex;flex-direction:column;justify-content:center;width:150px;min-height:56px;padding:6px 12px 6px 18px;border-radius:8px;background:var(--card);border:1px solid var(--line);cursor:grab;user-select:none;touch-action:manipulation;box-shadow:0 1px 2px #0001}
 .chip::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;border-radius:8px 0 0 8px;background:linear-gradient(var(--blue) 0 33%,#fff 33% 66%,var(--red) 66%)}
+.chip{flex-direction:row;align-items:center;gap:8px;width:190px}
+.chip .tx{display:flex;flex-direction:column;flex:1}
+.ph{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px dashed var(--line);background:var(--soft) center/cover no-repeat;padding:0;min-height:0;font-size:11px;line-height:1.1;color:var(--ink);opacity:.85}
+.ph.has{border:2px solid var(--red);opacity:1;color:transparent}
 .chip b{font-size:14px;line-height:1.2}
 .chip span{font-size:13px;opacity:.75;line-height:1.25}
 .chip.sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
 .chip.drag{opacity:.4}
 .foot{margin-top:22px;font-size:13px;opacity:.7}
 .foot a{color:inherit}
-@media(max-width:600px){.chip{width:calc(50% - 4px)}}
+@media(max-width:600px){.chip{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header><div>
 <h1>Tier list Miss France 2027</h1>
-<p>Les 31 Miss régionales en lice ce soir au Futuroscope. Glissez chaque écharpe dans une rangée, ou touchez une carte puis une rangée. Cliquez sur une lettre pour renommer la rangée.</p>
+<p>Les 31 Miss régionales en lice ce soir au Futuroscope. Glissez chaque écharpe dans une rangée, ou touchez une carte puis une rangée. Touchez « Photo » sur une carte pour y mettre sa photo depuis votre téléphone, et une lettre pour renommer la rangée.</p>
 </div></header>
 <main>
 <div class="bar">
@@ -62,7 +66,7 @@ button:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:3px solid v
 <h2>À classer</h2>
 <div class="drop" id="pool" data-t="pool" tabindex="0" aria-label="Candidates à classer"></div>
 </section>
-<p class="foot">Liste des candidates d'après <a href="https://www.cnews.fr/beaute/2026-12-11/miss-france-2027-voici-les-31-candidates-regionales-1925646">CNews</a> et Yahoo Actualités. Le classement reste dans votre navigateur.</p>
+<p class="foot">Liste des candidates d'après <a href="https://www.cnews.fr/beaute/2026-12-11/miss-france-2027-voici-les-31-candidates-regionales-1925646">CNews</a> et Yahoo Actualités. Le classement et les photos restent sur votre appareil : chacun fait le sien sur son téléphone.</p>
 </main>
 <script>
 {
@@ -76,8 +80,12 @@ try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!st||!st.rows||!st.rows.pool)st=fresh();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const tiers=document.getElementById("tiers"),pool=document.getElementById("pool"),msg=document.getElementById("msg");
-let sel=null,dragId=null;
-const chip=i=>`<div class="chip" draggable="true" tabindex="0" data-i="${i}"><b>${esc(C[i][1])}</b><span>${esc(C[i][0])}</span></div>`;
+let sel=null,dragId=null,P={};
+try{P=JSON.parse(localStorage.getItem(KEY+"-ph"))||{}}catch(e){}
+const fi=document.createElement("input");fi.type="file";fi.accept="image/*";fi.hidden=true;document.body.append(fi);let pid=null;
+document.addEventListener("click",e=>{const b=e.target.closest(".ph");if(!b)return;e.stopPropagation();pid=+b.dataset.p;fi.value="";fi.click()},true);
+fi.onchange=()=>{const f=fi.files[0];if(!f||pid===null)return;const img=new Image();img.onload=()=>{const z=160,c=document.createElement("canvas");c.width=c.height=z;const m=Math.min(img.width,img.height);c.getContext("2d").drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,z,z);P[pid]=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(img.src);try{localStorage.setItem(KEY+"-ph",JSON.stringify(P))}catch(e){msg.textContent="Plus de place pour les photos sur cet appareil."}render()};img.src=URL.createObjectURL(f)};
+const chip=i=>`<div class="chip" draggable="true" tabindex="0" data-i="${i}"><button class="ph${P[i]?" has":""}" data-p="${i}" aria-label="Photo de ${esc(C[i][1])}"${P[i]?` style="background-image:url(${P[i]})"`:""}>Photo</button><div class="tx"><b>${esc(C[i][1])}</b><span>${esc(C[i][0])}</span></div></div>`;
 function render(){
   tiers.innerHTML=T.map((t,k)=>`<div class="row"><div class="lab" style="background:${t[2]}" contenteditable="false" data-k="${k}" tabindex="0" title="Renommer">${t[0]}<small>${esc(st.names[k]||t[1])}</small></div><div class="drop" data-t="${t[0]}" tabindex="0" aria-label="Rangée ${t[0]}">${st.rows[t[0]].map(chip).join("")}</div></div>`).join("");
   pool.innerHTML=st.rows.pool.map(chip).join("");
