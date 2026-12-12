@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tier list Miss France 2027</title>
+<meta name="claude:search" content="Une tier list interactive pour classer les 31 candidates régionales de Miss France 2027 entre amis pendant la soirée. On glisse chaque écharpe dans une rangée S, A, B, C ou D, ou on touche une carte puis une rangée sur mobile. Style tricolore, bleu profond et rouge, cartes en forme d'écharpe. Classement façon tier maker, avec copie du résultat en texte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1430);--ink:light-dark(#0c1a3d,#eef1fa);--blue:#12307a;--red:#e4002b;--soft:light-dark(#eef1f8,#14224a);--line:light-dark(#d5dbea,#26366a);--card:light-dark(#ffffff,#1b2b5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--blue);color:#fff;padding:22px 16px 18px;border-bottom:6px solid var(--red)}
+header div,main{max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,6vw,52px)/1.05 "Playfair Display",Georgia,serif;margin:0 0 6px}
+header p{margin:0;opacity:.9;max-width:68ch}
+main{padding:18px 16px 40px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;align-items:center}
+button{font:500 15px "DM Sans",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--blue);background:var(--card);color:var(--ink);cursor:pointer}
+:root[data-theme=dark] button,:root:not([data-theme=light]) button{border-color:light-dark(var(--blue),#5d7ad0)}
+button.main{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#msg{font-size:14px;opacity:.8}
+.tiers{border:1.5px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:clamp(70px,14vw,120px) minmax(0,1fr);border-top:1.5px solid var(--line)}
+.row:first-child{border-top:0}
+.lab{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;font:800 clamp(20px,4vw,30px)/1 "Playfair Display",serif;color:#fff;outline:0}
+.lab small{display:block;font:500 12px/1.2 "DM Sans",sans-serif;margin-top:4px;opacity:.9}
+.drop{display:flex;flex-wrap:wrap;gap:8px;padding:10px;min-height:76px;align-content:flex-start;background:var(--soft);transition:background .15s}
+.drop.over,.drop.target{background:light-dark(#dfe6fb,#22346e)}
+.pool{margin-top:20px}
+.pool h2{font:600 22px/1.2 "Playfair Display",serif;margin:0 0 8px}
+.pool .drop{border:1.5px dashed var(--line);border-radius:14px;background:transparent;min-height:120px}
+.chip{position:relative;display:flex;flex-direction:column;justify-content:center;width:150px;min-height:56px;padding:6px 12px 6px 18px;border-radius:8px;background:var(--card);border:1px solid var(--line);cursor:grab;user-select:none;touch-action:manipulation;box-shadow:0 1px 2px #0001}
+.chip::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;border-radius:8px 0 0 8px;background:linear-gradient(var(--blue) 0 33%,#fff 33% 66%,var(--red) 66%)}
+.chip b{font-size:14px;line-height:1.2}
+.chip span{font-size:13px;opacity:.75;line-height:1.25}
+.chip.sel{border-color:var(--red);box-shadow:0 0 0 3px var(--red)}
+.chip.drag{opacity:.4}
+.foot{margin-top:22px;font-size:13px;opacity:.7}
+.foot a{color:inherit}
+@media(max-width:600px){.chip{width:calc(50% - 4px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div>
+<h1>Tier list Miss France 2027</h1>
+<p>Les 31 Miss régionales en lice ce soir au Futuroscope. Glissez chaque écharpe dans une rangée, ou touchez une carte puis une rangée. Cliquez sur une lettre pour renommer la rangée.</p>
+</div></header>
+<main>
+<div class="bar">
+<button class="main" id="copy">Copier le classement</button>
+<button id="shuffle">Mélanger</button>
+<button id="reset">Tout remettre</button>
+<span id="msg" role="status"></span>
+</div>
+<div class="tiers" id="tiers"></div>
+<section class="pool">
+<h2>À classer</h2>
+<div class="drop" id="pool" data-t="pool" tabindex="0" aria-label="Candidates à classer"></div>
+</section>
+<p class="foot">Liste des candidates d'après <a href="https://www.cnews.fr/beaute/2026-12-11/miss-france-2027-voici-les-31-candidates-regionales-1925646">CNews</a> et Yahoo Actualités. Le classement reste dans votre navigateur.</p>
+</main>
+<script>
+{
+const C=[["Alsace","Chiara Blazevic"],["Aquitaine","Solène Videau"],["Auvergne","Lina Berthelier"],["Bourgogne","Ilona Perrot"],["Bretagne","Margot Ferré-Bernard"],["Centre-Val de Loire","Justine Bourrelier"],["Champagne-Ardenne","Céline Leduc"],["Corse","Satine Nomary"],["Côte d'Azur","May Haoues"],["Franche-Comté","Emma Ninot"],["Guadeloupe","Julia Désirée"],["Guyane","Sandra Justine"],["Île-de-France","Camilla Alash"],["Languedoc","Candice Gauch"],["Limousin","Élise Escuriol"],["Lorraine","Léane Froment"],["Martinique","Maureen-Alycia Lucéa-Merlin"],["Mayotte","Emma Saïd Issouf"],["Midi-Pyrénées","Carla Rachail"],["Nord-Pas-de-Calais","Shana Mendes"],["Normandie","Pauline Gourlez"],["Nouvelle-Calédonie","Lana Prost"],["Pays de la Loire","Maëlle Hamon"],["Picardie","Marie Villez"],["Poitou-Charentes","Mandy Goudal"],["Provence","Ophélie Vitalbo"],["La Réunion","Laetitia Roguet"],["Rhône-Alpes","Julia Grid-Costantino"],["Roussillon","Juliette Gauthier"],["Saint-Martin et Saint-Barthélemy","Naïla Parotte"],["Tahiti","Leia Diard"]];
+const T=[["S","Couronne assurée","#e4002b"],["A","Top 5","#f0612a"],["B","Top 15","#12307a"],["C","Belle prestation","#3d63c9"],["D","On l'aime quand même","#6b7491"]];
+const KEY="tl-mf2027";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st;
+const fresh=()=>({names:T.map(t=>t[1]),rows:Object.fromEntries([...T.map(t=>[t[0],[]]),["pool",C.map((_,i)=>i)]])});
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!st.rows||!st.rows.pool)st=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const tiers=document.getElementById("tiers"),pool=document.getElementById("pool"),msg=document.getElementById("msg");
+let sel=null,dragId=null;
+const chip=i=>`<div class="chip" draggable="true" tabindex="0" data-i="${i}"><b>${esc(C[i][1])}</b><span>${esc(C[i][0])}</span></div>`;
+function render(){
+  tiers.innerHTML=T.map((t,k)=>`<div class="row"><div class="lab" style="background:${t[2]}" contenteditable="false" data-k="${k}" tabindex="0" title="Renommer">${t[0]}<small>${esc(st.names[k]||t[1])}</small></div><div class="drop" data-t="${t[0]}" tabindex="0" aria-label="Rangée ${t[0]}">${st.rows[t[0]].map(chip).join("")}</div></div>`).join("");
+  pool.innerHTML=st.rows.pool.map(chip).join("");
+  if(sel!==null){const e=document.querySelector(`.chip[data-i="${sel}"]`);e&&e.classList.add("sel");document.querySelectorAll(".drop").forEach(d=>d.classList.add("target"))}
+}
+function move(i,to,before){
+  for(const k in st.rows)st.rows[k]=st.rows[k].filter(x=>x!==i);
+  const r=st.rows[to];const p=before==null?-1:r.indexOf(before);
+  p<0?r.push(i):r.splice(p,0,i);
+  sel=null;save();render();
+}
+document.addEventListener("dragstart",e=>{const c=e.target.closest(".chip");if(!c)return;dragId=+c.dataset.i;c.classList.add("drag");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",c.dataset.i)}catch(_){}});
+document.addEventListener("dragend",()=>{dragId=null;document.querySelectorAll(".over,.drag").forEach(x=>x.classList.remove("over","drag"))});
+document.addEventListener("dragover",e=>{const d=e.target.closest(".drop");if(!d||dragId===null)return;e.preventDefault();document.querySelectorAll(".over").forEach(x=>x!==d&&x.classList.remove("over"));d.classList.add("over")});
+document.addEventListener("drop",e=>{const d=e.target.closest(".drop");if(!d||dragId===null)return;e.preventDefault();const b=e.target.closest(".chip");move(dragId,d.dataset.t,b&&+b.dataset.i!==dragId?+b.dataset.i:null)});
+function activate(t){
+  const c=t.closest(".chip"),d=t.closest(".drop"),l=t.closest(".lab");
+  if(l){const k=+l.dataset.k;rename(l,k);return}
+  if(c&&sel===null){sel=+c.dataset.i;render();return}
+  if(c&&sel===+c.dataset.i){sel=null;render();return}
+  if(sel!==null&&d){move(sel,d.dataset.t,c?+c.dataset.i:null);return}
+  if(c){sel=+c.dataset.i;render()}
+}
+document.addEventListener("click",e=>{if(e.target.closest("button")||e.target.closest("a")||e.target.closest("small[contenteditable=true]"))return;activate(e.target)});
+document.addEventListener("keydown",e=>{
+  if(e.target.isContentEditable){if(e.key==="Enter"){e.preventDefault();e.target.blur()}return}
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches(".chip,.drop,.lab")){e.preventDefault();activate(e.target)}
+  if(e.key==="Escape"&&sel!==null){sel=null;render()}
+  if(sel!==null&&/^[1-5]$/.test(e.key))move(sel,T[e.key-1][0]);
+  if(sel!==null&&e.key==="0")move(sel,"pool");
+});
+function rename(l,k){
+  const s=l.querySelector("small");if(s.isContentEditable)return;
+  s.contentEditable="true";s.focus();
+  const r=document.createRange();r.selectNodeContents(s);const g=getSelection();g.removeAllRanges();g.addRange(r);
+  s.addEventListener("blur",()=>{st.names[k]=s.textContent.trim().slice(0,40)||T[k][1];save();render()},{once:true});
+}
+document.getElementById("reset").onclick=()=>{st=fresh();sel=null;save();render();msg.textContent="Tout est revenu dans « À classer »."};
+document.getElementById("shuffle").onclick=()=>{const p=st.rows.pool;for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}save();render()};
+document.getElementById("copy").onclick=async()=>{
+  const txt="Ma tier list Miss France 2027\n\n"+T.map((t,k)=>`${t[0]} – ${st.names[k]} : ${st.rows[t[0]].map(i=>`${C[i][1]} (${C[i][0]})`).join(", ")||"—"}`).join("\n");
+  try{await navigator.clipboard.writeText(txt);msg.textContent="Classement copié, à coller dans le groupe !"}catch(e){msg.textContent="Copie refusée par le navigateur."}
+};
+render();
+}
+</script>
+</body>
+</html>
