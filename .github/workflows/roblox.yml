@@ -1,0 +1,29 @@
+name: Jeu Roblox
+
+on:
+  push:
+    paths: ["jeu-roblox/**", ".github/workflows/roblox.yml"]
+  pull_request:
+    paths: ["jeu-roblox/**", ".github/workflows/roblox.yml"]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jeu-roblox
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Rokit et les outils
+        run: |
+          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+          "$HOME/.rokit/bin/rokit" install --no-trust-check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Formatage (StyLua)
+        run: stylua --check src
+      - name: Analyse (Selene)
+        run: selene src
+      - name: Construction (Rojo)
+        run: rojo build -o jeu.rbxl
