@@ -1,16 +1,21 @@
 --!strict
--- Sauvegarde des joueurs (DataStore). Les autres services lisent et modifient
--- les données avec DataService:Get(player) puis les fonctions dédiées.
+-- Sauvegarde des joueurs (DataStore). Les autres services lisent les données
+-- avec DataService:Get(player) et les modifient avec les fonctions ci-dessous,
+-- qui mettent aussi à jour les attributs que le client affiche.
 
 local DataStoreService = game:GetService("DataStoreService")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local RunService = game:GetService("RunService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 
 export type PlayerData = {
 	Money: number,
+	Creatures: { string }, -- noms des créatures dans l'enclos, dans l'ordre des places
+	Slots: number,
+	NetLevel: number,
+	Zones: number, -- nombre de zones débloquées (1 = seulement la première)
+	Captured: number, -- total de captures (statistique)
 }
 
 local AUTOSAVE_INTERVAL = 120
@@ -18,16 +23,25 @@ local MAX_ATTEMPTS = 3
 
 local DataService = {}
 
+-- Se déclenche avec (player, data) quand la sauvegarde d'un joueur est chargée.
+local loadedEvent = Instance.new("BindableEvent")
+DataService.Loaded = loadedEvent.Event
+
 local store: DataStore? = nil
 local sessions: { [Player]: PlayerData } = {}
 
 local function defaultData(): PlayerData
 	return {
-		Money = Config.StartingMoney,
+		Money = Config.Economy.StartingMoney,
+		Creatures = {},
+		Slots = Config.Economy.StartingSlots,
+		NetLevel = 1,
+		Zones = 1,
+		Captured = 0,
 	}
 end
 
--- Ajoute les champs qui manquent dans une vieille sauvegarde.
+-- Garde les champs connus d'une vieille sauvegarde et complète ceux qui manquent.
 local function reconcile(saved: any): PlayerData
 	local data = defaultData()
 	if type(saved) == "table" then
@@ -37,10 +51,18 @@ local function reconcile(saved: any): PlayerData
 			end
 		end
 	end
+	-- Retire les créatures qui n'existent plus dans la config.
+	local valid = {}
+	for _, name in data.Creatures do
+		if Config.Creatures[name] then
+			table.insert(valid, name)
+		end
+	end
+	data.Creatures = valid
 	return data
 end
 
-local function withRetries<T>(label: string, fn: () -> T): (boolean, T?)
+local function withRetries(label: string, fn: () -> any): (boolean, any)
 	for attempt = 1, MAX_ATTEMPTS do
 		local ok, result = pcall(fn)
 		if ok then
@@ -52,8 +74,21 @@ local function withRetries<T>(label: string, fn: () -> T): (boolean, T?)
 	return false, nil
 end
 
-local function syncAttributes(player: Player, data: PlayerData)
+function DataService:Sync(player: Player)
+	local data = sessions[player]
+	if not data then
+		return
+	end
+	local income = 0
+	for _, name in data.Creatures do
+		income += Config.IncomeOf(name)
+	end
 	player:SetAttribute("Money", data.Money)
+	player:SetAttribute("Income", income)
+	player:SetAttribute("Slots", data.Slots)
+	player:SetAttribute("Used", #data.Creatures)
+	player:SetAttribute("NetLevel", data.NetLevel)
+	player:SetAttribute("Zones", data.Zones)
 end
 
 local function load(player: Player)
@@ -72,7 +107,8 @@ local function load(player: Player)
 		return
 	end
 	sessions[player] = data
-	syncAttributes(player, data)
+	DataService:Sync(player)
+	loadedEvent:Fire(player, data)
 end
 
 local function save(player: Player)
@@ -90,13 +126,14 @@ function DataService:Get(player: Player): PlayerData?
 	return sessions[player]
 end
 
+-- Ajoute (ou retire, si amount < 0) de l'argent. Refuse si le joueur n'en a pas assez.
 function DataService:AddMoney(player: Player, amount: number): boolean
 	local data = sessions[player]
 	if not data or data.Money + amount < 0 then
 		return false
 	end
 	data.Money += amount
-	syncAttributes(player, data)
+	player:SetAttribute("Money", data.Money)
 	return true
 end
 
@@ -124,7 +161,7 @@ function DataService:Start()
 	end)
 
 	game:BindToClose(function()
-		if RunService:IsStudio() and not store then
+		if not store then
 			return
 		end
 		local pending = 0

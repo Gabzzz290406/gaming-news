@@ -1,0 +1,391 @@
+--!strict
+-- Construit le modèle 3D d'une créature avec des pièces Roblox, à partir de sa
+-- fiche dans Config.Creatures. Le pivot du modèle est au sol, sous la créature,
+-- et la créature regarde vers -Z (l'avant d'un CFrame).
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Config)
+
+local CreatureModel = {}
+
+local function newPart(model: Model, name: string, shape: Enum.PartType, size: Vector3, color: Color3): Part
+	local part = Instance.new("Part")
+	part.Name = name
+	part.Shape = shape
+	part.Size = size
+	part.Color = color
+	part.Material = Enum.Material.SmoothPlastic
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	part.Anchored = true
+	part.CanCollide = false
+	part.CanTouch = false
+	part.CastShadow = true
+	part.Parent = model
+	return part
+end
+
+-- Place une pièce à une position relative au centre du corps.
+local function at(part: BasePart, body: BasePart, offset: CFrame)
+	part.CFrame = body.CFrame * offset
+end
+
+local function addEyes(
+	model: Model,
+	body: BasePart,
+	front: number,
+	height: number,
+	spread: number,
+	size: number
+)
+	for _, side in { -1, 1 } do
+		local eye = newPart(model, "Eye", Enum.PartType.Ball, Vector3.one * size, Color3.new(1, 1, 1))
+		at(eye, body, CFrame.new(side * spread, height, -front))
+		local pupil =
+			newPart(model, "Pupil", Enum.PartType.Ball, Vector3.one * size * 0.55, Color3.fromRGB(25, 25, 35))
+		at(pupil, body, CFrame.new(side * spread, height, -front - size * 0.3))
+		local shine =
+			newPart(model, "Shine", Enum.PartType.Ball, Vector3.one * size * 0.2, Color3.new(1, 1, 1))
+		shine.Material = Enum.Material.Neon
+		at(shine, body, CFrame.new(side * spread + size * 0.12, height + size * 0.15, -front - size * 0.45))
+	end
+end
+
+local builders: { [string]: (Model, BasePart, any, Vector3) -> () } = {}
+
+builders.Ears = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local ear = newPart(
+			model,
+			"Ear",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.22, s.Y * 0.4, s.X * 0.12),
+			def.Body
+		)
+		at(
+			ear,
+			body,
+			CFrame.new(side * s.X * 0.25, s.Y * 0.55, -s.Z * 0.25) * CFrame.Angles(0, 0, side * -0.35)
+		)
+		local tip = newPart(
+			model,
+			"EarTip",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.12, s.Y * 0.18, s.X * 0.13),
+			def.Accent
+		)
+		at(tip, ear, CFrame.new(0, s.Y * 0.14, 0))
+	end
+end
+
+builders.Horns = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local horn = newPart(
+			model,
+			"Horn",
+			Enum.PartType.Cylinder,
+			Vector3.new(s.Y * 0.4, s.X * 0.12, s.X * 0.12),
+			def.Accent
+		)
+		at(
+			horn,
+			body,
+			CFrame.new(side * s.X * 0.22, s.Y * 0.5, -s.Z * 0.15)
+				* CFrame.Angles(0, 0, math.rad(90 - side * 25))
+		)
+	end
+end
+
+builders.Antlers = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local base = newPart(
+			model,
+			"Antler",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.08, s.Y * 0.8, s.X * 0.08),
+			def.Accent
+		)
+		base.Material = Enum.Material.Glass
+		base.Transparency = 0.15
+		at(
+			base,
+			body,
+			CFrame.new(side * s.X * 0.2, s.Y * 0.85, -s.Z * 0.3) * CFrame.Angles(0, 0, side * -0.4)
+		)
+		for i = 1, 2 do
+			local branch = newPart(
+				model,
+				"Antler",
+				Enum.PartType.Block,
+				Vector3.new(s.X * 0.07, s.Y * 0.4, s.X * 0.07),
+				def.Accent
+			)
+			branch.Material = Enum.Material.Glass
+			branch.Transparency = 0.15
+			at(
+				branch,
+				base,
+				CFrame.new(side * s.X * 0.1, s.Y * (0.1 * i), 0) * CFrame.Angles(0, 0, side * -0.9)
+			)
+		end
+	end
+end
+
+builders.Leaves = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for i = 1, 3 do
+		local angle = (i - 2) * 0.6
+		local leaf = newPart(
+			model,
+			"Leaf",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.35, s.Y * 0.08, s.X * 0.18),
+			def.Accent
+		)
+		leaf.Material = Enum.Material.Grass
+		at(leaf, body, CFrame.Angles(0, angle, 0) * CFrame.new(0, s.Y * 0.5, 0) * CFrame.Angles(0, 0, 0.5))
+	end
+end
+
+builders.Petals = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for i = 1, 6 do
+		local angle = i * math.pi / 3
+		local petal = newPart(
+			model,
+			"Petal",
+			Enum.PartType.Ball,
+			Vector3.new(s.X * 0.45, s.Y * 0.15, s.X * 0.3),
+			def.Accent
+		)
+		at(
+			petal,
+			body,
+			CFrame.new(0, s.Y * 0.35, 0) * CFrame.Angles(0, angle, 0) * CFrame.new(s.X * 0.45, 0, 0)
+		)
+	end
+end
+
+builders.Wings = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local wing = newPart(
+			model,
+			"Wing",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.9, s.Y * 0.06, s.Z * 0.5),
+			def.Accent
+		)
+		wing.Transparency = 0.2
+		at(wing, body, CFrame.new(side * s.X * 0.7, s.Y * 0.25, s.Z * 0.1) * CFrame.Angles(0, 0, side * 0.35))
+	end
+end
+
+builders.Tail = function(model: Model, body: BasePart, def: any, s: Vector3)
+	local tail =
+		newPart(model, "Tail", Enum.PartType.Ball, Vector3.new(s.X * 0.3, s.X * 0.3, s.Z * 0.6), def.Accent)
+	at(tail, body, CFrame.new(0, s.Y * 0.1, s.Z * 0.6) * CFrame.Angles(0.5, 0, 0))
+end
+
+builders.Mane = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for i = 1, 5 do
+		local tuft = newPart(model, "Mane", Enum.PartType.Ball, Vector3.one * s.X * 0.3, def.Accent)
+		tuft.Material = Enum.Material.Neon
+		at(tuft, body, CFrame.new(0, s.Y * 0.5, -s.Z * 0.35 + (i - 1) * s.Z * 0.15))
+	end
+end
+
+builders.Fins = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local fin = newPart(
+			model,
+			"Fin",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.6, s.Y * 0.06, s.Z * 0.25),
+			def.Accent
+		)
+		at(
+			fin,
+			body,
+			CFrame.new(side * s.X * 0.55, -s.Y * 0.1, -s.Z * 0.05) * CFrame.Angles(0, side * 0.3, side * -0.3)
+		)
+	end
+end
+
+builders.Legs = function(model: Model, body: BasePart, def: any, s: Vector3)
+	local legHeight = s.Y * 0.35
+	for _, x in { -1, 1 } do
+		for _, z in { -1, 1 } do
+			local leg = newPart(
+				model,
+				"Leg",
+				Enum.PartType.Block,
+				Vector3.new(s.X * 0.18, legHeight, s.X * 0.18),
+				def.Accent
+			)
+			at(leg, body, CFrame.new(x * s.X * 0.28, -s.Y * 0.8 + legHeight * 0.5, z * s.Z * 0.28))
+		end
+	end
+end
+
+builders.Crystals = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for i = 1, 4 do
+		local crystal = newPart(
+			model,
+			"Crystal",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.15, s.Y * 0.4, s.X * 0.15),
+			def.Accent
+		)
+		crystal.Material = Enum.Material.Neon
+		at(
+			crystal,
+			body,
+			CFrame.new((i - 2.5) * s.X * 0.2, s.Y * 0.45, s.Z * 0.1)
+				* CFrame.Angles(0.3 * (i % 2 - 0.5), 0, 0.4)
+		)
+	end
+end
+
+builders.Antennae = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local stalk = newPart(
+			model,
+			"Antenna",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.06, s.Y * 0.45, s.X * 0.06),
+			def.Body
+		)
+		at(
+			stalk,
+			body,
+			CFrame.new(side * s.X * 0.18, s.Y * 0.65, -s.Z * 0.2) * CFrame.Angles(0, 0, side * -0.3)
+		)
+		local bulb = newPart(model, "AntennaTip", Enum.PartType.Ball, Vector3.one * s.X * 0.16, def.Accent)
+		bulb.Material = Enum.Material.Neon
+		at(bulb, stalk, CFrame.new(0, s.Y * 0.25, 0))
+	end
+end
+
+local function bodySize(def: Config.Creature): Vector3
+	local size: number = def.Size
+	if def.Shape == "Long" then
+		return Vector3.new(size * 0.75, size * 0.7, size * 1.3)
+	elseif def.Shape == "Rock" then
+		return Vector3.new(size, size * 0.8, size)
+	end
+	return Vector3.one * size
+end
+
+-- Hauteur entre le sol et le centre du corps.
+function CreatureModel.BodyHeight(name: string): number
+	local def = Config.Creatures[name]
+	local s = bodySize(def)
+	local hasLegs = table.find(def.Features, "Legs") ~= nil
+	return s.Y * 0.5 + (if hasLegs then s.Y * 0.3 else 0) + (if def.Float then 3 else 0)
+end
+
+function CreatureModel.Build(name: string): Model
+	local def = Config.Creatures[name]
+	assert(def, `Créature inconnue : {name}`)
+	local rarity = Config.Rarities[def.Rarity]
+
+	local model = Instance.new("Model")
+	model.Name = name
+	model:SetAttribute("Creature", name)
+
+	local s = bodySize(def)
+	local shape = if def.Shape == "Rock" then Enum.PartType.Block else Enum.PartType.Ball
+	local body = newPart(model, "Body", shape, s, def.Body)
+	if def.Shape == "Rock" then
+		body.Material = Enum.Material.Slate
+	end
+	body.CFrame = CFrame.new(0, CreatureModel.BodyHeight(name), 0)
+	model.PrimaryPart = body
+
+	addEyes(model, body, s.Z * 0.45, s.Y * 0.12, s.X * 0.2, math.max(s.X * 0.24, 0.5))
+
+	for _, feature in def.Features do
+		local builder = builders[feature]
+		if builder then
+			builder(model, body, def, s)
+		else
+			warn(`[CreatureModel] Morceau inconnu "{feature}" pour {name}`)
+		end
+	end
+
+	if def.Glow or rarity.Order >= 4 then
+		local light = Instance.new("PointLight")
+		light.Color = def.Accent
+		light.Range = 10 + rarity.Order * 2
+		light.Brightness = 1.5
+		light.Parent = body
+	end
+
+	if rarity.Order >= 5 then
+		local sparkles = Instance.new("ParticleEmitter")
+		sparkles.Texture = "rbxasset://textures/particles/sparkles_main.dds"
+		sparkles.Color = ColorSequence.new(rarity.Color, def.Accent)
+		sparkles.Size = NumberSequence.new(0.4, 0)
+		sparkles.Lifetime = NumberRange.new(0.8, 1.4)
+		sparkles.Rate = 12
+		sparkles.Speed = NumberRange.new(1, 3)
+		sparkles.SpreadAngle = Vector2.new(180, 180)
+		sparkles.Parent = body
+	end
+
+	-- Seul le corps est ancré : les autres pièces y sont soudées. Déplacer la
+	-- créature ne réplique alors qu'une seule pièce.
+	for _, child in model:GetChildren() do
+		if child:IsA("BasePart") and child ~= body then
+			child.Anchored = false
+			child.Massless = true
+			local weld = Instance.new("WeldConstraint")
+			weld.Part0 = body
+			weld.Part1 = child
+			weld.Parent = child
+		end
+	end
+
+	model.WorldPivot = CFrame.new()
+	return model
+end
+
+-- Étiquette au-dessus d'une créature : nom, rareté, et une ligne libre.
+function CreatureModel.AddLabel(model: Model, extra: string?)
+	local name = model:GetAttribute("Creature") :: string
+	local def = Config.Creatures[name]
+	local rarity = Config.Rarities[def.Rarity]
+	local body = model.PrimaryPart :: BasePart
+
+	local gui = Instance.new("BillboardGui")
+	gui.Name = "Label"
+	gui.Size = UDim2.fromOffset(160, if extra then 54 else 38)
+	gui.StudsOffsetWorldSpace = Vector3.new(0, body.Size.Y * 0.5 + 2.2, 0)
+	gui.MaxDistance = 70
+	gui.AlwaysOnTop = false
+	gui.Parent = body
+
+	local layout = Instance.new("UIListLayout")
+	layout.HorizontalAlignment = Enum.HorizontalAlignment.Center
+	layout.Parent = gui
+
+	local function line(text: string, color: Color3, height: number)
+		local label = Instance.new("TextLabel")
+		label.BackgroundTransparency = 1
+		label.Size = UDim2.new(1, 0, 0, height)
+		label.Font = Enum.Font.FredokaOne
+		label.TextScaled = true
+		label.TextColor3 = color
+		label.TextStrokeTransparency = 0.3
+		label.Text = text
+		label.Parent = gui
+		return label
+	end
+
+	line(name, Color3.new(1, 1, 1), 20)
+	line(def.Rarity, rarity.Color, 16)
+	if extra then
+		line(extra, Color3.fromRGB(120, 230, 120), 16).Name = "Extra"
+	end
+end
+
+return CreatureModel
