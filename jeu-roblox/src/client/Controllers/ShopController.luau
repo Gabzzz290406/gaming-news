@@ -83,14 +83,14 @@ function ShopController:Start()
 		frame.Parent = panel
 		corner(frame, 10)
 
-		local title = text(frame, "", UDim2.new(0.6, 0, 0.45, 0), UDim2.new(0.04, 0, 0.08, 0))
-		local info = text(frame, "", UDim2.new(0.6, 0, 0.35, 0), UDim2.new(0.04, 0, 0.55, 0))
+		local title = text(frame, "", UDim2.fromScale(0.6, 0.45), UDim2.fromScale(0.04, 0.08))
+		local info = text(frame, "", UDim2.fromScale(0.6, 0.35), UDim2.fromScale(0.04, 0.55))
 		info.TextColor3 = Color3.fromRGB(190, 190, 210)
 
 		local button = Instance.new("TextButton")
 		button.AnchorPoint = Vector2.new(1, 0.5)
-		button.Position = UDim2.new(0.97, 0, 0.5, 0)
-		button.Size = UDim2.new(0.33, 0, 0.7, 0)
+		button.Position = UDim2.fromScale(0.97, 0.5)
+		button.Size = UDim2.fromScale(0.33, 0.7)
 		button.BackgroundColor3 = Color3.fromRGB(90, 200, 110)
 		button.Font = Enum.Font.FredokaOne
 		button.TextScaled = true
