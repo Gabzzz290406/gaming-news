@@ -12,7 +12,17 @@ local CreatureModel = {}
 local function newPart(model: Model, name: string, shape: Enum.PartType, size: Vector3, color: Color3): Part
 	local part = Instance.new("Part")
 	part.Name = name
-	part.Shape = shape
+	local stretched = shape == Enum.PartType.Ball and (size.X ~= size.Y or size.Y ~= size.Z)
+	if stretched then
+		-- Une pièce Ball est toujours une sphère parfaite : pour une forme ovale,
+		-- on prend un bloc et on lui met un maillage sphère qui suit sa taille.
+		part.Shape = Enum.PartType.Block
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = part
+	else
+		part.Shape = shape
+	end
 	part.Size = size
 	part.Color = color
 	part.Material = Enum.Material.SmoothPlastic
@@ -294,7 +304,7 @@ builders.MantaFins = function(model: Model, body: BasePart, def: any, s: Vector3
 		at(
 			outer,
 			inner,
-			CFrame.new(side * s.X * 0.7, s.Y * 0.04, s.Z * 0.12) * CFrame.Angles(0, side * 0.5, side * -0.15)
+			CFrame.new(side * s.X * 0.55, s.Y * 0.02, s.Z * 0.08) * CFrame.Angles(0, side * 0.45, side * -0.1)
 		)
 		local edge = newPart(
 			model,
@@ -304,7 +314,7 @@ builders.MantaFins = function(model: Model, body: BasePart, def: any, s: Vector3
 			def.Accent
 		)
 		edge.Material = Enum.Material.Neon
-		at(edge, outer, CFrame.new(0, 0, -s.Z * 0.16))
+		at(edge, outer, CFrame.new(side * s.X * 0.05, 0, -s.Z * 0.15))
 	end
 end
 
@@ -378,7 +388,7 @@ builders.CrescentTail = function(model: Model, body: BasePart, def: any, s: Vect
 			Vector3.new(s.X * 0.75, s.Y * 0.07, s.Z * 0.18),
 			def.Body
 		)
-		at(lobe, stalk, CFrame.new(side * s.X * 0.3, 0, s.Z * 0.2) * CFrame.Angles(0, side * -0.6, 0))
+		at(lobe, stalk, CFrame.new(side * s.X * 0.25, 0, s.Z * 0.22) * CFrame.Angles(0, side * -0.55, 0))
 		local tip = newPart(
 			model,
 			"TailTip",
@@ -387,7 +397,7 @@ builders.CrescentTail = function(model: Model, body: BasePart, def: any, s: Vect
 			def.Accent
 		)
 		tip.Material = Enum.Material.Neon
-		at(tip, lobe, CFrame.new(side * s.X * 0.35, 0, 0))
+		at(tip, lobe, CFrame.new(side * s.X * 0.3, 0, 0))
 	end
 end
 

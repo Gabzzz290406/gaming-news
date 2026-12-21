@@ -1,7 +1,7 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 21 files · ~9,902 words
+- 21 files · ~10,024 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `d5b95fd3`
+- Built from commit: `c1fe9911`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
