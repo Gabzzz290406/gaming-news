@@ -2,6 +2,9 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Dragon lunaire en texture studs (demande de gabin)
+- **Décision de gabin** : nos monstres prennent aussi la texture studs. Premier essai sur le dragon lunaire : peau, ventre et ailes en petits carreaux studs (0,3 m, plus petits que sur les murs), couleurs éclaircies pour qu'il se lise la nuit. Cornes, crinière, anneaux et aura inchangés. `DRAGON_STUDS = False` pour revenir aux écailles étoilées.
+
 ## 2026-12-21 : Texture « studs » recréée (demande de gabin, à valider)
 - **Demande de gabin** : reproduire le mur à carreaux qu'on voit dans beaucoup de jeux Roblox récents. D'après le DevForum, c'est la texture de la Baseplate avec la vieille texture « Studs » posée par-dessus en semi-transparence.
 - On l'a refaite nous-mêmes : `tools/make_studs_texture.py` dessine `assets/textures/studs_overlay.png` (un carreau transparent : joints, plot carré au centre, reflet clair en haut et en bas, bords bleutés, ombre douce). La couleur vient de dessous, donc une seule image sert pour toutes les couleurs.

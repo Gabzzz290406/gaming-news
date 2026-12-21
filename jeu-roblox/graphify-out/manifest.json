@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797881338.9704254,
-    "seen": 1797881339.7812483,
-    "ast_hash": "d086cbed4d0f366f9a614d30388db012",
+    "mtime": 1797882329.6614838,
+    "seen": 1797882330.4832616,
+    "ast_hash": "7a716b5b6fd59bea47726439ef500bf1",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797881586.8344374,
-    "seen": 1797881587.4790993,
-    "ast_hash": "1bed8524051b1eb674e277656efdc212",
+    "mtime": 1797882329.662057,
+    "seen": 1797882330.4832606,
+    "ast_hash": "cc637448a06b14e29bf7a0dcf1b0bb5a",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
@@ -180,9 +180,9 @@
     "semantic_hash": ""
   },
   "blender/dragon_lunaire.py": {
-    "mtime": 1797876888.1393514,
-    "seen": 1797876907.7512004,
-    "ast_hash": "a13c137a09b797c73771b6a215d72183",
+    "mtime": 1797882314.7434802,
+    "seen": 1797882330.4832258,
+    "ast_hash": "8b4fb812cd3801d5fdbd1b1557d4c49d",
     "semantic_hash": ""
   },
   "blender/kit_textures.py": {
