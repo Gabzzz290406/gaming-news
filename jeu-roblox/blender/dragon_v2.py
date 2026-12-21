@@ -63,11 +63,11 @@ def flat(name, color, rough=0.4, emit=0.0):
     return m
 
 
-BODY = studs("D2_Corps", (46, 56, 128), tile=0.28, rough=0.5, variation=0.08)
+BODY = studs("D2_Corps", (38, 46, 112), tile=0.28, rough=0.5, variation=0.08)
 PALE = studs("D2_Masque", (228, 234, 250), tile=0.28, rough=0.5, variation=0.05)
 GOLD = studs("D2_Or", (250, 196, 46), tile=0.22, rough=0.35, variation=0.05)
 WINGM = studs("D2_Membrane", (92, 98, 196), tile=0.35, rough=0.55, variation=0.06)
-EYE = flat("D2_Oeil", (120, 235, 255), emit=6)
+EYE = flat("D2_Oeil", (90, 225, 255), emit=2.2)
 PUPIL = flat("D2_Pupille", (10, 20, 40), 0.3)
 MOUTH = flat("D2_Gueule", (110, 26, 60), 0.6)
 TONGUE = flat("D2_Langue", (90, 200, 255), 0.3, emit=0.6)
@@ -279,7 +279,7 @@ body.data.materials.append(PALE)
 # Faces claires : ventre et poitrail, masque du museau, dessous de la mâchoire.
 for p in body.data.polygons:
     c, n = p.center, p.normal
-    belly = n.z < -0.25 and abs(c.x) < 0.95 and 0.9 < c.z < 3.2 and -0.6 < c.y < 3.6
+    belly = n.z < -0.25 and abs(c.x) < 0.7 and 0.9 < c.z < 3.2 and -0.6 < c.y < 3.6
     chest = n.y < -0.45 and abs(c.x) < 0.75 and 1.2 < c.z < 4.6 and c.y < 0.6
     muzzle = c.y < -2.35 and c.z < 5.55
     jaw = c.y < -1.3 and c.z < 5.05 and n.z < 0.2
@@ -288,7 +288,7 @@ for p in body.data.polygons:
 
 # Intérieur de la gueule, langue, dents.
 ellipsoid("Gueule", (0, -2.2, 5.2), (0.34, 0.75, 0.2), MOUTH, body_e, rot=(0.3, 0, 0))
-ellipsoid("Langue", (0, -2.45, 5.0), (0.2, 0.45, 0.07), TONGUE, body_e, rot=(0.35, 0, 0))
+ellipsoid("Langue", (0, -2.35, 5.1), (0.17, 0.4, 0.06), TONGUE, body_e, rot=(0.35, 0, 0))
 for side in (-1, 1):
     for k, (y, z) in enumerate(((-2.45, 5.27), (-2.75, 5.22), (-3.0, 5.2))):
         horn("Dent", (side * (0.2 - k * 0.03), y, z + 0.04), (0, -0.1, -1), 0.22 - k * 0.03, 0.06, 0.2, TOOTH, body_e, 4)
@@ -297,10 +297,11 @@ for side in (-1, 1):
 
 # Yeux en amande lumineux + pupille fendue + sourcils sombres (regard fâché).
 for side in (-1, 1):
-    eye = ellipsoid("Oeil", (side * 0.43, -2.02, 5.92), (0.09, 0.2, 0.12), EYE, body_e, rot=(0.2, 0, side * 0.45))
-    ellipsoid("Pupille", (side * 0.5, -2.02, 5.92), (0.03, 0.06, 0.1), PUPIL, body_e, rot=(0.2, 0, side * 0.45))
-    horn("Sourcil", (side * 0.2, -2.3, 6.08), (side * 1, 0.9, 0.25), 0.55, 0.11, -0.3, DARK, body_e, 5)
-    ellipsoid("Narine", (side * 0.14, -3.32, 5.72), (0.06, 0.05, 0.04), DARK, body_e)
+    ellipsoid("Oeil", (side * 0.4, -2.12, 5.98), (0.1, 0.2, 0.11), EYE, body_e, rot=(0.15, 0, side * 0.4))
+    ellipsoid("Pupille", (side * 0.47, -2.13, 5.98), (0.03, 0.07, 0.09), PUPIL, body_e, rot=(0.15, 0, side * 0.4))
+    # Sourcil épais penché vers le museau : regard fâché.
+    ellipsoid("Sourcil", (side * 0.34, -2.12, 6.15), (0.11, 0.3, 0.07), DARK, body_e, rot=(-0.35, side * 0.35, side * 0.4))
+    ellipsoid("Narine", (side * 0.14, -3.38, 5.7), (0.06, 0.05, 0.04), DARK, body_e)
 
 # Cornes dorées qui partent en arrière + petites cornes de joue.
 for side in (-1, 1):
@@ -310,7 +311,7 @@ for side in (-1, 1):
 import bmesh  # noqa: E402
 
 bm = bmesh.new()
-outer = [(math.cos(-2.4 + k / 16 * 4.8) * 0.42, math.sin(-2.4 + k / 16 * 4.8) * 0.42) for k in range(17)]
+outer = [(math.cos(-2.4 + k / 16 * 4.8) * 0.5, math.sin(-2.4 + k / 16 * 4.8) * 0.5) for k in range(17)]
 inner = [(math.cos(-2.1 + k / 16 * 4.2) * 0.3 + 0.0, math.sin(-2.1 + k / 16 * 4.2) * 0.3 + 0.14) for k in range(17)]
 vo = [bm.verts.new((x, 0, z)) for x, z in outer]
 vi = [bm.verts.new((x, 0, z)) for x, z in inner]
@@ -321,7 +322,7 @@ bm.to_mesh(me)
 bm.free()
 crescent = link(bpy.data.objects.new("Croissant", me), body_e)
 crescent.data.materials.append(GOLD)
-crescent.location = (0, -2.05, 6.55)
+crescent.location = (0, -1.75, 6.32)
 crescent.rotation_euler = (-0.25, 0, math.pi)
 crescent.modifiers.new("Epaisseur", "SOLIDIFY").thickness = 0.12
 crescent.modifiers.new("Lisse", "SUBSURF").levels = 1
@@ -357,13 +358,13 @@ wings = []
 for side in (-1, 1):
     sh = empty("Epaule_Aile", (side * 0.75, 0.6, 3.55), body_e)
     pts = [
-        (0, 0, 0, 0.34),  # 0 attache
-        (side * 1.5, 0.3, 1.4, 0.26),  # 1 coude
-        (side * 3.0, 0.1, 2.5, 0.2),  # 2 poignet
-        (side * 5.6, 0.7, 3.0, 0.09),  # 3 doigt 1
-        (side * 5.2, 1.9, 1.3, 0.08),  # 4 doigt 2
-        (side * 4.0, 2.6, 0.0, 0.08),  # 5 doigt 3
-        (side * 2.4, 0.2, 3.2, 0.1),  # 6 griffe du pouce
+        (0, 0, 0, 0.26),  # 0 attache
+        (side * 1.5, 0.3, 1.4, 0.19),  # 1 coude
+        (side * 3.0, 0.1, 2.5, 0.14),  # 2 poignet
+        (side * 5.6, 0.7, 3.0, 0.05),  # 3 doigt 1
+        (side * 5.2, 1.9, 1.3, 0.05),  # 4 doigt 2
+        (side * 4.0, 2.6, 0.0, 0.05),  # 5 doigt 3
+        (side * 2.4, 0.2, 3.2, 0.07),  # 6 griffe du pouce
     ]
     bones = skin_object("Aile_Os", pts, [(0, 1), (1, 2), (2, 3), (2, 4), (2, 5), (2, 6)], root=0, subsurf=1, parent=sh)
     bones.data.materials.append(BODY)
