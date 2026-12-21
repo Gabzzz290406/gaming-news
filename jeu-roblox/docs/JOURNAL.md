@@ -2,6 +2,11 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Houlegrand refait (v2)
+- gabin a trouvé la première version « pas ouf ». Refaite avec des ovales lisses au lieu de plaques carrées : tête arrondie avec museau et bouche, dos plus sombre, ventre nacré, yeux sur les côtés avec iris doré et paupière, queue en trois segments qui s'affinent, nageoire en croissant, ailes de raie en deux ovales avec points lumineux, crête de corail en tubes avec boutons.
+- Le morceau `OceanGiant` dessine toute la silhouette ; `CustomEyes = true` désactive les yeux génériques.
+- 61 pièces. Les aperçus utilisent maintenant des ombres douces pour se rapprocher de Studio.
+
 ## 2026-12-21 : Houlegrand, légendaire des océans
 - gabin a demandé un modèle 3D à partir d'une image de Kyogre (Pokémon). On ne copie pas de créature existante : j'ai créé une créature originale inspirée de l'idée « géant des océans ».
 - **Houlegrand** (Mythique, flotte) : baleine-raie turquoise, ventre nacré, grandes nageoires de raie bordées d'or, crête de corail rose, taches dorées lumineuses, queue en croissant. Apparaît dans les Cimes Étoilées.

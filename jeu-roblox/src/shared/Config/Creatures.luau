@@ -6,7 +6,7 @@
 -- Size : taille du corps en studs
 -- Features : morceaux ajoutés sur le corps (voir CreatureModel.luau)
 --   Ears, Horns, Antlers, Leaves, Petals, Wings, Tail, Mane, Fins, Legs, Crystals, Antennae,
---   MantaFins, Crest, Spots, Belly, CrescentTail
+--   OceanGiant (silhouette complète de géant des mers), Crest, Spots
 -- Float : la créature flotte au-dessus du sol
 -- IncomeFactor : multiplie le gain de base de sa rareté
 
@@ -21,6 +21,7 @@ export type Creature = {
 	Float: boolean?,
 	Glow: boolean?,
 	IncomeFactor: number?,
+	CustomEyes: boolean?, -- la silhouette dessine ses propres yeux
 }
 
 local Creatures: { [string]: Creature } = {
@@ -152,7 +153,8 @@ local Creatures: { [string]: Creature } = {
 		Size = 5,
 		Body = Color3.fromRGB(25, 140, 150),
 		Accent = Color3.fromRGB(255, 210, 90),
-		Features = { "Belly", "MantaFins", "Crest", "Spots", "CrescentTail" },
+		Features = { "OceanGiant", "Crest", "Spots" },
+		CustomEyes = true,
 		Float = true,
 		Glow = true,
 		IncomeFactor = 1.25,

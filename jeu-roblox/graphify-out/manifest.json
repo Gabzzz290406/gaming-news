@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/shared/Config/Creatures.luau": {
-    "mtime": 1797846493.5513475,
-    "seen": 1797846508.2915847,
-    "ast_hash": "908f122005dc6108aaad7b14b0107e03",
+    "mtime": 1797847076.4349813,
+    "seen": 1797847134.523552,
+    "ast_hash": "66d30c0977faef62423ddd4a2798a1ab",
     "semantic_hash": ""
   },
   "src/shared/Config/Economy.luau": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/shared/CreatureModel.luau": {
-    "mtime": 1797846917.9475105,
-    "seen": 1797846933.6757586,
-    "ast_hash": "4a27d9230e677f9afdcdc10675197b07",
+    "mtime": 1797847120.516121,
+    "seen": 1797847134.5235577,
+    "ast_hash": "885edb874624b97090fd4a1607173af0",
     "semantic_hash": ""
   },
   "src/shared/Remotes.luau": {
@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797846933.0375834,
-    "seen": 1797846933.6757622,
-    "ast_hash": "1067059b56bbdf2fbc635fbfb29a8f9f",
+    "mtime": 1797847133.8988893,
+    "seen": 1797847134.523561,
+    "ast_hash": "648697e558cad5b780b0bbfa73a64ca8",
     "semantic_hash": ""
   }
 }

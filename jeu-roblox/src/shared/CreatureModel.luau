@@ -278,126 +278,201 @@ end
 local CORAL = Color3.fromRGB(255, 120, 110)
 local PEARL = Color3.fromRGB(235, 245, 240)
 
--- Grandes nageoires plates en forme d'ailes de raie.
-builders.MantaFins = function(model: Model, body: BasePart, def: any, s: Vector3)
+-- Géant des océans (Houlegrand) : silhouette complète de baleine-raie faite
+-- d'ovales lisses. Le corps (Body) sert de torse, tout le reste est construit ici.
+builders.OceanGiant = function(model: Model, body: BasePart, def: any, s: Vector3)
+	local dark = def.Body:Lerp(Color3.fromRGB(10, 40, 60), 0.25)
+	local light = def.Body:Lerp(Color3.new(1, 1, 1), 0.25)
+
+	local function oval(name: string, size: Vector3, color: Color3, offset: CFrame, parent: BasePart?): Part
+		local piece = newPart(model, name, Enum.PartType.Ball, size, color)
+		at(piece, parent or body, offset)
+		return piece
+	end
+
+	-- Tête arrondie et museau.
+	local head = oval(
+		"Head",
+		Vector3.new(s.X * 0.92, s.Y * 0.88, s.Z * 0.55),
+		def.Body,
+		CFrame.new(0, s.Y * 0.04, -s.Z * 0.38)
+	)
+	oval(
+		"Snout",
+		Vector3.new(s.X * 0.6, s.Y * 0.38, s.Z * 0.24),
+		light,
+		CFrame.new(0, -s.Y * 0.2, -s.Z * 0.17),
+		head
+	)
+	oval(
+		"Mouth",
+		Vector3.new(s.X * 0.62, s.Y * 0.06, s.Z * 0.12),
+		dark,
+		CFrame.new(0, -s.Y * 0.08, -s.Z * 0.24),
+		head
+	)
+
+	-- Dos plus sombre et ventre nacré.
+	oval("Back", Vector3.new(s.X * 0.8, s.Y * 0.5, s.Z * 0.85), dark, CFrame.new(0, s.Y * 0.24, s.Z * 0.02))
+	oval(
+		"Belly",
+		Vector3.new(s.X * 0.82, s.Y * 0.55, s.Z * 1.05),
+		PEARL,
+		CFrame.new(0, -s.Y * 0.2, -s.Z * 0.12)
+	)
+
+	-- Yeux sur les côtés de la tête, avec paupière.
 	for _, side in { -1, 1 } do
-		local inner = newPart(
-			model,
-			"MantaFin",
-			Enum.PartType.Block,
-			Vector3.new(s.X * 0.9, s.Y * 0.08, s.Z * 0.55),
-			def.Body
+		local eyeSize = s.X * 0.26
+		local eyeCF = CFrame.new(side * s.X * 0.36, s.Y * 0.08, -s.Z * 0.12)
+			* CFrame.Angles(0, side * -0.6, 0)
+		local eye = oval("Eye", Vector3.one * eyeSize, Color3.new(1, 1, 1), eyeCF, head)
+		oval("Iris", Vector3.one * eyeSize * 0.62, def.Accent, CFrame.new(0, 0, -eyeSize * 0.24), eye)
+		oval(
+			"Pupil",
+			Vector3.one * eyeSize * 0.36,
+			Color3.fromRGB(20, 25, 40),
+			CFrame.new(0, 0, -eyeSize * 0.36),
+			eye
 		)
-		at(
-			inner,
-			body,
-			CFrame.new(side * s.X * 0.75, -s.Y * 0.05, -s.Z * 0.05)
-				* CFrame.Angles(0, side * 0.25, side * -0.12)
+		local shine = oval(
+			"Shine",
+			Vector3.one * eyeSize * 0.14,
+			Color3.new(1, 1, 1),
+			CFrame.new(eyeSize * 0.1, eyeSize * 0.12, -eyeSize * 0.45),
+			eye
 		)
-		local outer = newPart(
-			model,
-			"MantaFin",
-			Enum.PartType.Block,
-			Vector3.new(s.X * 0.7, s.Y * 0.07, s.Z * 0.32),
-			def.Body
+		shine.Material = Enum.Material.Neon
+		oval(
+			"Lid",
+			Vector3.new(eyeSize * 1.05, eyeSize * 0.32, eyeSize * 1.0),
+			dark,
+			CFrame.new(0, eyeSize * 0.5, -eyeSize * 0.02) * CFrame.Angles(-0.1, 0, 0),
+			eye
 		)
-		at(
-			outer,
-			inner,
-			CFrame.new(side * s.X * 0.55, s.Y * 0.02, s.Z * 0.08) * CFrame.Angles(0, side * 0.45, side * -0.1)
+	end
+
+	-- Queue en trois segments qui s'affinent et remontent, puis nageoire en croissant.
+	local previous = body
+	local segments = {
+		{ size = Vector3.new(0.72, 0.62, 0.5), offset = Vector3.new(0, 0.04, 0.5) },
+		{ size = Vector3.new(0.48, 0.42, 0.42), offset = Vector3.new(0, 0.06, 0.32) },
+		{ size = Vector3.new(0.3, 0.28, 0.34), offset = Vector3.new(0, 0.07, 0.24) },
+	}
+	for index, segment in segments do
+		local piece = oval(
+			"Tail",
+			Vector3.new(s.X * segment.size.X, s.Y * segment.size.Y, s.Z * segment.size.Z),
+			def.Body:Lerp(dark, index * 0.15),
+			CFrame.new(s.X * segment.offset.X, s.Y * segment.offset.Y, s.Z * segment.offset.Z)
+				* CFrame.Angles(0.12, 0, 0),
+			previous
 		)
-		local edge = newPart(
-			model,
-			"FinEdge",
-			Enum.PartType.Block,
-			Vector3.new(s.X * 0.6, s.Y * 0.09, s.Z * 0.06),
-			def.Accent
+		previous = piece
+	end
+	for _, side in { -1, 1 } do
+		local fluke = oval(
+			"Fluke",
+			Vector3.new(s.X * 0.95, s.Y * 0.1, s.Z * 0.32),
+			def.Body,
+			CFrame.new(side * s.X * 0.36, 0, s.Z * 0.1) * CFrame.Angles(0, side * -0.4, side * -0.06),
+			previous
 		)
-		edge.Material = Enum.Material.Neon
-		at(edge, outer, CFrame.new(side * s.X * 0.05, 0, -s.Z * 0.15))
+		local tip = oval(
+			"FlukeTip",
+			Vector3.new(s.X * 0.3, s.Y * 0.08, s.Z * 0.08),
+			def.Accent,
+			CFrame.new(side * s.X * 0.4, 0, s.Z * 0.03),
+			fluke
+		)
+		tip.Material = Enum.Material.Neon
+	end
+
+	-- Grandes nageoires de raie : deux ovales plats par côté, avec des points lumineux.
+	for _, side in { -1, 1 } do
+		local inner = oval(
+			"Wing",
+			Vector3.new(s.X * 1.25, s.Y * 0.1, s.Z * 0.55),
+			def.Body,
+			CFrame.new(side * s.X * 0.75, -s.Y * 0.08, -s.Z * 0.02)
+				* CFrame.Angles(0, side * 0.3, side * -0.18)
+		)
+		local outer = oval(
+			"Wing",
+			Vector3.new(s.X * 1.05, s.Y * 0.08, s.Z * 0.32),
+			def.Body:Lerp(dark, 0.3),
+			CFrame.new(side * s.X * 0.6, s.Y * 0.03, s.Z * 0.1) * CFrame.Angles(0, side * 0.45, side * -0.12),
+			inner
+		)
+		for i = 1, 3 do
+			local dot = oval(
+				"WingSpot",
+				Vector3.new(s.X * 0.1, s.Y * 0.04, s.X * 0.1),
+				def.Accent,
+				CFrame.new(side * s.X * (0.02 + i * 0.12), s.Y * 0.045, 0),
+				outer
+			)
+			dot.Material = Enum.Material.Neon
+		end
 	end
 end
 
--- Crête de corail sur le dos.
+-- Crête de corail sur le dos : troncs arrondis et branches avec boutons.
 builders.Crest = function(model: Model, body: BasePart, _def: any, s: Vector3)
 	for i = 1, 3 do
-		local z = -s.Z * 0.15 + (i - 1) * s.Z * 0.15
-		local height = s.Y * (0.55 - (i - 1) * 0.12)
-		local stem =
-			newPart(model, "Coral", Enum.PartType.Block, Vector3.new(s.X * 0.07, height, s.X * 0.07), CORAL)
-		at(stem, body, CFrame.new(0, s.Y * 0.45 + height * 0.4, z) * CFrame.Angles(0.35, 0, 0))
+		local height = s.Y * (0.62 - (i - 1) * 0.14)
+		local z = -s.Z * 0.12 + (i - 1) * s.Z * 0.15
+		local trunk =
+			newPart(model, "Coral", Enum.PartType.Cylinder, Vector3.new(height, s.X * 0.1, s.X * 0.1), CORAL)
+		at(trunk, body, CFrame.new(0, s.Y * 0.42 + height * 0.45, z) * CFrame.Angles(0.45, 0, math.rad(90)))
 		for _, side in { -1, 1 } do
+			local length = height * 0.55
 			local branch = newPart(
 				model,
 				"Coral",
-				Enum.PartType.Block,
-				Vector3.new(s.X * 0.05, height * 0.5, s.X * 0.05),
+				Enum.PartType.Cylinder,
+				Vector3.new(length, s.X * 0.07, s.X * 0.07),
 				CORAL
 			)
 			at(
 				branch,
-				stem,
-				CFrame.new(side * s.X * 0.05, height * 0.15, 0) * CFrame.Angles(0, 0, side * -0.7)
+				trunk,
+				CFrame.new(height * 0.12, side * length * 0.35, 0) * CFrame.Angles(0, 0, side * 0.75)
 			)
-			local tip = newPart(
+			local bud = newPart(
 				model,
-				"CoralTip",
+				"CoralBud",
 				Enum.PartType.Ball,
-				Vector3.one * s.X * 0.07,
-				CORAL:Lerp(Color3.new(1, 1, 1), 0.4)
+				Vector3.one * s.X * 0.11,
+				CORAL:Lerp(Color3.new(1, 1, 1), 0.45)
 			)
-			at(tip, branch, CFrame.new(0, height * 0.25, 0))
+			at(bud, branch, CFrame.new(length * 0.5, 0, 0))
 		end
+		local top = newPart(
+			model,
+			"CoralBud",
+			Enum.PartType.Ball,
+			Vector3.one * s.X * 0.13,
+			CORAL:Lerp(Color3.new(1, 1, 1), 0.45)
+		)
+		at(top, trunk, CFrame.new(height * 0.5, 0, 0))
 	end
 end
 
 -- Rangées de taches lumineuses sur les flancs.
 builders.Spots = function(model: Model, body: BasePart, def: any, s: Vector3)
 	for _, side in { -1, 1 } do
-		for i = 1, 4 do
+		for i = 1, 5 do
+			local size = s.X * (0.15 - i * 0.017)
 			local spot =
-				newPart(model, "Spot", Enum.PartType.Ball, Vector3.one * s.X * (0.13 - i * 0.015), def.Accent)
+				newPart(model, "Spot", Enum.PartType.Ball, Vector3.new(size * 0.4, size, size), def.Accent)
 			spot.Material = Enum.Material.Neon
-			at(spot, body, CFrame.new(side * s.X * 0.43, s.Y * 0.12, -s.Z * 0.2 + i * s.Z * 0.13))
+			at(
+				spot,
+				body,
+				CFrame.new(side * s.X * 0.47, s.Y * (0.18 - i * 0.02), -s.Z * 0.25 + i * s.Z * 0.12)
+			)
 		end
-	end
-end
-
--- Ventre clair.
-builders.Belly = function(model: Model, body: BasePart, _def: any, s: Vector3)
-	local belly =
-		newPart(model, "Belly", Enum.PartType.Ball, Vector3.new(s.X * 0.85, s.Y * 0.6, s.Z * 0.9), PEARL)
-	at(belly, body, CFrame.new(0, -s.Y * 0.2, -s.Z * 0.03))
-end
-
--- Queue en croissant de lune, comme une baleine.
-builders.CrescentTail = function(model: Model, body: BasePart, def: any, s: Vector3)
-	local stalk = newPart(
-		model,
-		"TailStalk",
-		Enum.PartType.Ball,
-		Vector3.new(s.X * 0.4, s.Y * 0.35, s.Z * 0.5),
-		def.Body
-	)
-	at(stalk, body, CFrame.new(0, s.Y * 0.05, s.Z * 0.6))
-	for _, side in { -1, 1 } do
-		local lobe = newPart(
-			model,
-			"TailLobe",
-			Enum.PartType.Block,
-			Vector3.new(s.X * 0.75, s.Y * 0.07, s.Z * 0.18),
-			def.Body
-		)
-		at(lobe, stalk, CFrame.new(side * s.X * 0.25, 0, s.Z * 0.22) * CFrame.Angles(0, side * -0.55, 0))
-		local tip = newPart(
-			model,
-			"TailTip",
-			Enum.PartType.Block,
-			Vector3.new(s.X * 0.25, s.Y * 0.08, s.Z * 0.12),
-			def.Accent
-		)
-		tip.Material = Enum.Material.Neon
-		at(tip, lobe, CFrame.new(side * s.X * 0.3, 0, 0))
 	end
 end
 
@@ -437,7 +512,9 @@ function CreatureModel.Build(name: string): Model
 	body.CFrame = CFrame.new(0, CreatureModel.BodyHeight(name), 0)
 	model.PrimaryPart = body
 
-	addEyes(model, body, s.Z * 0.45, s.Y * 0.12, s.X * 0.2, math.max(s.X * 0.24, 0.5))
+	if not def.CustomEyes then
+		addEyes(model, body, s.Z * 0.45, s.Y * 0.12, s.X * 0.2, math.max(s.X * 0.24, 0.5))
+	end
 
 	for _, feature in def.Features do
 		local builder = builders[feature]
