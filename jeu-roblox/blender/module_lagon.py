@@ -222,6 +222,7 @@ def sector(name, r0, r1, a0, a1, h, material, steps=5):
     for i in range(n):
         j = (i + 1) % n
         bm.faces.new((top[i], top[j], bot[j], bot[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
@@ -250,10 +251,11 @@ for ri, (r0, r1, count) in enumerate(rings):
 # Cercle gravé entre l'intérieur et l'extérieur.
 cylinder("Joint", 19.5, 0.3, (0, 0, 0.05), GROUT, verts=64)
 # Bordure en blocs autour de la place.
-for k in range(34):
-    a = k / 34 * 2 * math.pi
-    r = 20.3
-    box("Bordure", (1.6, 1.9, 0.6), (r * math.cos(a), r * math.sin(a), 0.2), (0, 0, a), SLAB_OUT, 0.1)
+for k in range(36):
+    a0 = k / 36 * 2 * math.pi + 0.006
+    a1 = (k + 1) / 36 * 2 * math.pi - 0.006
+    o = sector(f"Bordure_{k}", 19.4, 21.4, a0, a1, 0.55, SLAB_OUT, steps=3)
+    o.location.z = -0.1
 
 # ---------------------------------------------------------------- bassin
 cylinder("Eau", 60, 0.1, (0, 0, -0.35), WATER, verts=96)
