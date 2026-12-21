@@ -220,6 +220,7 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
     - [x] Texture choisie n°1 (exemple de gabin) : « mur à carreaux » : petits carrés en relief léger avec une petite encoche sombre dans chacun, deux tons orange et brun, lignes de joint fines (réf. project-files/references/texture-mur-carreaux.png) : refaite (image + matériau Blender + StyleKit.studs)
     - [x] Studs intégrés à la maquette Blender (module Lagon), à valider par gabin
     - [x] Dragon lunaire passé en studs (à valider)
+    - [x] Dragon v2 « Nocturne » : nouvelle méthode (squelette Skin), massif et détaillé, en studs (à valider ; ensuite : vol, et même méthode pour les autres monstres)
     - [ ] DÉCISION de gabin (2026-12-21) : les monstres auront « un peu » cette texture studs aussi (carreaux plus petits et plus discrets sur les corps arrondis). À appliquer aux 4 communs et aux dragons quand il dit « vas-y »
     - [ ] Importer studs_overlay.png dans Roblox (gabin, Studio) et coller l'id dans StyleKit.STUDS_TEXTURE ; décider où l'utiliser (falaises, dalles, enclos ?)
   - [ ] Pipeline IA choisi par gabin (2026-12-21) : image concept (FLUX) de notre créature, puis modèle 3D texturé (Hunyuan3D-2.1), puis aura et vol dans Blender. Concepts du dragon lunaire faits ; il faut un jeton Hugging Face gratuit pour la 3D (quota anonyme épuisé). Clé d'essai Rodin de l'addon : vide

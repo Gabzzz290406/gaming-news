@@ -2,6 +2,13 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Dragon v2 « Nocturne », style massif en studs (demande de gabin, à valider)
+- **Avis de gabin** : le dragon lunaire « ne ressemble pas à un dragon du tout ». Il a montré un monstre d'un autre jeu comme exemple de niveau attendu (gros, détaillé, propre, en studs). On ne copie pas ce monstre : on garde l'esprit (silhouette massive, couleurs très contrastées, détails dorés).
+- Nouvelle méthode, `blender/dragon_v2.py` (collection `Dragon_V2`) : un squelette de points avec une épaisseur par point, habillé par le modificateur Skin puis lissé. Ça donne une vraie silhouette de dragon : long cou, tête avec museau, gueule ouverte et mâchoire, poitrail, pattes avant et arrière, longue queue.
+- Couleurs selon la position des faces : corps bleu nuit, ventre/poitrail et masque du museau clairs. Le tout en texture studs.
+- Détails : yeux cyan en amande avec pupille fendue et sourcils fâchés, cornes dorées en arrière, cornes de joue, croissant de lune doré sur le front, dents et crocs, langue, narines, épines dorées sur le dos, fer de lance doré au bout de la queue, griffes blanches, bracelets d'or aux pattes, grandes ailes de chauve-souris (os + membrane festonnée).
+- Petite animation de repos (respiration, ailes qui bougent). Pas encore de vol.
+
 ## 2026-12-21 : Dragon lunaire en texture studs (demande de gabin)
 - **Décision de gabin** : nos monstres prennent aussi la texture studs. Premier essai sur le dragon lunaire : peau, ventre et ailes en petits carreaux studs (0,3 m, plus petits que sur les murs), couleurs éclaircies pour qu'il se lise la nuit. Cornes, crinière, anneaux et aura inchangés. `DRAGON_STUDS = False` pour revenir aux écailles étoilées.
 
