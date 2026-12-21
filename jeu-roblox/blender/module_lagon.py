@@ -42,7 +42,7 @@ for o in scene.objects:
 
 
 # ---------------------------------------------------------------- matériaux
-def speckled(name, base, dark, light, dots=55.0, dot_size=0.12, var=0.08, rough=0.8):
+def speckled(name, base, dark, light, dots=3.2, dot_size=0.2, var=0.08, rough=0.8):
     """Matériau mat aux couleurs vives avec de petits points clairs et sombres (comme les dalles de la référence)."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
@@ -77,7 +77,7 @@ def speckled(name, base, dark, light, dots=55.0, dot_size=0.12, var=0.08, rough=
     L.new(soft.outputs["Color"], mix_noise.inputs["B"])
     color = mix_noise.outputs["Result"]
     # Petits points : deux Voronoi seuillés (clairs puis sombres).
-    for tint, scale, seed_off in ((light, dots, 0.0), (dark, dots * 0.8, 7.3)):
+    for tint, scale, seed_off in ((light, dots, 0.0), (dark, dots * 0.75, 7.3), (light, dots * 2.2, 3.1)):
         vor = N.new("ShaderNodeTexVoronoi")
         vor.inputs["Scale"].default_value = scale
         vor.inputs["Randomness"].default_value = 1.0
@@ -92,7 +92,7 @@ def speckled(name, base, dark, light, dots=55.0, dot_size=0.12, var=0.08, rough=
         # Ne garder qu'une partie des cellules (points épars).
         keep = N.new("ShaderNodeMath")
         keep.operation = "GREATER_THAN"
-        keep.inputs[1].default_value = 0.55
+        keep.inputs[1].default_value = 0.45
         L.new(vor.outputs["Color"], keep.inputs[0])
         both = N.new("ShaderNodeMath")
         both.operation = "MULTIPLY"
@@ -150,12 +150,12 @@ def water_mat():
 
 
 # Couleurs vives, proches de la référence.
-SLAB_IN = speckled("M_Dalle_Sombre", srgb(78, 76, 132), srgb(52, 50, 96), srgb(118, 116, 180))
-SLAB_OUT = speckled("M_Dalle_Claire", srgb(150, 146, 222), srgb(104, 100, 172), srgb(200, 198, 250))
+SLAB_IN = speckled("M_Dalle_Sombre", srgb(84, 80, 150), srgb(50, 46, 104), srgb(136, 132, 206))
+SLAB_OUT = speckled("M_Dalle_Claire", srgb(150, 144, 232), srgb(100, 94, 186), srgb(212, 208, 255))
 GROUT = flat("M_Joint", srgb(36, 34, 66), 0.95)
-CLIFF = speckled("M_Falaise", srgb(140, 128, 206), srgb(100, 90, 160), srgb(186, 178, 238), dots=30, dot_size=0.14)
-CLIFF_DARK = speckled("M_Falaise_Ombre", srgb(104, 96, 168), srgb(76, 70, 130), srgb(150, 142, 210), dots=30)
-MOSS = speckled("M_Mousse", srgb(78, 196, 74), srgb(48, 150, 56), srgb(150, 232, 110), dots=40, var=0.12)
+CLIFF = speckled("M_Falaise", srgb(136, 120, 214), srgb(96, 82, 168), srgb(190, 180, 245), dots=1.6)
+CLIFF_DARK = speckled("M_Falaise_Ombre", srgb(104, 92, 180), srgb(74, 64, 140), srgb(156, 146, 226), dots=1.6)
+MOSS = speckled("M_Mousse", srgb(70, 196, 70), srgb(40, 140, 52), srgb(160, 236, 110), dots=2.5, var=0.12)
 WATER = water_mat()
 BED = flat("M_Fond", srgb(24, 110, 150), 0.9)
 LILY = flat("M_Nenuphar", srgb(70, 170, 80))
@@ -284,26 +284,33 @@ for i in range(40):
 
 
 # ---------------------------------------------------------------- falaises
-def cliff_cluster(x, y, base_rot, height):
+def cliff_cluster(x, y, base_rot, height, width):
+    """Bloc de falaise large et en terrasses, mousse épaisse qui déborde sur le dessus."""
     z = -2.0
-    for level in range(random.randint(2, 4)):
-        w = random.uniform(5, 9) * (1 - level * 0.15)
-        h = height * random.uniform(0.28, 0.42)
-        ox, oy = random.uniform(-1.4, 1.4), random.uniform(-1.4, 1.4)
-        rot = (random.uniform(-0.05, 0.05), random.uniform(-0.05, 0.05), base_rot + random.uniform(-0.5, 0.5))
+    for level in range(random.randint(1, 3)):
+        w = width * random.uniform(0.85, 1.1) * (1 - level * 0.2)
+        h = height * random.uniform(0.4, 0.6)
+        ox, oy = random.uniform(-1.5, 1.5), random.uniform(-1.5, 1.5)
+        rot = (random.uniform(-0.04, 0.04), random.uniform(-0.04, 0.04), base_rot + random.uniform(-0.35, 0.35))
         loc = (x + ox, y + oy, z + h / 2)
-        box("Falaise", (w, w * random.uniform(0.75, 1.2), h), loc, rot, random.choice([CLIFF, CLIFF, CLIFF_DARK]), 0.18)
-        # Mousse qui déborde un peu sur le dessus.
-        box("Falaise_Mousse", (w * 1.04, w * 0.98, 0.5), (loc[0], loc[1], z + h + 0.05), rot, MOSS, 0.14)
-        z += h - 0.3
+        box("Falaise", (w, w * random.uniform(0.6, 0.9), h), loc, rot, random.choice([CLIFF, CLIFF, CLIFF_DARK]), 0.22)
+        box("Falaise_Mousse", (w * 1.05, w * 0.95 * 0.75, 0.7), (loc[0], loc[1], z + h + 0.1), rot, MOSS, 0.25)
+        # Touffes de mousse qui pendent sur les côtés.
+        for _ in range(random.randint(0, 2)):
+            side = random.uniform(-0.4, 0.4) * w
+            box("Mousse_Touffe", (random.uniform(1, 2.2), 0.5, random.uniform(0.8, 1.6)),
+                (loc[0] + side * math.cos(rot[2]), loc[1] + side * math.sin(rot[2]), z + h - 0.4), rot, MOSS, 0.15)
+        z += h - 0.4
 
 
-for i in range(44):
-    a = i / 44 * 2 * math.pi + random.uniform(-0.03, 0.03)
-    cliff_cluster(math.cos(a) * random.uniform(44, 48), math.sin(a) * random.uniform(44, 48), a, random.uniform(12, 20))
+# Première rangée : terrasses basses au bord de l'eau ; seconde : grandes falaises au fond.
 for i in range(30):
-    a = i / 30 * 2 * math.pi
-    cliff_cluster(56 * math.cos(a), 56 * math.sin(a), a, random.uniform(24, 34))
+    a = i / 30 * 2 * math.pi + random.uniform(-0.04, 0.04)
+    d = random.uniform(43, 47)
+    cliff_cluster(math.cos(a) * d, math.sin(a) * d, a + math.pi / 2, random.uniform(5, 9), random.uniform(10, 15))
+for i in range(22):
+    a = i / 22 * 2 * math.pi + 0.07
+    cliff_cluster(58 * math.cos(a), 58 * math.sin(a), a + math.pi / 2, random.uniform(16, 26), random.uniform(15, 20))
 
 # Fougères (petits bouquets de lames) au bord de la place et sur les falaises.
 for i in range(26):
@@ -364,7 +371,7 @@ if OUT:
     os.makedirs(OUT, exist_ok=True)
     scene.render.filepath = os.path.join(OUT, "module_lagon_v1.png")
     bpy.ops.render.render(write_still=True)
-    cam.location = (30, -42, 24)
+    cam.location = (14, -36, 20)
     cam.rotation_euler = (Vector((0, 0, -2)) - cam.location).to_track_quat("-Z", "Y").to_euler()
     scene.render.filepath = os.path.join(OUT, "module_lagon_v1_haut.png")
     bpy.ops.render.render(write_still=True)
