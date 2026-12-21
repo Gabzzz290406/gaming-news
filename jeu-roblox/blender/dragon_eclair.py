@@ -170,12 +170,12 @@ def aura_mat(name, color, strength=4.0):
 
 SKIN = skin("D_Ecailles", srgb(40, 110, 235), srgb(120, 200, 255), dots=6, belly=srgb(150, 215, 255))
 BELLY = skin("D_Ventre", srgb(150, 215, 255), srgb(210, 240, 255), dots=8, coat=0.2)
-WING = membrane("D_Aile", srgb(80, 170, 255))
+WING = membrane("D_Aile", srgb(60, 150, 255))
 HORN = skin("D_Corne", srgb(235, 245, 255), srgb(170, 220, 255), dots=10, coat=0.6)
 EYE_GLOW = flat("D_Oeil", srgb(255, 245, 140), emit=6)
 PUPIL = flat("D_Pupille", srgb(20, 20, 50))
-BOLT = flat("D_Eclair", srgb(150, 225, 255), emit=25)
-CORE = flat("D_Eclair_Coeur", srgb(255, 255, 255), emit=40)
+BOLT = flat("D_Eclair", srgb(120, 210, 255), emit=12)
+CORE = flat("D_Eclair_Coeur", srgb(240, 250, 255), emit=20)
 CREST = skin("D_Crete", srgb(255, 230, 90), srgb(255, 255, 200), dots=8, emit=1.5)
 
 
@@ -269,8 +269,8 @@ sphere("Ventre", 0.9, (0, -0.15, -0.28), BELLY, body, scale=(0.75, 1.25, 0.65), 
 
 # Cou + tête.
 neck = empty("Cou", (0, -1.2, 0.45), body, rot=(0.6, 0, 0))
-for i in range(4):
-    sphere("Cou_Segment", 0.42 - i * 0.03, (0, -i * 0.32, i * 0.12), SKIN, neck, seg=16)
+for i in range(8):
+    sphere("Cou_Segment", 0.46 - i * 0.015, (0, -i * 0.17, i * 0.07), SKIN, neck, seg=18)
 head = empty("Tete", (0, -1.25, 0.55), neck, rot=(-0.6, 0, 0))
 sphere("Crane", 0.55, (0, 0, 0), SKIN, head, scale=(1, 1.1, 0.9), seg=24)
 sphere("Museau", 0.4, (0, -0.55, -0.12), SKIN, head, scale=(0.85, 1.2, 0.7), seg=20)
@@ -300,12 +300,12 @@ for side in (-1, 1):
 tail_root = empty("Queue", (0, 1.35, -0.05), body)
 parent = tail_root
 segments = []
-for i in range(7):
-    seg_e = empty(f"Queue_{i}", (0, 0.42 if i else 0, 0), parent)
-    sphere("Queue_Segment", 0.38 * (1 - i * 0.11), (0, 0.2, 0), SKIN, seg_e, scale=(1, 1.3, 0.9), seg=14)
+for i in range(10):
+    seg_e = empty(f"Queue_{i}", (0, 0.3 if i else 0, 0), parent)
+    sphere("Queue_Segment", 0.42 * (1 - i * 0.075), (0, 0.15, 0), SKIN, seg_e, scale=(1, 1.4, 0.9), seg=16)
     segments.append(seg_e)
     parent = seg_e
-tip = empty("Queue_Bout", (0, 0.55, 0), parent)
+tip = empty("Queue_Bout", (0, 0.4, 0), parent)
 for k, (x, y) in enumerate(((0, 0), (0.18, 0.25), (-0.1, 0.45))):
     cone("Pointe_Eclair", 0.16 - k * 0.04, 0.0, 0.45, (x, y, 0), CREST, tip, rot=(-1.57, 0, k * 0.8 - 0.8), seg=4)
 
@@ -313,7 +313,8 @@ for k, (x, y) in enumerate(((0, 0), (0.18, 0.25), (-0.1, 0.45))):
 wings = []
 for side in (-1, 1):
     shoulder = empty("Epaule", (side * 0.75, -0.35, 0.55), body)
-    arm = cone("Aile_Os", 0.09, 0.06, 1.6, (side * 0.8, 0, 0.1), SKIN, shoulder, rot=(0, side * 1.45, 0), seg=10)
+    shoulder.scale = (1.35, 1.35, 1.35)
+    arm = cone("Aile_Os", 0.12, 0.07, 1.6, (side * 0.8, 0, 0.1), SKIN, shoulder, rot=(0, side * 1.45, 0), seg=10)
     bm = bmesh.new()
     pts = [(0, 0, 0), (side * 1.6, 0.05, 0.12), (side * 3.0, 0.45, 0.0), (side * 2.6, 1.2, -0.05),
            (side * 2.0, 1.0, -0.05), (side * 1.4, 1.5, -0.05), (side * 0.9, 1.05, -0.05), (side * 0.2, 1.2, -0.05)]
@@ -327,13 +328,13 @@ for side in (-1, 1):
     for d, (x, y) in enumerate(((3.0, 0.45), (2.0, 1.0), (0.9, 1.05))):
         length = math.hypot(x, y)
         ang = math.atan2(y, x)
-        cone("Aile_Doigt", 0.06, 0.02, length, (side * x / 2, y / 2, 0.02), SKIN, shoulder,
+        cone("Aile_Doigt", 0.08, 0.03, length, (side * x / 2, y / 2, 0.02), SKIN, shoulder,
              rot=(0, math.pi / 2 * side, -ang * side), seg=8)
     cone("Aile_Griffe", 0.07, 0.0, 0.25, (side * 1.65, 0.0, 0.2), HORN, shoulder, rot=(-0.3, 0, 0), seg=6)
     wings.append((side, shoulder))
 
 # ---------------------------------------------------------------- éclairs
-def bolt(name, start, end, parent, jag=0.35, pieces=6, radius=0.05):
+def bolt(name, start, end, parent, jag=0.35, pieces=7, radius=0.03):
     """Éclair en zigzag : une suite de petits cylindres lumineux, avec un cœur blanc."""
     e = empty(name, (0, 0, 0), parent)
     pts = [Vector(start)]
@@ -385,10 +386,7 @@ for i, e in enumerate(bolts):
     e.rotation_euler = (0, 0, 0)
     key_wave(e, "rotation_euler", 2, 0.6, LOOP, phase=i)
 
-# Aura électrique + lumière bleue qui palpite.
-aura = sphere("Aura", 2.7, (0, 0, 0), aura_mat("D_Aura", srgb(90, 190, 255)), body, scale=(1.1, 1.5, 0.9), seg=32,
-              subsurf=0)
-aura.visible_shadow = False
+# Lumière bleue qui palpite (l'aura du dragon, ce sont ses éclairs).
 light = bpy.data.lights.new("Lueur_Dragon", "POINT")
 light.color = (0.4, 0.75, 1.0)
 light.shadow_soft_size = 1.5
@@ -494,8 +492,8 @@ if OUT:
     cam.data.lens = 40
     scene.render.resolution_x = 1280
     scene.render.resolution_y = 720
-    for name, frame, off in (("dragon_face", 10, (4.5, -9, 2.5)), ("dragon_cote", 34, (-10, -2, 3)),
-                             ("dragon_dessous", 58, (5, -8, -3.5))):
+    for name, frame, off in (("dragon_face", 10, (7, -14, 4)), ("dragon_cote", 34, (-16, -3, 4)),
+                             ("dragon_dessous", 58, (8, -13, -5))):
         scene.frame_set(frame)
         target = root.matrix_world.translation
         cam.location = target + root.matrix_world.to_3x3() @ Vector(off) / 1.3
