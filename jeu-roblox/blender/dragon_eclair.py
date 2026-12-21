@@ -311,7 +311,7 @@ for side in (-1, 1):
 # Crête dorée sur le dos.
 for i in range(6):
     t = i / 5
-    cone("Crete", 0.16 - t * 0.06, 0.0, 0.42 - t * 0.12, (0, -0.8 + t * 1.9, 0.82 - t * 0.25), CREST, body,
+    cone("Crete", 0.16 - t * 0.06, 0.0, 0.42 - t * 0.12, (0, -0.8 + t * 1.9, 0.7 - t * 0.25), CREST, body,
          rot=(0.35, 0, 0), seg=4)
 
 # Pattes repliées en vol.
@@ -330,7 +330,7 @@ for i in range(10):
     meta(0.4 * (1 - i * 0.075), (0, 0.15, 0), seg_e, scale=(1, 1.3, 0.9))
     segments.append(seg_e)
     parent = seg_e
-tip = empty("Queue_Bout", (0, 0.4, 0), parent)
+tip = empty("Queue_Bout", (0, 0.25, 0), parent)
 for k, (x, y) in enumerate(((0, 0), (0.18, 0.25), (-0.1, 0.45))):
     cone("Pointe_Eclair", 0.16 - k * 0.04, 0.0, 0.45, (x, y, 0), CREST, tip, rot=(-1.57, 0, k * 0.8 - 0.8), seg=4)
 
