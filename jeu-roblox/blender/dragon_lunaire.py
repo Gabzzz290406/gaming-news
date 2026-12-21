@@ -173,6 +173,17 @@ def aura_mat(name, color, strength=4.0):
 SKIN = skin("L_Ecailles", srgb(52, 68, 158), srgb(220, 232, 255), dots=7, size=0.16, belly=srgb(95, 120, 200))
 BELLY = skin("L_Ventre", srgb(90, 110, 190), srgb(200, 215, 255), dots=9, coat=0.2)
 WING = membrane("L_Aile", srgb(80, 100, 205))
+# Texture « studs » du kit (demande de gabin) : peau, ventre et ailes en petits
+# carreaux. DRAGON_STUDS = False pour revenir aux écailles étoilées.
+if globals().get("DRAGON_STUDS", True):
+    _here = os.path.dirname(os.path.abspath(globals().get("__file__", "")))
+    if not os.path.exists(os.path.join(_here, "kit_textures.py")):
+        _here = r"C:\Users\gabin\Documents\gaming-news\jeu-roblox\blender"
+    _kit = {"__file__": os.path.join(_here, "kit_textures.py"), "__name__": "kit_textures"}
+    exec(open(_kit["__file__"], encoding="utf-8").read(), _kit)
+    SKIN = _kit["studs_material"]("L_Ecailles_Studs", (60, 78, 175), tile=0.3, rough=0.45, variation=0.1)
+    BELLY = _kit["studs_material"]("L_Ventre_Studs", (120, 140, 220), tile=0.3, rough=0.5)
+    WING = _kit["studs_material"]("L_Aile_Studs", (95, 115, 215), tile=0.35, rough=0.5)
 HORN = skin("L_Corne", srgb(255, 214, 120), srgb(255, 245, 200), dots=10, coat=0.7, emit=0.8)
 EYE_GLOW = flat("L_Oeil", srgb(190, 235, 255), emit=3)
 PUPIL = flat("D_Pupille", srgb(20, 20, 50))
