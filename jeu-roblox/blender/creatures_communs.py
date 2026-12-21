@@ -157,14 +157,14 @@ def aura_mat(name, color, strength=4.0):
     em.inputs["Strength"].default_value = strength
     tr = N.new("ShaderNodeBsdfTransparent")
     lw = N.new("ShaderNodeLayerWeight")
-    lw.inputs["Blend"].default_value = 0.35
+    lw.inputs["Blend"].default_value = 0.3
     pw = N.new("ShaderNodeMath")
     pw.operation = "POWER"
-    pw.inputs[1].default_value = 1.6
+    pw.inputs[1].default_value = 2.6
     L.new(lw.outputs["Facing"], pw.inputs[0])
     mul = N.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 0.55
+    mul.inputs[1].default_value = 0.35
     L.new(pw.outputs[0], mul.inputs[0])
     mx = N.new("ShaderNodeMixShader")
     L.new(mul.outputs[0], mx.inputs["Fac"])
@@ -280,7 +280,7 @@ def leaf(name, length, width, loc, rot, material, parent):
     bm = bmesh.new()
     pts = [(0, 0, 0), (width / 2, length * 0.45, 0.05), (0, length, 0), (-width / 2, length * 0.45, 0.05)]
     vs = [bm.verts.new(p) for p in pts]
-    mid = bm.verts.new((0, length * 0.45, 0.12))
+    mid = bm.verts.new((0, length * 0.45, 0.05))
     for i in range(4):
         bm.faces.new((vs[i], vs[(i + 1) % 4], mid))
     o = obj_from_bm(name, bm, material, parent, subsurf=2)
@@ -297,8 +297,9 @@ def eyes(parent, z, y, spread, size, look=(0, -1, 0)):
     out = []
     for side in (-1, 1):
         e = sphere("Oeil", size, (side * spread, y, z), EYE_W, parent, scale=(1, 0.55, 1.15), segments=20)
-        sphere("Pupille", size * 0.62, (0, -size * 0.38, -size * 0.05), EYE_B, e, scale=(1, 0.6, 1.1), segments=16)
-        sphere("Reflet", size * 0.2, (size * 0.25, -size * 0.75, size * 0.35), EYE_S, e, segments=10, subsurf=0)
+        sphere("Pupille", size * 0.6, (0, -size * 0.78, -size * 0.08), EYE_B, e, scale=(1, 0.4, 1.12), segments=16)
+        sphere("Reflet", size * 0.2, (size * 0.22, -size * 1.0, size * 0.3), EYE_S, e, scale=(1, 0.5, 1), segments=10,
+               subsurf=0)
         out.append(e)
     for side in (-1, 1):
         sphere("Joue", size * 0.45, (side * spread * 1.6, y + size * 0.2, z - size * 1.05), BLUSH, parent,
@@ -467,7 +468,8 @@ def petalou(base):
     root = empty("Petalou", base)
     hips = empty("Petalou_Hanches", (0, 0, 0.55), root)
     stem = skin("C_Petalou_Tige", srgb(80, 180, 80), srgb(140, 225, 110), dots=5, coat=0.1)
-    cone("Tige", 0.16, 0.11, 0.7, (0, 0, 0.3), stem, hips, segments=12)
+    cone("Tige", 0.16, 0.11, 0.75, (0, 0, 0.32), stem, hips, segments=12)
+    sphere("Bassin", 0.22, (0, 0, 0.0), stem, hips, scale=(1.1, 0.9, 0.8), segments=16)
     head = empty("Petalou_Tete", (0, 0, 1.1), hips)
     face = skin("C_Petalou_Visage", srgb(255, 214, 90), srgb(255, 240, 170), dots=10, size=0.22, sss=0.1)
     sphere("Visage", 0.45, (0, 0, 0), face, head, scale=(1, 0.6, 1), segments=24)
@@ -482,8 +484,8 @@ def petalou(base):
     legs = []
     for side in (-1, 1):
         hip = empty("Hanche", (side * 0.18, 0, 0), hips)
-        cone("Jambe", 0.07, 0.06, 0.45, (0, 0, -0.22), stem, hip, segments=10)
-        leaf("Pied", 0.4, 0.26, (0, -0.05, -0.45), (math.pi / 2, 0, math.pi), stem, hip)
+        cone("Jambe", 0.08, 0.07, 0.5, (0, 0, -0.22), stem, hip, segments=10)
+        sphere("Pied", 0.13, (0, -0.06, -0.46), stem, hip, scale=(1, 1.5, 0.6), segments=12)
         legs.append(hip)
     for side in (-1, 1):
         leaf("Bras", 0.45, 0.25, (side * 0.15, 0, 0.35), (0, side * 1.2, 0), stem, hips)
@@ -613,10 +615,10 @@ if OUT:
     os.makedirs(OUT, exist_ok=True)
     cam = scene.camera
     shots = {
-        "Mousselin": (m, (2.2, -3.2, 1.6)),
-        "Gloupi": (g, (2.2, -3.4, 1.7)),
-        "Petalou": (p, (2.0, -3.6, 2.0)),
-        "Caillouc": (c, (2.4, -3.4, 1.6)),
+        "Mousselin": (m, (1.6, -5.2, 1.6)),
+        "Gloupi": (g, (1.6, -5.4, 1.8)),
+        "Petalou": (p, (1.6, -6.0, 1.6)),
+        "Caillouc": (c, (1.8, -5.4, 1.8)),
     }
     saved = (cam.location.copy(), cam.rotation_euler.copy(), cam.data.lens)
     cam.data.lens = 45
