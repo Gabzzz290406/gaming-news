@@ -215,6 +215,7 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
 - [ ] Prochaine étape (gabin) : modéliser les animaux dans Blender
   - [x] v1 des 4 communs (Mousselin, Gloupi, Pétalou, Caillouc) : modèles, textures mouchetées, auras, étincelles, animations de déplacement (à valider par gabin)
   - [x] v1 du dragon bleu des éclairs (idée de gabin) : vol, éclairs, metaballs (à valider ; rareté et zone à décider, sans doute Plaines Orageuses)
+  - [ ] Avis de gabin (2026-12-21) : dragon v1 « pas de belle qualité ». Idée : passer par un générateur 3D par IA (Meshy, Tripo, Rodin, déjà reliés à l'addon Blender ; ou Roblox Cube dans Studio ; ou Hunyuan3D gratuit), puis retouche, rig et animation dans Blender
   - [ ] Ensuite : les rares, épiques, légendaires, mythiques, puis les 7 gardiens et les 9 monstres
   - [ ] Passage dans Roblox : export FBX des modèles + animations, auras en ParticleEmitter / PointLight
 - [ ] Module Blender « Lagon » v1 (dalles mouchetées, bassin, falaises) : à valider par gabin, puis intégrer dans Roblox (export des textures en images ou des modèles)
