@@ -795,9 +795,9 @@ end
 
 local function setupLighting()
 	Lighting.ClockTime = 14.5
-	Lighting.Brightness = 2.4
+	Lighting.Brightness = 2
 	Lighting.Ambient = Color3.fromRGB(120, 115, 150)
-	Lighting.OutdoorAmbient = Color3.fromRGB(165, 160, 200)
+	Lighting.OutdoorAmbient = Color3.fromRGB(150, 146, 186)
 	Lighting.EnvironmentDiffuseScale = 0.6
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
 	atmosphere.Density = 0.18
@@ -820,8 +820,8 @@ end
 
 -- La carte est fermée : grande ceinture de falaises et murs invisibles derrière.
 local function buildEnclosure()
-	floor(Vector3.zero, WORLD_RADIUS + 40, 0, StyleKit.pick(palette.Grass), 4)
-	StyleKit.cliffRing(decor, Vector3.zero, WORLD_RADIUS, 60, 2)
+	floor(Vector3.zero, WORLD_RADIUS + 110, 0, StyleKit.pick(palette.Grass), 4)
+	StyleKit.cliffRing(decor, Vector3.zero, WORLD_RADIUS, 45, 3)
 	local wallRadius = WORLD_RADIUS + 90
 	local count = 48
 	for i = 1, count do

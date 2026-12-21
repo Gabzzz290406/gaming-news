@@ -20,7 +20,7 @@ StyleKit.Palette = {
 	},
 	Grout = rgb(52, 50, 88),
 	Cliff = { rgb(122, 118, 168), rgb(112, 108, 158), rgb(132, 126, 176) },
-	Grass = { rgb(96, 170, 92), rgb(110, 182, 98), rgb(86, 158, 86) },
+	Grass = { rgb(104, 164, 96), rgb(116, 174, 102), rgb(96, 154, 90) },
 	Water = rgb(90, 215, 225),
 	Sand = rgb(236, 220, 176),
 	Wood = rgb(120, 86, 70),
@@ -151,8 +151,8 @@ end
 -- Ceinture de falaises : ferme la carte (deux rangées, la seconde plus haute).
 function StyleKit.cliffRing(parent: Instance, center: Vector3, radius: number, height: number, rows: number?)
 	for row = 0, (rows or 2) - 1 do
-		local r = radius + row * 30
-		local count = math.floor(2 * math.pi * r / 22)
+		local r = radius + row * 38
+		local count = math.floor(2 * math.pi * r / 34)
 		for i = 1, count do
 			local angle = i / count * math.pi * 2 + random:NextNumber(-0.01, 0.01)
 			local position = center + Vector3.new(math.cos(angle) * r, 0, math.sin(angle) * r)
@@ -160,8 +160,8 @@ function StyleKit.cliffRing(parent: Instance, center: Vector3, radius: number, h
 				parent,
 				position,
 				angle,
-				height * (1 + row * 0.6) * random:NextNumber(0.8, 1.2),
-				random:NextNumber(20, 32)
+				height * (1 + row * 0.7) * random:NextNumber(0.8, 1.15),
+				random:NextNumber(40, 60)
 			)
 		end
 	end
