@@ -22,6 +22,11 @@ HERE = os.path.dirname(os.path.abspath(globals().get("__file__", "")))
 if not os.path.exists(os.path.join(HERE, "kit_textures.py")):
     HERE = r"C:\Users\gabin\Documents\gaming-news\jeu-roblox\blender"
 STUDS_PNG = os.path.normpath(os.path.join(HERE, "..", "assets", "textures", "studs_overlay.png"))
+# Vraies textures de Roblox Studio, copiées et converties sur le PC de gabin par
+# .studio/convert_roblox_tex.py (hors GitHub : ce sont des fichiers de Roblox).
+# Si elles sont là, studs_material s'en sert ; sinon il garde notre dessin maison.
+ROBLOX_TEX = os.path.normpath(os.path.join(HERE, "..", "..", ".studio", "roblox_textures"))
+USE_ROBLOX = os.path.exists(os.path.join(ROBLOX_TEX, "studs_tile.png"))
 
 
 def srgb(r, g, b, a=1.0):
@@ -48,6 +53,8 @@ def _mix_out(node):
 
 def studs_material(name, color, tile=1.0, rough=0.55, variation=0.06, linear=False):
     """color : (r, g, b) 0-255, ou couleur linéaire (r, g, b, a) si linear=True. tile : taille d'un carreau en mètres."""
+    if USE_ROBLOX:
+        return _roblox_studs(name, color, tile, rough, variation, linear)
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
     N, L = m.node_tree.nodes, m.node_tree.links
@@ -95,6 +102,81 @@ def studs_material(name, color, tile=1.0, rough=0.55, variation=0.06, linear=Fal
     bump.inputs["Distance"].default_value = 0.02
     L.new(img.outputs["Alpha"], bump.inputs["Height"])
     L.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+    return m
+
+
+def _box_image(N, L, vec, path, non_color=False):
+    img = N.new("ShaderNodeTexImage")
+    img.image = bpy.data.images.load(path, check_existing=True)
+    if non_color:
+        img.image.colorspace_settings.name = "Non-Color"
+    img.projection = "BOX"
+    img.projection_blend = 0.1
+    img.interpolation = "Cubic"
+    L.new(vec, img.inputs["Vector"])
+    return img
+
+
+def _roblox_studs(name, color, tile, rough, variation, linear):
+    """Version « vraie Roblox » : plots de studs.dds + relief du matériau Plastic + joints.
+
+    Une image Roblox = 2 x 2 plots, donc elle se répète tous les 2 x tile mètres.
+    Les images sont grises (128 = neutre) et se posent en « Overlay » sur la couleur,
+    comme Roblox teinte ses pièces.
+    """
+    m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    m.use_nodes = True
+    N, L = m.node_tree.nodes, m.node_tree.links
+    N.clear()
+    out = N.new("ShaderNodeOutputMaterial")
+    bsdf = N.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Roughness"].default_value = rough
+    L.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    tc = N.new("ShaderNodeTexCoord")
+    scale = N.new("ShaderNodeVectorMath")
+    scale.operation = "SCALE"
+    scale.inputs["Scale"].default_value = 1.0 / (2 * tile)
+    L.new(tc.outputs["Object"], scale.inputs[0])
+    vec = scale.outputs["Vector"]
+
+    # Couleur de base + légère variation par plot.
+    cells = N.new("ShaderNodeVectorMath")
+    cells.operation = "SCALE"
+    cells.inputs["Scale"].default_value = 2.0
+    L.new(vec, cells.inputs[0])
+    vor = N.new("ShaderNodeTexVoronoi")
+    vor.inputs["Randomness"].default_value = 0.0
+    L.new(cells.outputs["Vector"], vor.inputs["Vector"])
+    var = N.new("ShaderNodeMix")
+    var.data_type = "RGBA"
+    var.blend_type = "OVERLAY"
+    _sock(var, "Factor", "VALUE").default_value = variation
+    _sock(var, "A", "RGBA").default_value = tuple(color) if linear else srgb(*color)
+    L.new(vor.outputs["Color"], _sock(var, "B", "RGBA"))
+
+    studs_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "studs_tile.png"))
+    joints_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "joints.png"))
+    normal_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "studs_normal.png"), non_color=True)
+
+    over = N.new("ShaderNodeMix")
+    over.data_type = "RGBA"
+    over.blend_type = "OVERLAY"
+    _sock(over, "Factor", "VALUE").default_value = 1.0
+    L.new(_mix_out(var), _sock(over, "A", "RGBA"))
+    L.new(studs_img.outputs["Color"], _sock(over, "B", "RGBA"))
+    joints = N.new("ShaderNodeMix")
+    joints.data_type = "RGBA"
+    joints.blend_type = "OVERLAY"
+    _sock(joints, "Factor", "VALUE").default_value = 0.8
+    L.new(_mix_out(over), _sock(joints, "A", "RGBA"))
+    L.new(joints_img.outputs["Color"], _sock(joints, "B", "RGBA"))
+    L.new(_mix_out(joints), bsdf.inputs["Base Color"])
+
+    nmap = N.new("ShaderNodeNormalMap")
+    nmap.inputs["Strength"].default_value = 1.0
+    L.new(normal_img.outputs["Color"], nmap.inputs["Color"])
+    L.new(nmap.outputs["Normal"], bsdf.inputs["Normal"])
     return m
 
 
@@ -149,4 +231,4 @@ def _test_scene(out_dir):
 
 if __name__ == "__main__" and "--" in sys.argv and sys.argv.index("--") + 1 < len(sys.argv):
     _test_scene(sys.argv[sys.argv.index("--") + 1])
-print("Kit textures OK", STUDS_PNG, os.path.exists(STUDS_PNG))
+print("Kit textures OK", "textures Roblox" if USE_ROBLOX else "dessin maison", STUDS_PNG)
