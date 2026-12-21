@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797871710.2534907,
-    "seen": 1797871712.3021853,
-    "ast_hash": "544249eed9d53bf62dd427ffd17ec440",
+    "mtime": 1797873013.675868,
+    "seen": 1797873014.433579,
+    "ast_hash": "113fef10afcd0e22886fb9c8df9bfc35",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797871710.2537227,
-    "seen": 1797871712.302184,
-    "ast_hash": "4a700edce3f6406bbfc4911c5f4c6d82",
+    "mtime": 1797873013.6766324,
+    "seen": 1797873014.433578,
+    "ast_hash": "28f6dd6fb0f01c41985ab92a1e8b2130",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
@@ -159,6 +159,12 @@
     "mtime": 1797869903.322922,
     "seen": 1797871712.3021805,
     "ast_hash": "56c6e3546a44325588e7dfbfc4b30b36",
+    "semantic_hash": ""
+  },
+  "blender/module_lagon.py": {
+    "mtime": 1797872964.8475914,
+    "seen": 1797873014.433533,
+    "ast_hash": "77df34acdc0f1fc07593a0b83404e380",
     "semantic_hash": ""
   }
 }

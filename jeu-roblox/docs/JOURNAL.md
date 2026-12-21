@@ -2,6 +2,13 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Module Blender « Lagon » v1 (à valider par gabin)
+- Claude est maintenant branché au Blender ouvert de gabin (addon MCP, port 9876). Il a fallu recopier l'addon depuis Blender lui-même : l'app Claude range AppData dans son propre dossier.
+- **Demande de gabin** : des textures de qualité aux couleurs vives, avec les petits points visibles sur les plaques, et un module inspiré de son image (place en dalles, bassin turquoise, falaises herbues).
+- `blender/module_lagon.py` : matériaux procéduraux mouchetés (deux couches de points clairs et sombres + taches douces, teinte qui varie un peu par dalle), place en anneaux (centre sombre, bord clair, bordure continue), eau turquoise avec vaguelettes, nénuphars et fleurs, blocs dans l'eau, falaises en terrasses avec mousse épaisse, fougères.
+- Tout est dans la collection `Module_Lagon` de sa scène, refaite à chaque lancement. Rien n'est encore intégré dans Roblox : gabin valide d'abord dans Blender.
+- **Règle de gabin** : attendre son ordre avant de commencer quoi que ce soit.
+
 ## 2026-12-21 : Style low-poly pastel et map fermée (testé dans Studio)
 - **Décision de gabin** : le terrain réaliste ne lui plaît pas. Il a envoyé une image de référence : dalles de pierre lavande en cercles, falaises en blocs empilés avec de l'herbe dessus, eau turquoise plate, lumière douce. Il veut aussi une **map fermée**.
 - Le style a d'abord été validé dans Blender (`blender/style_test.py`, rendu sans écran). gabin : « C'est génial, c'est un meilleur rendu ».
