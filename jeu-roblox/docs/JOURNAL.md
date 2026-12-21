@@ -2,6 +2,11 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Idées des meilleurs jeux de farm
+- gabin m'a demandé de relever les bonnes idées des jeux de farm les plus joués. Sources : analyses de Grow a Garden, Bee Swarm Simulator, Pet Simulator 99 et Adopt Me.
+- Ajoutées dans la section 15 de la checklist (progression, collection, météo, social, confort, monétisation). Rien n'est codé.
+- Aussi dans la checklist : mutations à fabriquer par le farm (section 14, idée de gabin) et échelle de rareté étendue (idée en vrac).
+
 ## 2026-12-21 : Un gardien légendaire par zone
 - **Idée de gabin** : chaque zone a son animal légendaire, sur le modèle de Houlegrand : mer, volcan, cieux, foudre, air, glace, prismatique.
 - Nouvelle rareté **Gardien** (4 000 $/s, 9 s de capture, très rare, fuit souvent, annoncée au serveur).

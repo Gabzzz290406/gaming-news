@@ -137,6 +137,50 @@ Contrairement aux autres jeux, les mutations ne tombent pas au hasard : on les *
 - [ ] **P2** Améliorer l'atelier (fabrication plus rapide, plusieurs à la fois)
 - [ ] **P3** Mutations d'événement (saisons, météo)
 
+## 15. Bonnes idées des meilleurs jeux de farm Roblox (recherche du 2026-12-21)
+Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simulator 99 et Adopt Me, adaptées à notre jeu (on reprend les idées, jamais le contenu).
+
+**Boucle et progression**
+- [ ] **P1** Pouvoir atteindre la zone suivante en une ou deux sessions (courbe de prix calibrée), puis un premier rebirth dès la première session longue *(Pet Sim)*
+- [ ] **P1** Revenus hors ligne plus faibles que le jeu actif (ex. 50 %), plafonnés, pour que revenir reste intéressant *(Pet Sim 99)*
+- [ ] **P1** Créatures de l'enclos qui récoltent toutes seules les essences proches (auto-récolte) *(Pet Sim 99, Bee Swarm)*
+- [ ] **P2** Rebirth « faille » : recommencer pour un multiplicateur permanent, présenté comme un investissement *(Pet Sim 99)*
+- [ ] **P2** Difficulté qui suit la puissance du joueur (créatures plus fuyantes, zones plus dures) *(Bee Swarm)*
+- [ ] **P2** Boucles sur plusieurs durées : minute (capture), heure (fabrication de mutation), jour (quêtes), semaine (événement)
+
+**Créatures et collection**
+- [ ] **P1** Emplacements vides visibles dans l'index : l'envie de compléter la collection *(effet de collection incomplète)*
+- [ ] **P1** Variantes « Dorée » / « Arc-en-ciel » fabriquées en combinant plusieurs exemplaires de la même créature *(Adopt Me : Neon / Mega Neon)*
+- [ ] **P2** Créatures qui grandissent avec le temps passé dans l'enclos (bébé → adulte), avec bonus *(Adopt Me)*
+- [ ] **P2** Variantes « surdouées » très rares à la capture avec un bonus caché *(Bee Swarm : gifted)*
+- [ ] **P2** Rotation des créatures : certaines ne sont disponibles que pendant un temps, puis deviennent rares et précieuses à l'échange *(Adopt Me)*
+- [ ] **P2** Compagnon : une créature favorite qui suit le joueur et l'aide (bonus de vitesse, de capture) *(pets compagnons)*
+- [ ] **P3** Objet de fin de jeu à statistiques aléatoires qu'on peut relancer (ex. amulette de dresseur) *(Bee Swarm)*
+
+**Météo et événements**
+- [ ] **P1** Météo par zone (pluie, orage, neige, aurore) qui fait apparaître des créatures spéciales et booste certaines mutations *(Grow a Garden)*
+- [ ] **P1** Événements limités dans le temps avec créatures et mutations exclusives (Halloween, Noël, été) *(Grow a Garden, Bee Swarm)*
+- [ ] **P2** Défis chronométrés qui se rechargent (ex. une fois par heure) *(Bee Swarm)*
+- [ ] **P2** Événements annoncés à l'avance dans un calendrier, sans punir ceux qui ratent un jour
+
+**Social**
+- [ ] **P1** Inviter des amis et s'offrir des objets *(Grow a Garden)*
+- [ ] **P2** Échanges sécurisés de créatures (avec confirmation des deux côtés)
+- [ ] **P2** Afficher la réussite des autres : annonces, classements, parcelles visitables *(preuve sociale)*
+
+**Confort et ressenti**
+- [ ] **P1** Chiffres flottants qui grossissent avec la valeur gagnée, animations courtes et douces
+- [ ] **P1** Sons courts et lumineux de récolte, son plus aigu pour les raretés
+- [ ] **P1** Belle animation de capture (et de fabrication de mutation)
+- [ ] **P1** Téléportation en un bouton entre la parcelle, l'atelier et les zones *(Grow a Garden)*
+- [ ] **P1** Démarrage sans friction : on joue dans les 30 premières secondes *(Murder Mystery 2)*
+- [ ] **P1** Fonctionner sur téléphones peu puissants
+
+**Monétisation honnête**
+- [ ] **P2** Jouable entièrement sans Robux, pas de mur payant *(Grow a Garden)*
+- [ ] **P2** Game Passes, boosts temporaires, serveurs VIP, passe d'événement
+- [ ] **P3** Présence de l'équipe sur Discord et YouTube (annonces de mises à jour)
+
 ## 13. Idées en vrac (pas encore classées)
 - [ ] Idée de gabin : échelle de rareté complète et lisible. Proposition : ajouter « Peu commun » entre Commun et Rare, et « Secret » entre Mythique et Gardien, avec une couleur et un effet visuel par palier (contour, aura, particules), affichés partout (étiquette, index, annonces)
 - [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
