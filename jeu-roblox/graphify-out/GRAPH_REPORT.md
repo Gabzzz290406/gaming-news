@@ -1,17 +1,17 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 29 files · ~30,547 words
+- 30 files · ~33,223 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: .toml 3, (none) 2)
 
 ## Summary
-- 234 nodes · 392 edges · 15 communities (11 shown, 4 thin omitted)
-- Extraction: 95% EXTRACTED · 5% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.85)
+- 260 nodes · 436 edges · 13 communities (9 shown, 4 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9058ccc3`
+- Built from commit: `75f5e4b5`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,11 +20,9 @@
 - WorldService.luau
 - module_lagon.py
 - EggService.luau
-- StyleKit.luau
-- DataService.luau
+- dragon_eclair.py
 - creatures_communs.py
 - Jeu Roblox de farm
-- MonsterService.luau
 - WorldController.luau
 - Journal du projet
 - Checklist du jeu
@@ -48,39 +46,35 @@
   src/server/Services/WorldService.luau → src/server/Services/MonsterService.luau
 - `WorldService:ZoneAt()` --calls--> `flat()`  [INFERRED]
   src/server/Services/WorldService.luau → src/server/Services/MonsterService.luau
-- `zoneGround()` --calls--> `flat()`  [INFERRED]
-  src/server/Services/WorldService.luau → src/server/Services/MonsterService.luau
-- `borderCliffs()` --calls--> `StyleKit.cliffCluster()`  [INFERRED]
-  src/server/Services/WorldService.luau → src/server/World/StyleKit.luau
+- `spawnEgg()` --calls--> `EggModel.AddLabel()`  [INFERRED]
+  src/server/Services/EggService.luau → src/shared/EggModel.luau
+- `spawnEgg()` --calls--> `EggModel.Build()`  [INFERRED]
+  src/server/Services/EggService.luau → src/shared/EggModel.luau
 
 ## Import Cycles
 - None detected.
 
-## Communities (15 total, 4 thin omitted)
+## Communities (13 total, 4 thin omitted)
 
 ### Community 0 - "EnclosureService.luau"
 Cohesion: 0.12
-Nodes (8): DataService:Sync(), EnclosureService:Sell(), EnclosureService:SellPrice(), EnclosureService:Start(), formatSeconds(), hatchReady(), Config.FormatMoney(), Config.IncomeOf()
+Nodes (11): DataService:Start(), DataService:Sync(), defaultData(), load(), reconcile(), save(), withRetries(), EnclosureService:Sell() (+3 more)
 
 ### Community 1 - "WorldService.luau"
-Cohesion: 0.16
-Nodes (15): flat(), assignPlot(), borderCliffs(), buildVillage(), buildVillageGround(), buildZones(), lift(), sendHome() (+7 more)
+Cohesion: 0.11
+Nodes (31): flat(), assignPlot(), borderCliffs(), buildEnclosure(), buildVillage(), buildVillageGround(), buildZones(), lift() (+23 more)
 
 ### Community 2 - "module_lagon.py"
 Cohesion: 0.09
 Nodes (17): bevel(), box(), cliff_cluster(), cylinder(), link(), mix_out(), sector(), sock() (+9 more)
 
 ### Community 3 - "EggService.luau"
-Cohesion: 0.10
-Nodes (15): corner(), ShopController:Start(), capacity(), EggService:UpdateSpeed(), pickCreature(), remove(), spawnEgg(), tryPick() (+7 more)
+Cohesion: 0.06
+Nodes (21): corner(), ShopController:Start(), capacity(), EggService:UpdateSpeed(), pickCreature(), remove(), spawnEgg(), tryPick() (+13 more)
 
-### Community 4 - "StyleKit.luau"
-Cohesion: 0.26
-Nodes (16): buildEnclosure(), zoneGround(), cliffBlock(), rgb(), StyleKit.cliffCluster(), StyleKit.cliffRing(), StyleKit.cloud(), StyleKit.crystal() (+8 more)
-
-### Community 5 - "DataService.luau"
-Cohesion: 0.33
-Nodes (6): DataService:Start(), defaultData(), load(), reconcile(), save(), withRetries()
+### Community 4 - "dragon_eclair.py"
+Cohesion: 0.12
+Nodes (17): aura_mat(), bolt(), cone(), cyclic(), empty(), fcurves_of(), flat(), key_wave() (+9 more)
 
 ### Community 6 - "creatures_communs.py"
 Cohesion: 0.12
@@ -90,13 +84,9 @@ Nodes (27): aura(), aura_mat(), caillouc(), cone(), cyclic(), empty(), eyes(), f
 Cohesion: 0.25
 Nodes (7): Comment on joue, Installer les outils (une seule fois), Jeu Roblox de farm, Organisation, Où changer les réglages, Systèmes, Travailler
 
-### Community 8 - "MonsterService.luau"
-Cohesion: 0.32
-Nodes (3): build(), oval(), piece()
-
 ### Community 13 - "Journal du projet"
-Cohesion: 0.12
-Nodes (15): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), 2026-12-21 : Idées des meilleurs jeux de farm, 2026-12-21 : Les 4 créatures communes dans Blender (à valider par gabin) (+7 more)
+Cohesion: 0.11
+Nodes (16): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Dragon bleu des éclairs dans Blender (demande de gabin, à valider), 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), 2026-12-21 : Idées des meilleurs jeux de farm (+8 more)
 
 ### Community 14 - "Checklist du jeu"
 Cohesion: 0.12
@@ -108,17 +98,17 @@ Nodes (16): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sort
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `zoneGround()` connect `StyleKit.luau` to `WorldService.luau`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
-- **Should `EnclosureService.luau` be split into smaller, more focused modules?**
-  _Cohesion score 0.11578947368421053 - nodes in this community are weakly interconnected._
 - **Why does `Checklist du jeu` connect `Checklist du jeu` to `Journal du projet`?**
-  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+  _High betweenness centrality (0.011) - this node is a cross-community bridge._
+- **Should `EnclosureService.luau` be split into smaller, more focused modules?**
+  _Cohesion score 0.12380952380952381 - nodes in this community are weakly interconnected._
+- **Should `WorldService.luau` be split into smaller, more focused modules?**
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
 - **Should `module_lagon.py` be split into smaller, more focused modules?**
   _Cohesion score 0.08558558558558559 - nodes in this community are weakly interconnected._
 - **Should `EggService.luau` be split into smaller, more focused modules?**
-  _Cohesion score 0.0989247311827957 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06471631205673758 - nodes in this community are weakly interconnected._
+- **Should `dragon_eclair.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.12 - nodes in this community are weakly interconnected._
 - **Should `creatures_communs.py` be split into smaller, more focused modules?**
   _Cohesion score 0.11627906976744186 - nodes in this community are weakly interconnected._
-- **Should `Journal du projet` be split into smaller, more focused modules?**
-  _Cohesion score 0.11764705882352941 - nodes in this community are weakly interconnected._

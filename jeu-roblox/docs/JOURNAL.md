@@ -2,6 +2,13 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Dragon bleu des éclairs dans Blender (demande de gabin, à valider)
+- **Demande de gabin** : un dragon bleu avec des éclairs autour de lui et une animation de vol, avec les mêmes textures que le reste.
+- `blender/dragon_eclair.py` (collection `Dragon_Eclair`) : peau bleue mouchetée faite en metaballs (corps, cou, tête et queue fusionnent sans coutures), ventre clair, yeux jaunes lumineux, cornes blanches, crête et pointe de queue dorées, grandes ailes à membrane, pattes repliées avec griffes.
+- Neuf éclairs en zigzag qui clignotent autour de lui, une lumière bleue qui palpite, des étincelles et un halo au rendu.
+- Vol en boucle : battements d'ailes (montée lente, descente forte), corps qui monte quand les ailes descendent, queue qui ondule en vague, grand cercle penché au-dessus de la place.
+- Vidéo rendue image par image puis assemblée avec ffmpeg (l'export vidéo direct de Blender restait bloqué).
+
 ## 2026-12-21 : Les 4 créatures communes dans Blender (à valider par gabin)
 - **Feu vert de gabin** : intégrer les animaux avec de beaux rendus, de belles animations de déplacement, de belles textures et des auras lumineuses.
 - `blender/creatures_communs.py` (collection `Creatures_Communs`, posée sur la place du module Lagon) :
