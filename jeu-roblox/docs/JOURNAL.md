@@ -4,6 +4,7 @@ Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compl
 
 ## 2026-12-21 : Un monstre poursuivant à la place des portes
 - **Décision de gabin** : pas de portes à débloquer. Les zones sont ouvertes, mais un monstre poursuit le joueur, de plus en plus dangereux selon la zone.
+- **Idée de gabin** : on peut porter plusieurs œufs, mais ils alourdissent et font baisser la vitesse.
 - Proposition notée dans la checklist (section 3) : un monstre par zone, sac de créatures perdu si on se fait attraper, abris, équipement acheté avec l'argent. Rien n'est codé.
 
 ## 2026-12-21 : Idées des meilleurs jeux de farm

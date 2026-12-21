@@ -50,6 +50,7 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
   - Un monstre par zone (créature originale, à dessiner dans Blender plus tard), qui rôde, repère le joueur et le poursuit
   - Plus la zone est loin, plus il est rapide, voit de loin, est nombreux et reste longtemps en chasse
   - Les créatures capturées vont dans un **sac** ; elles ne sont en sécurité qu'une fois ramenées à l'enclos
+  - **Idée de gabin** : on peut porter plusieurs œufs à la fois, mais chacun alourdit le joueur et fait baisser sa vitesse (plus on en porte, plus le monstre a de chances de nous rattraper). À trancher : le jeu passe-t-il aux œufs (on ramasse un œuf, il éclot à l'enclos) ou garde-t-on la capture de créatures ?
   - Si le monstre t'attrape : retour au village et tu perds tout ou partie du sac (risque contre récompense)
   - Zones sûres : le village et des abris (feux de camp, huttes) où le monstre ne rentre pas
   - L'argent sert à s'équiper pour survivre plus loin : bottes de vitesse, répulsif, lanterne, bouclier, sac plus grand, filet plus rapide
