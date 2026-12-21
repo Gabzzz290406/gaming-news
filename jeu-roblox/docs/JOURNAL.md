@@ -2,6 +2,10 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Checklist du jeu
+- gabin a demandé une checklist de tout ce que le jeu doit contenir : `docs/CHECKLIST.md`, 12 catégories, fait / à faire, priorités P1 à P3.
+- Installations sur le PC de gabin reportées : PC perso éteint, PC pro refusé. À faire ce soir quand il l'allume.
+
 ## 2026-12-21 : Houlegrand refait (v2)
 - gabin a trouvé la première version « pas ouf ». Refaite avec des ovales lisses au lieu de plaques carrées : tête arrondie avec museau et bouche, dos plus sombre, ventre nacré, yeux sur les côtés avec iris doré et paupière, queue en trois segments qui s'affinent, nageoire en croissant, ailes de raie en deux ovales avec points lumineux, crête de corail en tubes avec boutons.
 - Le morceau `OceanGiant` dessine toute la silhouette ; `CustomEyes = true` désactive les yeux génériques.

@@ -1,17 +1,17 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 21 files · ~10,535 words
+- 22 files · ~11,576 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
 ## Summary
-- 100 nodes · 146 edges · 14 communities (8 shown, 6 thin omitted)
-- Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
+- 115 nodes · 161 edges · 15 communities (9 shown, 6 thin omitted)
+- Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ba4eae1b`
+- Built from commit: `ce24ec57`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -25,6 +25,7 @@
 - CreatureModel.luau
 - Remotes.event
 - Journal du projet
+- Checklist du jeu
 
 ## God Nodes (most connected - your core abstractions)
 1. `spawnWild()` - 8 edges
@@ -32,28 +33,28 @@
 3. `Remotes.event()` - 6 edges
 4. `buy()` - 5 edges
 5. `step()` - 5 edges
-6. `newPart()` - 4 edges
-7. `addEyes()` - 4 edges
-8. `ShopController:Start()` - 4 edges
-9. `adjustPrompt()` - 4 edges
-10. `Attributes.number()` - 4 edges
+6. `ShopController:Start()` - 4 edges
+7. `adjustPrompt()` - 4 edges
+8. `Attributes.number()` - 4 edges
+9. `tryCapture()` - 4 edges
+10. `WildService:Start()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `spawnWild()` --calls--> `CreatureModel.AddLabel()`  [INFERRED]
-  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
-- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
   jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `ShopController:Start()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/client/Controllers/ShopController.luau → jeu-roblox/src/shared/Remotes.luau
 - `adjustPrompt()` --calls--> `Config.CaptureTimeOf()`  [INFERRED]
   jeu-roblox/src/client/Controllers/WorldController.luau → jeu-roblox/src/shared/Config/init.luau
+- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
+  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `EnclosureService:Init()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/server/Services/EnclosureService.luau → jeu-roblox/src/shared/Remotes.luau
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 6 thin omitted)
+## Communities (15 total, 6 thin omitted)
 
 ### Community 0 - "replicatedstorage_shared_config"
 Cohesion: 0.17
@@ -84,8 +85,12 @@ Cohesion: 0.40
 Nodes (5): EnclosureService:Init(), UpgradeService:Init(), WildService:Init(), getFolder(), Remotes.event()
 
 ### Community 13 - "Journal du projet"
-Cohesion: 0.29
-Nodes (6): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), Idées pas encore faites, Journal du projet
+Cohesion: 0.22
+Nodes (7): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), Idées pas encore faites, Journal du projet
+
+### Community 14 - "Checklist du jeu"
+Cohesion: 0.15
+Nodes (13): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sortie, 1. Boucle de jeu principale, 2. Créatures, 3. Monde et zones, 4. Progression et économie, 5. Collection et objectifs (+5 more)
 
 ## Knowledge Gaps
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -94,10 +99,10 @@ Nodes (6): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Graphe d
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Config.CaptureTimeOf()` connect `WildService.luau` to `replicatedstorage_shared_config`, `init.luau`?**
-  _High betweenness centrality (0.067) - this node is a cross-community bridge._
+  _High betweenness centrality (0.050) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `spawnWild()` (e.g. with `Config.CaptureTimeOf()` and `CreatureModel.AddLabel()`) actually correct?**
   _`spawnWild()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Why does `spawnWild()` connect `WildService.luau` to `CreatureModel.luau`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
+  _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Why does `Remotes.event()` connect `Remotes.event` to `replicatedstorage_shared_config`?**
-  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+  _High betweenness centrality (0.030) - this node is a cross-community bridge._
