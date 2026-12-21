@@ -1,5 +1,5 @@
 --!strict
--- Panneau « Améliorations » : zone suivante, place d'enclos, meilleur filet.
+-- Panneau « Améliorations » : place d'enclos, plus grand sac, meilleures bottes.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -101,9 +101,9 @@ function ShopController:Start()
 		rows[key] = { Title = title, Info = info, Button = button }
 	end
 
-	row("Zone", 1)
-	row("Slot", 2)
-	row("Net", 3)
+	row("Slot", 1)
+	row("Bag", 2)
+	row("Boots", 3)
 
 	local function setButton(button: TextButton, price: number?)
 		if price then
@@ -121,14 +121,6 @@ function ShopController:Start()
 	end
 
 	local function refresh()
-		local zones = Attributes.number(player, "Zones", 1)
-		local nextZone = Config.Zones[zones + 1]
-		rows.Zone.Title.Text = if nextZone then nextZone.Name else "Toutes les zones"
-		rows.Zone.Info.Text = if nextZone
-			then `Nouvelle zone ({zones + 1}/{#Config.Zones})`
-			else "Tout est débloqué !"
-		setButton(rows.Zone.Button, if nextZone then nextZone.Price else nil)
-
 		local slots = Attributes.number(player, "Slots", Config.Economy.StartingSlots)
 		rows.Slot.Title.Text = "Agrandir l'enclos"
 		rows.Slot.Info.Text = `{slots} → {slots + 1} places`
@@ -137,30 +129,36 @@ function ShopController:Start()
 			if slots < Config.Economy.MaxSlots then Config.Economy.SlotPrice(slots) else nil
 		)
 
-		local netLevel = Attributes.number(player, "NetLevel", 1)
-		local nextNet = Config.Economy.Nets[netLevel + 1]
-		rows.Net.Title.Text = if nextNet then nextNet.Name else "Meilleur filet"
-		rows.Net.Info.Text = if nextNet
-			then `Capture {math.floor((1 - nextNet.CaptureFactor) * 100 + 0.5)} % plus rapide`
-			else "Tu as le meilleur filet"
-		setButton(rows.Net.Button, if nextNet then nextNet.Price else nil)
+		local bagLevel = Attributes.number(player, "BagLevel", 1)
+		local nextBag = Config.Economy.Bags[bagLevel + 1]
+		rows.Bag.Title.Text = if nextBag then nextBag.Name else "Plus grand sac"
+		rows.Bag.Info.Text = if nextBag then `Porte {nextBag.Capacity} œufs` else "Tu as le plus grand sac"
+		setButton(rows.Bag.Button, if nextBag then nextBag.Price else nil)
+
+		local bootsLevel = Attributes.number(player, "BootsLevel", 1)
+		local nextBoots = Config.Economy.Boots[bootsLevel + 1]
+		rows.Boots.Title.Text = if nextBoots then nextBoots.Name else "Meilleures bottes"
+		rows.Boots.Info.Text = if nextBoots
+			then `+{nextBoots.Bonus} de vitesse`
+			else "Tu as les meilleures bottes"
+		setButton(rows.Boots.Button, if nextBoots then nextBoots.Price else nil)
 	end
 
-	rows.Zone.Button.Activated:Connect(function()
-		upgrade:FireServer("Zone", (Attributes.number(player, "Zones", 1)) + 1)
-	end)
 	rows.Slot.Button.Activated:Connect(function()
 		upgrade:FireServer("Slot")
 	end)
-	rows.Net.Button.Activated:Connect(function()
-		upgrade:FireServer("Net")
+	rows.Bag.Button.Activated:Connect(function()
+		upgrade:FireServer("Bag")
+	end)
+	rows.Boots.Button.Activated:Connect(function()
+		upgrade:FireServer("Boots")
 	end)
 	toggle.Activated:Connect(function()
 		panel.Visible = not panel.Visible
 		refresh()
 	end)
 
-	for _, attribute in { "Money", "Zones", "Slots", "NetLevel" } do
+	for _, attribute in { "Money", "Slots", "BagLevel", "BootsLevel" } do
 		player:GetAttributeChangedSignal(attribute):Connect(function()
 			if panel.Visible then
 				refresh()

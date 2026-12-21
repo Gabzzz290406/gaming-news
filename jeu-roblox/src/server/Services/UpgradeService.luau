@@ -1,18 +1,21 @@
 --!strict
--- Achats avec l'argent du jeu : débloquer la zone suivante, agrandir l'enclos,
--- améliorer le filet. Le client envoie une demande, le serveur vérifie tout.
+-- Achats avec l'argent du jeu : agrandir l'enclos, un plus grand sac, de
+-- meilleures bottes. Le client envoie une demande, le serveur vérifie tout.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local Remotes = require(ReplicatedStorage.Shared.Remotes)
 local DataService = require(script.Parent.DataService)
-local WorldService = require(script.Parent.WorldService)
 
 local UpgradeService = {}
 
 local notify: RemoteEvent
 local upgrade: RemoteEvent
+
+-- Se déclenche avec (player) après un achat de sac ou de bottes.
+local changedEvent = Instance.new("BindableEvent")
+UpgradeService.GearChanged = changedEvent.Event
 
 local function buy(player: Player, price: number): boolean
 	if DataService:AddMoney(player, -price) then
@@ -22,27 +25,6 @@ local function buy(player: Player, price: number): boolean
 	local money = if data then data.Money else 0
 	notify:FireClient(player, `Il te manque {Config.FormatMoney(price - money)}`, "Error")
 	return false
-end
-
-function UpgradeService:UnlockZone(player: Player, zoneIndex: number)
-	local data = DataService:Get(player)
-	if not data then
-		return
-	end
-	if zoneIndex <= data.Zones then
-		return
-	end
-	if zoneIndex ~= data.Zones + 1 then
-		notify:FireClient(player, "Débloque d'abord la zone d'avant !", "Error")
-		return
-	end
-	local zone = Config.Zones[zoneIndex]
-	if not zone or not buy(player, zone.Price) then
-		return
-	end
-	data.Zones = zoneIndex
-	DataService:Sync(player)
-	notify:FireClient(player, `{zone.Name} débloquée !`, "Success")
 end
 
 function UpgradeService:BuySlot(player: Player)
@@ -62,22 +44,42 @@ function UpgradeService:BuySlot(player: Player)
 	notify:FireClient(player, `Enclos agrandi : {data.Slots} places`, "Success")
 end
 
-function UpgradeService:BuyNet(player: Player)
+function UpgradeService:BuyBag(player: Player)
 	local data = DataService:Get(player)
 	if not data then
 		return
 	end
-	local nextNet = Config.Economy.Nets[data.NetLevel + 1]
-	if not nextNet then
-		notify:FireClient(player, "Tu as déjà le meilleur filet.", "Error")
+	local nextBag = Config.Economy.Bags[data.BagLevel + 1]
+	if not nextBag then
+		notify:FireClient(player, "Tu as déjà le plus grand sac.", "Error")
 		return
 	end
-	if not buy(player, nextNet.Price) then
+	if not buy(player, nextBag.Price) then
 		return
 	end
-	data.NetLevel += 1
+	data.BagLevel += 1
 	DataService:Sync(player)
-	notify:FireClient(player, `Nouveau filet : {nextNet.Name}`, "Success")
+	changedEvent:Fire(player)
+	notify:FireClient(player, `Nouveau sac : {nextBag.Name} ({nextBag.Capacity} œufs)`, "Success")
+end
+
+function UpgradeService:BuyBoots(player: Player)
+	local data = DataService:Get(player)
+	if not data then
+		return
+	end
+	local nextBoots = Config.Economy.Boots[data.BootsLevel + 1]
+	if not nextBoots then
+		notify:FireClient(player, "Tu as déjà les meilleures bottes.", "Error")
+		return
+	end
+	if not buy(player, nextBoots.Price) then
+		return
+	end
+	data.BootsLevel += 1
+	DataService:Sync(player)
+	changedEvent:Fire(player)
+	notify:FireClient(player, `Nouvelles bottes : {nextBoots.Name}`, "Success")
 end
 
 function UpgradeService:Init()
@@ -86,27 +88,15 @@ function UpgradeService:Init()
 end
 
 function UpgradeService:Start()
-	upgrade.OnServerEvent:Connect(function(player, kind, arg)
-		if kind == "Zone" and type(arg) == "number" then
-			UpgradeService:UnlockZone(player, arg)
-		elseif kind == "Slot" then
+	upgrade.OnServerEvent:Connect(function(player, kind)
+		if kind == "Slot" then
 			UpgradeService:BuySlot(player)
-		elseif kind == "Net" then
-			UpgradeService:BuyNet(player)
+		elseif kind == "Bag" then
+			UpgradeService:BuyBag(player)
+		elseif kind == "Boots" then
+			UpgradeService:BuyBoots(player)
 		end
 	end)
-
-	for _, zone in WorldService.Zones do
-		local gate = zone.Gate
-		if gate then
-			local prompt = gate:FindFirstChild("UnlockPrompt", true) :: ProximityPrompt?
-			if prompt then
-				prompt.Triggered:Connect(function(player)
-					UpgradeService:UnlockZone(player, zone.Index)
-				end)
-			end
-		end
-	end
 end
 
 return UpgradeService

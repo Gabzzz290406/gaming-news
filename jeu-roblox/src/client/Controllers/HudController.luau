@@ -1,6 +1,7 @@
 --!strict
--- Affiche l'argent, le gain par seconde et l'enclos en haut de l'écran,
--- ainsi que les messages envoyés par le serveur.
+-- Affiche l'argent, le gain par seconde, l'enclos et le sac en haut de l'écran,
+-- la zone où l'on se trouve, l'alerte quand un monstre nous poursuit, et les
+-- messages envoyés par le serveur.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -65,9 +66,24 @@ function HudController:Start()
 	enclosure.Position = UDim2.fromScale(0.52, 0.08)
 	enclosure.Size = UDim2.fromScale(0.45, 0.5)
 
-	local net = label(bar, "", Color3.fromRGB(190, 200, 255))
-	net.Position = UDim2.fromScale(0.52, 0.6)
-	net.Size = UDim2.fromScale(0.45, 0.35)
+	local bag = label(bar, "", Color3.fromRGB(190, 200, 255))
+	bag.Position = UDim2.fromScale(0.52, 0.6)
+	bag.Size = UDim2.fromScale(0.45, 0.35)
+
+	local zoneLabel = label(gui, "", Color3.new(1, 1, 1))
+	zoneLabel.AnchorPoint = Vector2.new(1, 0)
+	zoneLabel.Position = UDim2.new(1, -12, 0, 8)
+	zoneLabel.Size = UDim2.fromOffset(300, 50)
+	zoneLabel.TextXAlignment = Enum.TextXAlignment.Right
+
+	local alert = label(gui, "", Color3.fromRGB(255, 255, 255))
+	alert.AnchorPoint = Vector2.new(0.5, 1)
+	alert.Position = UDim2.new(0.5, 0, 1, -110)
+	alert.Size = UDim2.fromOffset(520, 44)
+	alert.BackgroundColor3 = Color3.fromRGB(200, 30, 40)
+	alert.BackgroundTransparency = 0.15
+	alert.Visible = false
+	corner(alert, 12)
 
 	local toasts = Instance.new("Frame")
 	toasts.BackgroundTransparency = 1
@@ -88,13 +104,50 @@ function HudController:Start()
 		income.Text = "+" .. Config.FormatMoney(Attributes.number(player, "Income", 0)) .. "/s"
 		enclosure.Text =
 			`Enclos {Attributes.number(player, "Used", 0)}/{Attributes.number(player, "Slots", 0)}`
-		local netInfo = Config.Economy.Nets[Attributes.number(player, "NetLevel", 1)]
-		net.Text = if netInfo then netInfo.Name else ""
+		local load = Attributes.number(player, "BagWeight", 0)
+		bag.Text = `Sac {Attributes.number(player, "Bag", 0)}/{Attributes.number(player, "BagMax", 3)}`
+			.. (if load > 0 then ` · poids {load}` else "")
 	end
-	for _, attribute in { "Money", "Income", "Used", "Slots", "NetLevel" } do
+	for _, attribute in { "Money", "Income", "Used", "Slots", "Bag", "BagMax", "BagWeight" } do
 		player:GetAttributeChangedSignal(attribute):Connect(refresh)
 	end
 	refresh()
+
+	local function updateAlert()
+		local by = player:GetAttribute("ChasedBy")
+		alert.Visible = type(by) == "string"
+		alert.Text = if type(by) == "string" then `⚠ {by} te poursuit ! Fuis vers un abri !` else ""
+	end
+	player:GetAttributeChangedSignal("ChasedBy"):Connect(updateAlert)
+	updateAlert()
+
+	-- Zone actuelle (même calcul que le serveur, d'après la config).
+	task.spawn(function()
+		while true do
+			task.wait(0.5)
+			local character = player.Character
+			local root = character and character:FindFirstChild("HumanoidRootPart") :: BasePart?
+			local text = ""
+			if root then
+				local p = root.Position
+				if Vector3.new(p.X, 0, p.Z).Magnitude < 130 and p.Y < 60 then
+					text = "Village · zone sûre"
+				else
+					for index, zone in Config.Zones do
+						local distance = Vector3.new(p.X - zone.Center.X, 0, p.Z - zone.Center.Z).Magnitude
+						local inside = distance <= zone.Radius
+							and (if zone.Floating then p.Y > zone.Center.Y - 30 else p.Y < 120)
+						if inside then
+							local stars = math.ceil(index / 2)
+							text = `{zone.Name} · danger {string.rep("★", stars)}`
+							break
+						end
+					end
+				end
+			end
+			zoneLabel.Text = text
+		end
+	end)
 
 	Remotes.event("Notify").OnClientEvent:Connect(function(text: string, kind: string?)
 		local color = Color3.new(1, 1, 1)

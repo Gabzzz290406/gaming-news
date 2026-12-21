@@ -297,10 +297,14 @@ function WorldService:RandomGround(zone: ZoneArea, rng: Random?, margin: number?
 end
 
 -- Hauteur du sol d'une zone en (x, z), ou nil si ce n'est pas du sol praticable.
-function WorldService:GroundAt(zone: ZoneArea, x: number, z: number): Vector3?
+-- lenient : accepte l'eau et les pentes (pour les monstres).
+function WorldService:GroundAt(zone: ZoneArea, x: number, z: number, lenient: boolean?): Vector3?
 	local fromY = if zone.Floating then zone.Center.Y + 60 else 110
 	local hit = groundHit(x, z, fromY)
-	if not hit or hit.Material == Enum.Material.Water or hit.Normal.Y < 0.7 then
+	if not hit then
+		return nil
+	end
+	if not lenient and (hit.Material == Enum.Material.Water or hit.Normal.Y < 0.7) then
 		return nil
 	end
 	if zone.Floating and hit.Position.Y < zone.Center.Y - 12 then
@@ -328,8 +332,8 @@ local function buildContinent()
 		local distance = CONTINENT_RADIUS + random:NextNumber(-30, 20)
 		local material = if random:NextNumber() < 0.5 then Enum.Material.Sand else Enum.Material.Grass
 		terrain:FillBall(
-			Vector3.new(math.cos(angle) * distance, -26, math.sin(angle) * distance),
-			random:NextNumber(34, 60),
+			Vector3.new(math.cos(angle) * distance, -52, math.sin(angle) * distance),
+			random:NextNumber(40, 54),
 			material
 		)
 	end
@@ -376,6 +380,24 @@ local function buildPath(zone: Config.Zone)
 	)
 end
 
+-- Bords irréguliers : des bosses de la même matière tout autour de la zone.
+local function roughEdges(zone: Config.Zone, top: number)
+	for k = 1, 22 do
+		local angle = k / 22 * math.pi * 2 + random:NextNumber(-0.1, 0.1)
+		local distance = zone.Radius + random:NextNumber(-12, 6)
+		local radius = random:NextNumber(16, 26)
+		terrain:FillBall(
+			Vector3.new(
+				zone.Center.X + math.cos(angle) * distance,
+				top - radius + random:NextNumber(0, 1.5),
+				zone.Center.Z + math.sin(angle) * distance
+			),
+			radius,
+			zone.Material
+		)
+	end
+end
+
 local function zoneGround(zone: Config.Zone)
 	local c = zone.Center
 	if zone.Floating then
@@ -391,6 +413,16 @@ local function zoneGround(zone: Config.Zone)
 	elseif c.Y > 0 then
 		-- Plateau, avec une rampe côté village.
 		terrain:FillCylinder(CFrame.new(c.X, (c.Y - 10) / 2, c.Z), c.Y + 10, zone.Radius, zone.Material)
+		-- Pentes arrondies autour du plateau.
+		for k = 1, 26 do
+			local angle = k / 26 * math.pi * 2
+			terrain:FillBall(
+				Vector3.new(c.X + math.cos(angle) * zone.Radius, 0, c.Z + math.sin(angle) * zone.Radius),
+				c.Y + random:NextNumber(-2, 4),
+				Enum.Material.Rock
+			)
+		end
+		terrain:FillCylinder(CFrame.new(c.X, c.Y - 2, c.Z), 4, zone.Radius - 2, zone.Material)
 		local direction = zoneDirection(zone)
 		local top = flat(c) - direction * (zone.Radius - 8)
 		ramp(top - direction * 110, top + Vector3.new(0, c.Y, 0), 24, zone.Material)
@@ -403,6 +435,7 @@ local function zoneGround(zone: Config.Zone)
 		ramp(rim - direction * 90 + Vector3.new(0, c.Y, 0), rim, 22, Enum.Material.Rock)
 	else
 		terrain:FillCylinder(CFrame.new(c.X, -3, c.Z), 6, zone.Radius, zone.Material)
+		roughEdges(zone, 0)
 	end
 end
 
@@ -419,7 +452,7 @@ local function scatter(zone: ZoneArea, count: number, place: (Vector3) -> ())
 	end
 end
 
-DECOR.Prairie = function(zone, def)
+DECOR.Prairie = function(zone: ZoneArea, def: Config.Zone)
 	for _ = 1, 8 do
 		local angle = random:NextNumber(0, math.pi * 2)
 		local distance = random:NextNumber(20, zone.Radius - 30)
@@ -443,7 +476,7 @@ DECOR.Prairie = function(zone, def)
 	end)
 end
 
-DECOR.Foret = function(zone, def)
+DECOR.Foret = function(zone: ZoneArea, def: Config.Zone)
 	scatter(zone, 70, function(p)
 		tree(
 			p,
@@ -454,7 +487,7 @@ DECOR.Foret = function(zone, def)
 	scatter(zone, 50, mushroom)
 end
 
-DECOR.Lagon = function(zone)
+DECOR.Lagon = function(zone: ZoneArea, _def: Config.Zone)
 	local c = zone.Center
 	-- Le lagon s'ouvre vers la mer (côté +X) ; la plage reste côté village.
 	local water = c + Vector3.new(60, 0, 0)
@@ -470,7 +503,7 @@ DECOR.Lagon = function(zone)
 	end)
 end
 
-DECOR.Volcan = function(zone)
+DECOR.Volcan = function(zone: ZoneArea, _def: Config.Zone)
 	local c = zone.Center
 	terrain:FillBall(c + Vector3.new(0, -50, 0), 95, Enum.Material.Basalt)
 	terrain:FillCylinder(CFrame.new(c.X, 40, c.Z), 8, 18, Enum.Material.CrackedLava)
@@ -507,7 +540,7 @@ DECOR.Volcan = function(zone)
 	end)
 end
 
-DECOR.Glace = function(zone)
+DECOR.Glace = function(zone: ZoneArea, _def: Config.Zone)
 	local c = zone.Center
 	for i = 1, 6 do
 		local angle = i / 6 * math.pi * 2 + random:NextNumber(-0.2, 0.2)
@@ -540,7 +573,7 @@ DECOR.Glace = function(zone)
 	end)
 end
 
-DECOR.Orage = function(zone, def)
+DECOR.Orage = function(zone: ZoneArea, def: Config.Zone)
 	scatter(zone, 30, function(p)
 		rock(p, Color3.fromRGB(55, 58, 75), random:NextNumber(3, 8))
 	end)
@@ -568,7 +601,7 @@ DECOR.Orage = function(zone, def)
 	end)
 end
 
-DECOR.Brise = function(zone)
+DECOR.Brise = function(zone: ZoneArea, _def: Config.Zone)
 	local c = zone.Center
 	for _ = 1, 10 do
 		local angle = random:NextNumber(0, math.pi * 2)
@@ -589,7 +622,7 @@ DECOR.Brise = function(zone)
 	scatter(zone, 60, flower)
 end
 
-DECOR.Etoiles = function(zone, def)
+DECOR.Etoiles = function(zone: ZoneArea, def: Config.Zone)
 	local c = zone.Center
 	for _ = 1, 30 do
 		part({
@@ -612,7 +645,7 @@ DECOR.Etoiles = function(zone, def)
 	end)
 end
 
-DECOR.Prisme = function(zone)
+DECOR.Prisme = function(zone: ZoneArea, _def: Config.Zone)
 	local hues = { 0, 0.08, 0.16, 0.33, 0.5, 0.66, 0.8 }
 	scatter(zone, 40, function(p)
 		crystal(p, Color3.fromHSV(hues[random:NextInteger(1, #hues)], 0.6, 1), random:NextNumber(4, 12))
@@ -684,8 +717,11 @@ local function lift(from: Vector3, to: Vector3, label: string)
 	local cooldown: { [Player]: number } = {}
 	pad.Touched:Connect(function(hit)
 		local character = hit.Parent
-		local player = character and Players:GetPlayerFromCharacter(character)
-		if not player or not character or (cooldown[player] or 0) > os.clock() then
+		if not character or not character:IsA("Model") then
+			return
+		end
+		local player = Players:GetPlayerFromCharacter(character)
+		if not player or (cooldown[player] or 0) > os.clock() then
 			return
 		end
 		cooldown[player] = os.clock() + 2
@@ -702,7 +738,7 @@ local function zoneSign(def: Config.Zone, position: Vector3, index: number)
 		Material = Enum.Material.Wood,
 	})
 	local danger = string.rep("★", math.ceil(index / 2)) .. string.rep("☆", 5 - math.ceil(index / 2))
-	sign(post, { def.Name, `Danger {danger}` }, Vector3.new(0, 8, 0), 300)
+	sign(post, { def.Name, `Danger {danger}` }, Vector3.new(0, 8, 0), 140)
 end
 
 local function buildZones()
@@ -815,7 +851,7 @@ local function buildVillage()
 		Transparency = 1,
 		CanCollide = false,
 	})
-	sign(villageSign, { "Village", "Zone sûre" }, Vector3.zero, 120)
+	sign(villageSign, { "Village", "Zone sûre" }, Vector3.zero, 60)
 
 	local plotsFolder = Instance.new("Folder")
 	plotsFolder.Name = "Plots"
@@ -869,7 +905,7 @@ local function buildVillage()
 			Material = Enum.Material.Wood,
 			Parent = model,
 		})
-		local label = sign(signPost, { "Parcelle libre" }, Vector3.new(0, 6, 0), 150)
+		local label = sign(signPost, { "Parcelle libre" }, Vector3.new(0, 6, 0), 70)
 
 		local creatures = Instance.new("Folder")
 		creatures.Name = "Creatures"

@@ -9,13 +9,19 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 
+export type Incubating = {
+	Name: string, -- la créature qui sortira de l'œuf
+	Ready: number, -- os.time() de l'éclosion
+}
+
 export type PlayerData = {
 	Money: number,
 	Creatures: { string }, -- noms des créatures dans l'enclos, dans l'ordre des places
+	Incubating: { Incubating }, -- œufs posés dans l'enclos qui n'ont pas encore éclos
 	Slots: number,
-	NetLevel: number,
-	Zones: number, -- nombre de zones débloquées (1 = seulement la première)
-	Captured: number, -- total de captures (statistique)
+	BagLevel: number,
+	BootsLevel: number,
+	Hatched: number, -- total d'œufs éclos (statistique)
 }
 
 local AUTOSAVE_INTERVAL = 120
@@ -34,10 +40,11 @@ local function defaultData(): PlayerData
 	return {
 		Money = Config.Economy.StartingMoney,
 		Creatures = {},
+		Incubating = {},
 		Slots = Config.Economy.StartingSlots,
-		NetLevel = 1,
-		Zones = 1,
-		Captured = 0,
+		BagLevel = 1,
+		BootsLevel = 1,
+		Hatched = 0,
 	}
 end
 
@@ -59,6 +66,13 @@ local function reconcile(saved: any): PlayerData
 		end
 	end
 	data.Creatures = valid
+	local eggs = {}
+	for _, egg in data.Incubating do
+		if type(egg) == "table" and Config.Creatures[egg.Name] and type(egg.Ready) == "number" then
+			table.insert(eggs, { Name = egg.Name, Ready = egg.Ready })
+		end
+	end
+	data.Incubating = eggs
 	return data
 end
 
@@ -86,9 +100,9 @@ function DataService:Sync(player: Player)
 	player:SetAttribute("Money", data.Money)
 	player:SetAttribute("Income", income)
 	player:SetAttribute("Slots", data.Slots)
-	player:SetAttribute("Used", #data.Creatures)
-	player:SetAttribute("NetLevel", data.NetLevel)
-	player:SetAttribute("Zones", data.Zones)
+	player:SetAttribute("Used", #data.Creatures + #data.Incubating)
+	player:SetAttribute("BagLevel", data.BagLevel)
+	player:SetAttribute("BootsLevel", data.BootsLevel)
 end
 
 local function load(player: Player)
