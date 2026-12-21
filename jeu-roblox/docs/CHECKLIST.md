@@ -23,7 +23,15 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [x] Houlegrand v2 (formes lisses)
 - [x] Idée de gabin : un gardien légendaire par zone élémentaire (rareté « Gardien »)
 - [x] Gardiens ajoutés au jeu avec des modèles **provisoires** en pièces : Houlegrand (Mer), Fournaise (Volcan), Givrecorne (Glace), Tonnebouc (Foudre), Tourbillon (Air), Lumirion (Cieux), Iridor (Prisme)
-- [ ] **P1** Modèle 3D Blender de Houlegrand (Mer)
+- [ ] **P1** Méthode Blender proposée (pour chaque créature) :
+  1. Fiche validée par gabin : silhouette, couleurs, taille, détails
+  2. Modèle dans Blender piloté par Claude (formes lisses, peu de triangles pour Roblox)
+  3. Couleurs et textures (peintes puis « bakées » en une texture)
+  4. Squelette + animations : attente, marche, fuite, éclosion, joie
+  5. Rendus d'aperçu envoyés à gabin, corrections jusqu'à validation
+  6. Export FBX, import dans Studio (MeshPart + os + animations), test en jeu
+  7. Les rendus Blender servent aussi d'icônes pour l'index et la boutique
+- [ ] **P1** Modèle 3D Blender de Houlegrand (Mer), premier essai de la méthode
 - [ ] **P1** Modèle 3D Blender de Fournaise (Volcan)
 - [ ] **P1** Modèle 3D Blender de Givrecorne (Glace)
 - [ ] **P1** Modèle 3D Blender de Tonnebouc (Foudre)
