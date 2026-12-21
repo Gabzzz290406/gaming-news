@@ -741,6 +741,18 @@ local function zoneSign(def: Config.Zone, position: Vector3, index: number)
 	sign(post, { def.Name, `Danger {danger}` }, Vector3.new(0, 8, 0), 140)
 end
 
+-- Le terrain qu'on vient de remplir n'est touché par les rayons qu'après une
+-- mise à jour de la physique : on attend un peu avant de poser le décor.
+local function waitForTerrain()
+	for _ = 1, 5 do
+		task.wait()
+	end
+	local deadline = os.clock() + 5
+	while not groundHit(0, 0, 50) and os.clock() < deadline do
+		task.wait(0.1)
+	end
+end
+
 local function buildZones()
 	for index, def in Config.Zones do
 		local zone: ZoneArea = {
@@ -754,6 +766,7 @@ local function buildZones()
 		zoneGround(def)
 		buildPath(def)
 	end
+	waitForTerrain()
 	-- Le décor vient après tout le terrain (il se pose dessus).
 	for index, def in Config.Zones do
 		local zone = WorldService.Zones[index]

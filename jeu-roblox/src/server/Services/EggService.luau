@@ -139,7 +139,7 @@ local function tryPick(player: Player, egg: WildEgg)
 	notify:FireClient(player, `Œuf {rarityName} ramassé ({#bag}/{capacity(player)})`, rarityName)
 end
 
-local function spawnEgg(zone: WorldService.ZoneArea)
+local function spawnEgg(zone: WorldService.ZoneArea, quiet: boolean?)
 	local position = WorldService:RandomGround(zone, random)
 	if not position then
 		return
@@ -190,7 +190,7 @@ local function spawnEgg(zone: WorldService.ZoneArea)
 	model.Parent = folder
 	table.insert(eggs, egg)
 
-	if rarity.Announce then
+	if rarity.Announce and not quiet then
 		notify:FireAllClients(`Un œuf {def.Rarity} est apparu dans {zone.Name} !`, def.Rarity)
 	end
 end
@@ -282,7 +282,7 @@ function EggService:Start()
 	-- Remplit les zones au démarrage, puis garde le compte.
 	for _, zone in WorldService.Zones do
 		for _ = 1, math.floor(Config.Zones[zone.Index].MaxEggs * 0.7) do
-			spawnEgg(zone)
+			spawnEgg(zone, true)
 		end
 	end
 

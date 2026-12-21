@@ -210,6 +210,7 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
 - [ ] **P3** Présence de l'équipe sur Discord et YouTube (annonces de mises à jour)
 
 ## 13. Idées en vrac (pas encore classées)
+- [ ] Idée (question de gabin, 2026-12-21) : style « voxel / pixel art » comme certains jeux de farm : sol en cases avec petites textures pixel (16×16 / 32×32) faites dans Blender ou MagicaVoxel, ambiance sombre avec lumières colorées, Neon et Bloom
 - [ ] Idée de gabin : échelle de rareté complète et lisible. Proposition : ajouter « Peu commun » entre Commun et Rare, et « Secret » entre Mythique et Gardien, avec une couleur et un effet visuel par palier (contour, aura, particules), affichés partout (étiquette, index, annonces)
 - [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
 - [ ] Rendu d'aperçus 3D des créatures hors de Studio pour valider les modèles avant de jouer (déjà possible côté Claude)
