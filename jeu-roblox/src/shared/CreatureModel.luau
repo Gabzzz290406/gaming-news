@@ -6,6 +6,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local GuardianModels = require(ReplicatedStorage.Shared.GuardianModels)
 
 local CreatureModel = {}
 
@@ -476,6 +477,8 @@ builders.Spots = function(model: Model, body: BasePart, def: any, s: Vector3)
 	end
 end
 
+GuardianModels.register(builders, { newPart = newPart, at = at })
+
 local function bodySize(def: Config.Creature): Vector3
 	local size: number = def.Size
 	if def.Shape == "Long" then
@@ -491,7 +494,10 @@ function CreatureModel.BodyHeight(name: string): number
 	local def = Config.Creatures[name]
 	local s = bodySize(def)
 	local hasLegs = table.find(def.Features, "Legs") ~= nil
-	return s.Y * 0.5 + (if hasLegs then s.Y * 0.3 else 0) + (if def.Float then 3 else 0)
+	return s.Y * 0.5
+		+ (if hasLegs then s.Y * 0.3 else 0)
+		+ (def.Lift or 0) * s.Y
+		+ (if def.Float then 3 else 0)
 end
 
 function CreatureModel.Build(name: string): Model

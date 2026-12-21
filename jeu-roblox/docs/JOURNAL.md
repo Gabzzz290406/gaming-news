@@ -2,6 +2,13 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Un gardien légendaire par zone
+- **Idée de gabin** : chaque zone a son animal légendaire, sur le modèle de Houlegrand : mer, volcan, cieux, foudre, air, glace, prismatique.
+- Nouvelle rareté **Gardien** (4 000 $/s, 9 s de capture, très rare, fuit souvent, annoncée au serveur).
+- 9 zones au lieu de 4 : Prairie Douce, Forêt Lumineuse, Lagon Profond (Houlegrand), Vallée de Braise (Fournaise), Pics Gelés (Givrecorne), Plaines Orageuses (Tonnebouc), Hautes Brises (Tourbillon), Cimes Étoilées (Lumirion), Faille Prismatique (Iridor).
+- Gardiens, tous originaux : Fournaise (bison d'obsidienne à bosse-volcan), Givrecorne (mammouth de neige à défenses de cristal), Tonnebouc (bélier-nuage d'orage aux cornes de cuivre), Tourbillon (chat volant aux oreilles-voiles), Lumirion (lion ailé d'ivoire et d'or à auréole), Iridor (dragon de cristal aux ailes-vitraux).
+- Silhouettes dans `src/shared/GuardianModels.luau`. Champs `Lift` (hauteur des pattes) et `Element` ajoutés aux créatures.
+
 ## 2026-12-21 : Checklist du jeu
 - Règle de gabin : toutes les idées vont dans la checklist et dans le graphe. Ajoutée à `CLAUDE.md`.
 - Décision de gabin : le jeu reste en 3D (question sur la 2D posée, écartée).

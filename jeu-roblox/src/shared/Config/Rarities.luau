@@ -57,6 +57,16 @@ local Rarities: { [string]: Rarity } = {
 		FleeChance = 0.8,
 		Announce = true,
 	},
+	-- Un seul gardien par zone élémentaire : très rare, annoncé à tout le serveur.
+	["Gardien"] = {
+		Order = 6,
+		Color = Color3.fromRGB(120, 255, 230),
+		Income = 4000,
+		CaptureTime = 9,
+		SpawnWeight = 0.4,
+		FleeChance = 0.85,
+		Announce = true,
+	},
 }
 
 return Rarities

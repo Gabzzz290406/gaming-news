@@ -37,12 +37,19 @@ Un service a deux fonctions facultatives : `Init()` (préparer, appelé pour tou
 3. Une créature capturée va dans ton enclos et rapporte de l'**argent chaque seconde**. Maintiens **F** sur une de tes créatures pour la revendre (30 secondes de son gain).
 4. Le bouton **Améliorations** (à gauche) sert à débloquer la zone suivante, agrandir l'enclos et améliorer le filet (capture plus rapide). On peut aussi débloquer une zone devant sa porte.
 
-| Zone | Prix | Créatures |
+| Zone | Prix | Gardien |
 |---|---|---|
-| Prairie Douce | gratuite | Mousselin, Gloupi, Pétalou, Caillouc, Brindelune |
-| Forêt Lumineuse | 1 500 $ | Pétalou, Brindelune, Cornichou, Fumerolle, Ventouffe |
-| Vallée de Braise | 25 000 $ | Caillouc, Fumerolle, Braisille, Grondoc |
-| Cimes Étoilées | 400 000 $ | Ventouffe, Braisille, Astrelame, Solenne, Houlegrand |
+| Prairie Douce | gratuite | |
+| Forêt Lumineuse | 1 500 $ | |
+| Lagon Profond | 12 000 $ | Houlegrand (Mer) |
+| Vallée de Braise | 60 000 $ | Fournaise (Volcan) |
+| Pics Gelés | 250 000 $ | Givrecorne (Glace) |
+| Plaines Orageuses | 1 M $ | Tonnebouc (Foudre) |
+| Hautes Brises | 4 M $ | Tourbillon (Air) |
+| Cimes Étoilées | 15 M $ | Lumirion (Cieux) |
+| Faille Prismatique | 60 M $ | Iridor (Prisme) |
+
+La liste des créatures de chaque zone est dans `src/shared/Config/Zones.luau`.
 
 | Rareté | Gain | Temps de capture | Chance de fuite |
 |---|---|---|---|
@@ -51,6 +58,7 @@ Un service a deux fonctions facultatives : `Init()` (préparer, appelé pour tou
 | Épique | 30 $/s | 3 s | 50 % |
 | Légendaire | 150 $/s | 4,5 s | 65 % (annoncée au serveur) |
 | Mythique | 800 $/s | 6 s | 80 % (annoncée au serveur) |
+| Gardien | 4 000 $/s | 9 s | 85 % (un par zone, annoncé au serveur) |
 
 ## Où changer les réglages
 - `src/shared/Config/Creatures.luau` : les créatures (nom, rareté, couleurs, forme, morceaux).

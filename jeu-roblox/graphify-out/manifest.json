@@ -72,9 +72,9 @@
     "semantic_hash": ""
   },
   "src/shared/Config/Creatures.luau": {
-    "mtime": 1797847076.4349813,
-    "seen": 1797847134.523552,
-    "ast_hash": "66d30c0977faef62423ddd4a2798a1ab",
+    "mtime": 1797848270.8342867,
+    "seen": 1797848312.2642927,
+    "ast_hash": "807859cb871f5d4ec11064fd57bd7f5c",
     "semantic_hash": ""
   },
   "src/shared/Config/Economy.luau": {
@@ -84,15 +84,15 @@
     "semantic_hash": ""
   },
   "src/shared/Config/Rarities.luau": {
-    "mtime": 1797802578.2863927,
-    "seen": 1797846164.9761539,
-    "ast_hash": "ab57ff94e1a741c46e1b2c0600eea461",
+    "mtime": 1797848194.847957,
+    "seen": 1797848312.2642946,
+    "ast_hash": "e1f3b96cbf5d67b68ef76905d1b8c555",
     "semantic_hash": ""
   },
   "src/shared/Config/Zones.luau": {
-    "mtime": 1797846493.5515018,
-    "seen": 1797846508.2915883,
-    "ast_hash": "dd226d2e2a4be2bac73772c933ac778d",
+    "mtime": 1797848194.8485322,
+    "seen": 1797848312.2642956,
+    "ast_hash": "ccf58bbd34ede2a285af57a6f7828c39",
     "semantic_hash": ""
   },
   "src/shared/Config/init.luau": {
@@ -102,9 +102,9 @@
     "semantic_hash": ""
   },
   "src/shared/CreatureModel.luau": {
-    "mtime": 1797847120.516121,
-    "seen": 1797847134.5235577,
-    "ast_hash": "885edb874624b97090fd4a1607173af0",
+    "mtime": 1797848171.8012967,
+    "seen": 1797848312.2642975,
+    "ast_hash": "752542ae7e50892c5c952b5305eed036",
     "semantic_hash": ""
   },
   "src/shared/Remotes.luau": {
@@ -114,21 +114,27 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797846505.697532,
-    "seen": 1797846508.291593,
-    "ast_hash": "804af973fbcc7b47a3116db36a2baf31",
+    "mtime": 1797848310.7581346,
+    "seen": 1797848312.2643008,
+    "ast_hash": "fdb9810d4711c2f185e461a8f7afb45e",
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797847958.7305381,
-    "seen": 1797847959.332562,
-    "ast_hash": "15ebbee1e91144d4f10b713bd14bd7a2",
+    "mtime": 1797848310.7576983,
+    "seen": 1797848312.2643025,
+    "ast_hash": "6d8ce889a4cafdc8ff942856ce949c9b",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797847958.730261,
-    "seen": 1797847959.3325598,
-    "ast_hash": "2598072fc9443c185f0b1cc66f130e08",
+    "mtime": 1797848310.7573588,
+    "seen": 1797848312.2643018,
+    "ast_hash": "74d2972ce2612386731901b4028b96fc",
+    "semantic_hash": ""
+  },
+  "src/shared/GuardianModels.luau": {
+    "mtime": 1797848282.7874074,
+    "seen": 1797848312.2642984,
+    "ast_hash": "787446c66359ba799269f150bfa3141f",
     "semantic_hash": ""
   }
 }

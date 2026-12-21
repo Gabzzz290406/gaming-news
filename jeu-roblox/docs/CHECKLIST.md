@@ -18,11 +18,17 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P3** Créatures qui évoluent avec le temps (bébé → adulte → forme ultime)
 
 ## 2. Créatures
-- [x] 13 créatures originales, 5 raretés (Commun → Mythique)
+- [x] 19 créatures originales, 6 raretés (Commun → Mythique, plus Gardien)
 - [x] Modèles en pièces Roblox, générés par le code
 - [x] Houlegrand v2 (formes lisses)
+- [x] Idée de gabin : un gardien légendaire par zone élémentaire (rareté « Gardien »)
+- [x] Gardiens v1 : Houlegrand (Mer), Fournaise (Volcan), Givrecorne (Glace), Tonnebouc (Foudre), Tourbillon (Air), Lumirion (Cieux), Iridor (Prisme)
+- [ ] **P1** Gardiens v2 : peaufiner les modèles après retour de gabin (puis version Blender)
+- [ ] **P2** Gardiens pour la Prairie Douce et la Forêt Lumineuse ?
+- [ ] **P2** Combat ou défi spécial pour capturer un gardien (au lieu d'un simple E)
+- [ ] **P2** Iridor qui change de couleur en continu (arc-en-ciel animé)
 - [ ] **P1** Passer les 12 premières créatures au style lisse de Houlegrand v2
-- [ ] **P1** Atteindre ~30 créatures (au moins 6 par zone)
+- [ ] **P1** Atteindre ~40 créatures (au moins 5 par zone, 9 zones)
 - [ ] **P1** Animations : marche, saut, idle, réaction à la capture
 - [ ] **P2** Variantes rares (couleur dorée, arc-en-ciel, géante) qui multiplient le gain
 - [ ] **P2** Vrais modèles 3D faits dans Blender pour les légendaires et mythiques
@@ -30,11 +36,13 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P3** Créatures d'événement (saisons, fêtes)
 
 ## 3. Monde et zones
-- [x] 4 zones à débloquer dans l'ordre (Prairie Douce, Forêt Lumineuse, Vallée de Braise, Cimes Étoilées)
+- [x] 9 zones à débloquer dans l'ordre : Prairie Douce, Forêt Lumineuse, Lagon Profond (mer), Vallée de Braise (volcan), Pics Gelés (glace), Plaines Orageuses (foudre), Hautes Brises (air), Cimes Étoilées (cieux), Faille Prismatique (prisme)
 - [x] Portes qui s'ouvrent seulement pour le joueur qui a payé
 - [x] Décor simple généré (arbres, rochers)
 - [ ] **P1** Vrai décor par zone (ambiance, couleurs, sons, lumière)
-- [ ] **P1** Zone océan pour Houlegrand et des créatures aquatiques
+- [x] Zone océan pour Houlegrand (Lagon Profond)
+- [ ] **P1** Vraie eau dans le Lagon Profond et créatures aquatiques en plus
+- [ ] **P1** Décor propre à chaque zone élémentaire (lave, neige, orage, nuages, cristaux)
 - [ ] **P2** Cycle jour / nuit (certaines créatures sortent la nuit, comme Brindelune)
 - [ ] **P2** Météo (pluie, orage, neige) qui fait apparaître des créatures spéciales
 - [ ] **P3** Zones secrètes cachées
