@@ -1,25 +1,29 @@
 --!strict
--- Construit le continent au lancement du serveur : terrain sculpté, village et
--- parcelles au centre, 9 zones tout autour (dont 2 îles volantes et un cratère),
--- chemins, abris, courants ascendants. Attribue aussi une parcelle à chaque joueur.
+-- Construit la carte au lancement du serveur, dans le style « low-poly pastel »
+-- (voir server/World/StyleKit et blender/style_test.py) : une grande cuvette
+-- FERMÉE par une ceinture de falaises. Au centre, le village et sa place en
+-- dalles avec les parcelles ; tout autour, 9 zones (dont 2 îles volantes, un
+-- plateau et un cratère), reliées au village par des chemins de dalles.
+-- Attribue aussi une parcelle à chaque joueur.
 --
 -- Vue de dessus (Z vers le bas) :
 --            Plaines        Pics Gelés       Vallée de Braise
 --               (île : Hautes Brises)   (île : Cimes Étoilées)
---     Forêt Lumineuse      VILLAGE                    Lagon Profond (côte)
+--     Forêt Lumineuse      VILLAGE                    Lagon Profond
 --   Faille Prismatique      Prairie Douce
 
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
 
 local Config = require(ReplicatedStorage.Shared.Config)
+local StyleKit = require(ServerScriptService.Server.World.StyleKit)
 
-local CONTINENT_RADIUS = 760
-local SEA_LEVEL = -2
+local WORLD_RADIUS = 860 -- les falaises qui ferment la carte commencent ici
 local VILLAGE_RADIUS = 130
-local PLAZA_RADIUS = 36
-local PLOT_RING = 84
+local PLAZA_RADIUS = 50
+local PLOT_RING = 90
 local PLOT_SIZE = 52
 local PLOT_COUNT = 6
 local SLOT_COLUMNS = 6
@@ -52,43 +56,16 @@ WorldService.Plots = {} :: { Plot }
 WorldService.Shelters = {} :: { Vector3 }
 WorldService.DepositRadius = DEPOSIT_RADIUS
 
-local terrain = workspace.Terrain
 local world: Folder
+local ground: Folder -- le sol sur lequel on marche (les rayons ne touchent que lui)
 local decor: Folder
-local random = Random.new(2026)
-
-local MATERIAL_COLORS: { [Enum.Material]: Color3 } = {
-	[Enum.Material.Grass] = Color3.fromRGB(112, 180, 82),
-	[Enum.Material.LeafyGrass] = Color3.fromRGB(62, 122, 72),
-	[Enum.Material.Sand] = Color3.fromRGB(236, 220, 168),
-	[Enum.Material.Basalt] = Color3.fromRGB(62, 46, 42),
-	[Enum.Material.CrackedLava] = Color3.fromRGB(255, 104, 30),
-	[Enum.Material.Snow] = Color3.fromRGB(240, 248, 255),
-	[Enum.Material.Ice] = Color3.fromRGB(165, 212, 245),
-	[Enum.Material.Slate] = Color3.fromRGB(84, 90, 112),
-	[Enum.Material.Limestone] = Color3.fromRGB(196, 236, 212),
-	[Enum.Material.Pavement] = Color3.fromRGB(72, 70, 132),
-	[Enum.Material.Salt] = Color3.fromRGB(96, 74, 138),
-	[Enum.Material.Cobblestone] = Color3.fromRGB(176, 164, 150),
-	[Enum.Material.Ground] = Color3.fromRGB(150, 116, 78),
-	[Enum.Material.Rock] = Color3.fromRGB(118, 112, 110),
-}
+local random = StyleKit.Random
+local palette = StyleKit.Palette
 
 -- Outils ------------------------------------------------------------------
 
 local function part(props: { [string]: any }): Part
-	local p = Instance.new("Part")
-	p.Anchored = true
-	p.TopSurface = Enum.SurfaceType.Smooth
-	p.BottomSurface = Enum.SurfaceType.Smooth
-	p.Material = Enum.Material.SmoothPlastic
-	for key, value in props do
-		(p :: any)[key] = value
-	end
-	if not props.Parent then
-		p.Parent = decor
-	end
-	return p
+	return StyleKit.part(props.Parent or decor, props)
 end
 
 local function sign(parent: BasePart, lines: { string }, offset: Vector3, distance: number?): TextLabel
@@ -115,169 +92,10 @@ end
 
 local rayParams = RaycastParams.new()
 rayParams.FilterType = Enum.RaycastFilterType.Include
-rayParams.FilterDescendantsInstances = { terrain }
-rayParams.IgnoreWater = false
 
--- Premier point de terrain sous (x, z) en partant de fromY.
+-- Premier morceau de sol sous (x, z) en partant de fromY.
 local function groundHit(x: number, z: number, fromY: number): RaycastResult?
 	return workspace:Raycast(Vector3.new(x, fromY, z), Vector3.new(0, -fromY - 200, 0), rayParams)
-end
-
--- Rampe de terrain qui monte de `from` (bas) vers `to` (haut).
-local function ramp(from: Vector3, to: Vector3, width: number, material: Enum.Material)
-	local delta = to - from
-	local horizontal = flat(delta)
-	local length = horizontal.Magnitude
-	local height = delta.Y
-	local direction = horizontal.Unit
-	local center = Vector3.new((from.X + to.X) / 2, from.Y + height / 2, (from.Z + to.Z) / 2)
-	-- Le haut d'un coin est du côté +Z : on oriente +Z vers « to ».
-	terrain:FillWedge(CFrame.lookAt(center, center - direction), Vector3.new(width, height, length), material)
-end
-
--- Décor ------------------------------------------------------------------
-
-local function tree(position: Vector3, leaves: Color3, scale: number, material: Enum.Material?)
-	local height = random:NextNumber(10, 16) * scale
-	part({
-		Name = "Trunk",
-		Size = Vector3.new(1.8 * scale, height, 1.8 * scale),
-		Position = position + Vector3.new(0, height / 2 - 0.5, 0),
-		Color = Color3.fromRGB(105, 72, 45),
-		Material = Enum.Material.Wood,
-	})
-	for i = 1, 3 do
-		local size = random:NextNumber(7, 11) * scale
-		part({
-			Name = "Leaves",
-			Shape = Enum.PartType.Ball,
-			Size = Vector3.one * size,
-			Position = position + Vector3.new(
-				random:NextNumber(-2, 2) * scale,
-				height + (i - 1) * 2.5 * scale,
-				random:NextNumber(-2, 2) * scale
-			),
-			Color = leaves:Lerp(Color3.new(1, 1, 1), (i - 1) * 0.06),
-			Material = material or Enum.Material.Grass,
-		})
-	end
-end
-
-local function palm(position: Vector3)
-	local height = random:NextNumber(12, 18)
-	local lean = CFrame.Angles(random:NextNumber(-0.25, 0.25), 0, random:NextNumber(-0.25, 0.25))
-	local trunk = part({
-		Name = "PalmTrunk",
-		Size = Vector3.new(1.4, height, 1.4),
-		CFrame = CFrame.new(position) * lean * CFrame.new(0, height / 2, 0),
-		Color = Color3.fromRGB(150, 110, 70),
-		Material = Enum.Material.Wood,
-	})
-	local top = trunk.CFrame * CFrame.new(0, height / 2, 0)
-	for i = 1, 6 do
-		part({
-			Name = "PalmLeaf",
-			Size = Vector3.new(1.6, 0.4, 9),
-			CFrame = top
-				* CFrame.Angles(0, i * math.pi / 3, 0)
-				* CFrame.Angles(-0.35, 0, 0)
-				* CFrame.new(0, 0, -4),
-			Color = Color3.fromRGB(70, 160, 70),
-			Material = Enum.Material.Grass,
-		})
-	end
-end
-
-local function rock(position: Vector3, color: Color3, size: number)
-	part({
-		Name = "Rock",
-		Size = Vector3.new(size, size * 0.7, size * 1.15),
-		CFrame = CFrame.new(position + Vector3.new(0, size * 0.2, 0)) * CFrame.Angles(
-			random:NextNumber(-0.3, 0.3),
-			random:NextNumber(0, 6.28),
-			random:NextNumber(-0.3, 0.3)
-		),
-		Color = color,
-		Material = Enum.Material.Slate,
-	})
-end
-
-local function crystal(position: Vector3, color: Color3, height: number)
-	local p = part({
-		Name = "Crystal",
-		Size = Vector3.new(height * 0.3, height, height * 0.3),
-		CFrame = CFrame.new(position + Vector3.new(0, height * 0.4, 0)) * CFrame.Angles(
-			random:NextNumber(-0.35, 0.35),
-			random:NextNumber(0, 6.28),
-			random:NextNumber(-0.35, 0.35)
-		),
-		Color = color,
-		Material = Enum.Material.Neon,
-		Transparency = 0.15,
-	})
-	local light = Instance.new("PointLight")
-	light.Color = color
-	light.Range = height * 1.5
-	light.Brightness = 0.8
-	light.Parent = p
-end
-
-local function flower(position: Vector3)
-	local colors = {
-		Color3.fromRGB(255, 120, 160),
-		Color3.fromRGB(255, 230, 90),
-		Color3.fromRGB(180, 140, 255),
-		Color3.fromRGB(255, 255, 255),
-	}
-	part({
-		Name = "Flower",
-		Shape = Enum.PartType.Ball,
-		Size = Vector3.one * 1.1,
-		Position = position + Vector3.new(0, 0.6, 0),
-		Color = colors[random:NextInteger(1, #colors)],
-		CanCollide = false,
-	})
-end
-
-local function mushroom(position: Vector3)
-	local height = random:NextNumber(1.5, 3.5)
-	part({
-		Name = "Stem",
-		Size = Vector3.new(0.6, height, 0.6),
-		Position = position + Vector3.new(0, height / 2, 0),
-		Color = Color3.fromRGB(235, 230, 210),
-		CanCollide = false,
-	})
-	local cap = part({
-		Name = "Cap",
-		Shape = Enum.PartType.Ball,
-		Size = Vector3.new(2.4, 2.4, 2.4) * (height / 2.5),
-		Position = position + Vector3.new(0, height, 0),
-		Color = Color3.fromRGB(90, 220, 255):Lerp(Color3.fromRGB(190, 120, 255), random:NextNumber()),
-		Material = Enum.Material.Neon,
-		CanCollide = false,
-	})
-	local light = Instance.new("PointLight")
-	light.Color = cap.Color
-	light.Range = 10
-	light.Brightness = 0.6
-	light.Parent = cap
-end
-
-local function cloud(position: Vector3, size: number)
-	for i = 1, 4 do
-		part({
-			Name = "Cloud",
-			Shape = Enum.PartType.Ball,
-			Size = Vector3.one * size * random:NextNumber(0.6, 1),
-			Position = position
-				+ Vector3.new((i - 2.5) * size * 0.45, random:NextNumber(-1, 1) * size * 0.15, 0),
-			Color = Color3.new(1, 1, 1),
-			Transparency = 0.25,
-			CanCollide = false,
-			CanQuery = false,
-		})
-	end
 end
 
 -- Point au sol au hasard dans une zone (nil si on tombe dans l'eau ou sur une pente).
@@ -304,7 +122,7 @@ function WorldService:GroundAt(zone: ZoneArea, x: number, z: number, lenient: bo
 	if not hit then
 		return nil
 	end
-	if not lenient and (hit.Material == Enum.Material.Water or hit.Normal.Y < 0.7) then
+	if not lenient and (hit.Instance:GetAttribute("Water") or hit.Normal.Y < 0.7) then
 		return nil
 	end
 	if zone.Floating and hit.Position.Y < zone.Center.Y - 12 then
@@ -313,129 +131,54 @@ function WorldService:GroundAt(zone: ZoneArea, x: number, z: number, lenient: bo
 	return hit.Position
 end
 
--- Terrain -----------------------------------------------------------------
+-- Sol ---------------------------------------------------------------------
 
-local function buildContinent()
-	terrain:Clear()
-	for material, color in MATERIAL_COLORS do
-		terrain:SetMaterialColor(material, color)
-	end
-
-	-- Mer tout autour, puis plage et continent.
-	terrain:FillBlock(CFrame.new(0, -36, 0), Vector3.new(2800, 8, 2800), Enum.Material.Sand)
-	terrain:FillBlock(CFrame.new(0, SEA_LEVEL - 15, 0), Vector3.new(2800, 30, 2800), Enum.Material.Water)
-	terrain:FillCylinder(CFrame.new(0, -15, 0), 26, CONTINENT_RADIUS + 40, Enum.Material.Sand)
-	terrain:FillCylinder(CFrame.new(0, -12, 0), 24, CONTINENT_RADIUS, Enum.Material.Grass)
-	-- Côte irrégulière.
-	for i = 1, 30 do
-		local angle = i / 30 * math.pi * 2 + random:NextNumber(-0.08, 0.08)
-		local distance = CONTINENT_RADIUS + random:NextNumber(-30, 20)
-		local material = if random:NextNumber() < 0.5 then Enum.Material.Sand else Enum.Material.Grass
-		terrain:FillBall(
-			Vector3.new(math.cos(angle) * distance, -52, math.sin(angle) * distance),
-			random:NextNumber(40, 54),
-			material
-		)
-	end
-	-- Petites collines entre les zones.
-	for _ = 1, 40 do
-		local angle = random:NextNumber(0, math.pi * 2)
-		local distance = random:NextNumber(VILLAGE_RADIUS + 30, CONTINENT_RADIUS - 60)
-		terrain:FillBall(
-			Vector3.new(math.cos(angle) * distance, -random:NextNumber(26, 34), math.sin(angle) * distance),
-			random:NextNumber(30, 40),
-			Enum.Material.Grass
-		)
-	end
+local function floor(center: Vector3, radius: number, top: number, color: Color3, thickness: number?): Part
+	local p = StyleKit.disc(ground, center, radius, top, thickness or 2, color, "Floor")
+	return p
 end
 
-local function buildVillageGround()
-	terrain:FillCylinder(CFrame.new(0, -3, 0), 6, VILLAGE_RADIUS, Enum.Material.Grass)
-	terrain:FillCylinder(CFrame.new(0, -3, 0), 6, PLAZA_RADIUS, Enum.Material.Cobblestone)
+local function water(center: Vector3, radius: number, top: number)
+	local p = StyleKit.disc(ground, center, radius, top, 0.6, palette.Water, "Water")
+	p.Transparency = 0.15
+	p.CanCollide = false
+	p:SetAttribute("Water", true)
+	-- Fond un peu plus bas : on marche « dans » l'eau.
+	StyleKit.disc(decor, center, radius, top - 1.6, 1, Color3.fromRGB(60, 150, 170), "WaterBed")
 end
 
 local function zoneDirection(zone: Config.Zone): Vector3
 	return flat(zone.Center).Unit
 end
 
-local function buildPath(zone: Config.Zone)
+-- Chemin de dalles du village jusqu'au bord de la zone.
+local function path(zone: Config.Zone)
 	if zone.Floating then
 		return
 	end
 	local direction = zoneDirection(zone)
-	local startPoint = direction * (PLAZA_RADIUS - 4)
-	local stop = zone.Radius - 20
+	local right = Vector3.new(-direction.Z, 0, direction.X)
+	local startDistance = PLAZA_RADIUS + 2
+	local stop = (flat(zone.Center)).Magnitude - zone.Radius + 6
 	if zone.Center.Y > 0 then
-		stop = zone.Radius - 8 + 110 -- la rampe du plateau commence ici
-	elseif zone.Center.Y < 0 then
-		stop = zone.Radius -- bord du cratère
+		stop -= 110 -- la rampe du plateau commence ici
 	end
-	local endPoint = flat(zone.Center) - direction * stop
-	local length = (endPoint - startPoint).Magnitude
-	local middle = (startPoint + endPoint) / 2
-	terrain:FillBlock(
-		CFrame.lookAt(middle + Vector3.new(0, -2, 0), endPoint + Vector3.new(0, -2, 0)),
-		Vector3.new(10, 4, length),
-		Enum.Material.Ground
-	)
-end
-
--- Bords irréguliers : des bosses de la même matière tout autour de la zone.
-local function roughEdges(zone: Config.Zone, top: number)
-	for k = 1, 22 do
-		local angle = k / 22 * math.pi * 2 + random:NextNumber(-0.1, 0.1)
-		local distance = zone.Radius + random:NextNumber(-12, 6)
-		local radius = random:NextNumber(16, 26)
-		terrain:FillBall(
-			Vector3.new(
-				zone.Center.X + math.cos(angle) * distance,
-				top - radius + random:NextNumber(0, 1.5),
-				zone.Center.Z + math.sin(angle) * distance
-			),
-			radius,
-			zone.Material
-		)
-	end
-end
-
-local function zoneGround(zone: Config.Zone)
-	local c = zone.Center
-	if zone.Floating then
-		terrain:FillCylinder(CFrame.new(c.X, c.Y - 6, c.Z), 12, zone.Radius, zone.Material)
-		for k = 1, 7 do
-			terrain:FillCylinder(
-				CFrame.new(c.X, c.Y - 12 - k * 8, c.Z),
-				8,
-				zone.Radius * (1 - k * 0.13),
-				Enum.Material.Rock
-			)
+	local distance = startDistance
+	while distance < stop do
+		local length = math.min(random:NextNumber(6, 9), stop - distance)
+		for side = -1, 1, 2 do
+			local center = direction * (distance + length / 2) + right * side * 2.9
+			StyleKit.part(ground, {
+				Name = "PathSlab",
+				Size = Vector3.new(5, 1, length - 0.8),
+				CFrame = CFrame.lookAt(
+					center + Vector3.new(0, 0.25, 0),
+					center + direction + Vector3.new(0, 0.25, 0)
+				) * CFrame.Angles(0, random:NextNumber(-0.03, 0.03), 0),
+				Color = StyleKit.pick(palette.Stone),
+			})
 		end
-	elseif c.Y > 0 then
-		-- Plateau, avec une rampe côté village.
-		terrain:FillCylinder(CFrame.new(c.X, (c.Y - 10) / 2, c.Z), c.Y + 10, zone.Radius, zone.Material)
-		-- Pentes arrondies autour du plateau.
-		for k = 1, 26 do
-			local angle = k / 26 * math.pi * 2
-			terrain:FillBall(
-				Vector3.new(c.X + math.cos(angle) * zone.Radius, 0, c.Z + math.sin(angle) * zone.Radius),
-				c.Y + random:NextNumber(-2, 4),
-				Enum.Material.Rock
-			)
-		end
-		terrain:FillCylinder(CFrame.new(c.X, c.Y - 2, c.Z), 4, zone.Radius - 2, zone.Material)
-		local direction = zoneDirection(zone)
-		local top = flat(c) - direction * (zone.Radius - 8)
-		ramp(top - direction * 110, top + Vector3.new(0, c.Y, 0), 24, zone.Material)
-	elseif c.Y < 0 then
-		-- Cratère, avec une rampe pour descendre.
-		terrain:FillCylinder(CFrame.new(c.X, (c.Y + 8) / 2, c.Z), -c.Y + 8, zone.Radius, Enum.Material.Air)
-		terrain:FillCylinder(CFrame.new(c.X, c.Y - 4, c.Z), 8, zone.Radius, zone.Material)
-		local direction = -zoneDirection(zone) -- vers le village
-		local rim = flat(c) + direction * (zone.Radius - 4)
-		ramp(rim - direction * 90 + Vector3.new(0, c.Y, 0), rim, 22, Enum.Material.Rock)
-	else
-		terrain:FillCylinder(CFrame.new(c.X, -3, c.Z), 6, zone.Radius, zone.Material)
-		roughEdges(zone, 0)
+		distance += length
 	end
 end
 
@@ -452,111 +195,175 @@ local function scatter(zone: ZoneArea, count: number, place: (Vector3) -> ())
 	end
 end
 
-DECOR.Prairie = function(zone: ZoneArea, def: Config.Zone)
-	for _ = 1, 8 do
-		local angle = random:NextNumber(0, math.pi * 2)
-		local distance = random:NextNumber(20, zone.Radius - 30)
-		terrain:FillBall(
-			zone.Center
-				+ Vector3.new(
-					math.cos(angle) * distance,
-					-random:NextNumber(18, 24),
-					math.sin(angle) * distance
-				),
-			random:NextNumber(22, 28),
-			Enum.Material.Grass
-		)
+-- Quelques amas de falaises en bordure de zone (frontières naturelles).
+local function borderCliffs(zone: ZoneArea, count: number, height: number)
+	local toVillage = -flat(zone.Center).Unit
+	for i = 1, count do
+		local angle = i / count * math.pi * 2 + random:NextNumber(-0.1, 0.1)
+		local direction = Vector3.new(math.cos(angle), 0, math.sin(angle))
+		if direction:Dot(toVillage) < 0.75 then -- on laisse l'entrée libre côté village
+			local position = zone.Center + direction * (zone.Radius + random:NextNumber(-4, 8))
+			StyleKit.cliffCluster(
+				decor,
+				Vector3.new(position.X, zone.Center.Y, position.Z),
+				angle,
+				height * random:NextNumber(0.6, 1.3)
+			)
+		end
 	end
-	scatter(zone, 160, flower)
-	scatter(zone, 14, function(p)
-		tree(p, def.Decor, 0.9)
+end
+
+DECOR.Prairie = function(zone: ZoneArea, def: Config.Zone)
+	borderCliffs(zone, 18, 16)
+	for _ = 1, 6 do
+		local spot = WorldService:RandomGround(zone, random, 30)
+		if spot then
+			StyleKit.cliffCluster(
+				decor,
+				spot,
+				random:NextNumber(0, 6),
+				random:NextNumber(6, 10),
+				random:NextNumber(16, 24)
+			)
+		end
+	end
+	scatter(zone, 140, function(p)
+		StyleKit.flower(decor, p)
+	end)
+	scatter(zone, 16, function(p)
+		StyleKit.tree(decor, p, def.Decor, random:NextNumber(0.9, 1.2))
 	end)
 	scatter(zone, 10, function(p)
-		rock(p, Color3.fromRGB(150, 150, 140), random:NextNumber(2, 4))
+		StyleKit.rock(decor, p, random:NextNumber(2, 4))
 	end)
 end
 
 DECOR.Foret = function(zone: ZoneArea, def: Config.Zone)
+	borderCliffs(zone, 18, 20)
 	scatter(zone, 70, function(p)
-		tree(
+		StyleKit.tree(
+			decor,
 			p,
-			def.Decor:Lerp(Color3.fromRGB(30, 160, 120), random:NextNumber(0, 0.4)),
-			random:NextNumber(1.2, 1.8)
+			def.Decor:Lerp(Color3.fromRGB(40, 170, 140), random:NextNumber(0, 0.4)),
+			random:NextNumber(1.3, 2)
 		)
 	end)
-	scatter(zone, 50, mushroom)
-end
-
-DECOR.Lagon = function(zone: ZoneArea, _def: Config.Zone)
-	local c = zone.Center
-	-- Le lagon s'ouvre vers la mer (côté +X) ; la plage reste côté village.
-	local water = c + Vector3.new(60, 0, 0)
-	local radius = zone.Radius * 0.75
-	terrain:FillCylinder(CFrame.new(water.X, 2, water.Z), 12, radius, Enum.Material.Air)
-	terrain:FillCylinder(CFrame.new(water.X, -14, water.Z), 20, radius, Enum.Material.Water)
-	terrain:FillBall(water + Vector3.new(20, -24, -20), 30, Enum.Material.Sand)
-	palm(water + Vector3.new(20, 4, -20))
-	palm(water + Vector3.new(26, 3, -12))
-	scatter(zone, 22, palm)
-	scatter(zone, 10, function(p)
-		rock(p, Color3.fromRGB(180, 170, 140), random:NextNumber(2, 4))
+	scatter(zone, 40, function(p)
+		local cap = part({
+			Name = "Mushroom",
+			Size = Vector3.new(2.2, 1.2, 2.2),
+			CFrame = CFrame.new(p + Vector3.new(0, 2, 0)) * CFrame.Angles(0, random:NextNumber(0, 1.5), 0),
+			Color = Color3.fromRGB(110, 220, 255):Lerp(Color3.fromRGB(200, 140, 255), random:NextNumber()),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+		})
+		part({
+			Name = "Stem",
+			Size = Vector3.new(0.6, 1.6, 0.6),
+			Position = p + Vector3.new(0, 0.8, 0),
+			Color = Color3.fromRGB(235, 230, 215),
+			CanCollide = false,
+		})
+		local light = Instance.new("PointLight")
+		light.Color = cap.Color
+		light.Range = 10
+		light.Brightness = 0.6
+		light.Parent = cap
 	end)
 end
 
-DECOR.Volcan = function(zone: ZoneArea, _def: Config.Zone)
+DECOR.Lagon = function(zone: ZoneArea)
 	local c = zone.Center
-	terrain:FillBall(c + Vector3.new(0, -50, 0), 95, Enum.Material.Basalt)
-	terrain:FillCylinder(CFrame.new(c.X, 40, c.Z), 8, 18, Enum.Material.CrackedLava)
-	local lava = part({
-		Name = "LavaGlow",
-		Shape = Enum.PartType.Cylinder,
-		Size = Vector3.new(2, 32, 32),
-		CFrame = CFrame.new(c.X, 43, c.Z) * CFrame.Angles(0, 0, math.pi / 2),
-		Color = Color3.fromRGB(255, 110, 30),
-		Material = Enum.Material.Neon,
-	})
+	local pond = c + Vector3.new(50, 0, 0)
+	local radius = zone.Radius * 0.7
+	water(pond, radius, 0.9)
+	for _ = 1, 30 do
+		local angle = random:NextNumber(0, math.pi * 2)
+		local distance = math.sqrt(random:NextNumber()) * (radius - 6)
+		local p = pond + Vector3.new(math.cos(angle) * distance, 0.8, math.sin(angle) * distance)
+		if random:NextNumber() < 0.6 then
+			StyleKit.lily(decor, p)
+		else
+			StyleKit.cliffCluster(
+				decor,
+				p - Vector3.new(0, 2, 0),
+				angle,
+				random:NextNumber(3, 6),
+				random:NextNumber(5, 9)
+			)
+		end
+	end
+	borderCliffs(zone, 22, 18)
+	scatter(zone, 14, function(p)
+		StyleKit.tree(decor, p, Color3.fromRGB(90, 180, 110), random:NextNumber(1, 1.3))
+	end)
+end
+
+DECOR.Volcan = function(zone: ZoneArea)
+	local c = zone.Center
+	-- Volcan en paliers, avec de la lave au sommet.
+	local top = 0
+	for level = 0, 6 do
+		local radius = 80 - level * 11
+		local height = 10
+		local disc = StyleKit.disc(
+			decor,
+			c,
+			radius,
+			top + height,
+			height,
+			Color3.fromRGB(70, 56, 80):Lerp(Color3.fromRGB(100, 80, 110), level / 6),
+			"Volcano"
+		)
+		disc.Shape = Enum.PartType.Cylinder
+		top += height
+	end
+	local lava = StyleKit.disc(decor, c, 12, top + 0.3, 0.6, Color3.fromRGB(255, 120, 50), "Lava")
+	lava.Material = Enum.Material.Neon
 	local smoke = Instance.new("Smoke")
-	smoke.Color = Color3.fromRGB(70, 60, 60)
-	smoke.Size = 40
-	smoke.RiseVelocity = 20
-	smoke.Opacity = 0.2
+	smoke.Color = Color3.fromRGB(90, 80, 100)
+	smoke.Size = 30
+	smoke.RiseVelocity = 16
+	smoke.Opacity = 0.15
 	smoke.Parent = lava
-	-- Coulées de lave autour.
-	for i = 1, 5 do
-		local angle = i / 5 * math.pi * 2
-		local from = c + Vector3.new(math.cos(angle) * 90, 0, math.sin(angle) * 90)
-		local to = c + Vector3.new(math.cos(angle) * 170, 0, math.sin(angle) * 170)
-		terrain:FillBlock(
-			CFrame.lookAt((from + to) / 2 + Vector3.new(0, -1.5, 0), to + Vector3.new(0, -1.5, 0)),
-			Vector3.new(6, 4, 80),
-			Enum.Material.CrackedLava
-		)
+	for i = 1, 6 do
+		local angle = i / 6 * math.pi * 2
+		local from = c + Vector3.new(math.cos(angle), 0, math.sin(angle)) * 85
+		part({
+			Name = "LavaCrack",
+			Size = Vector3.new(2, 0.3, 70),
+			CFrame = CFrame.lookAt(
+				from + Vector3.new(0, 0.45, 0),
+				from + Vector3.new(math.cos(angle), 0, math.sin(angle)) + Vector3.new(0, 0.45, 0)
+			) * CFrame.new(0, 0, -35),
+			Color = Color3.fromRGB(255, 110, 40),
+			Material = Enum.Material.Neon,
+			CanCollide = false,
+		})
 	end
-	scatter(zone, 26, function(p)
-		rock(p, Color3.fromRGB(45, 35, 32), random:NextNumber(3, 7))
-	end)
-	scatter(zone, 10, function(p)
-		crystal(p, Color3.fromRGB(255, 120, 40), random:NextNumber(2, 4))
+	borderCliffs(zone, 22, 22)
+	scatter(zone, 20, function(p)
+		StyleKit.rock(decor, p, random:NextNumber(3, 7), Color3.fromRGB(60, 50, 70))
 	end)
 end
 
-DECOR.Glace = function(zone: ZoneArea, _def: Config.Zone)
+DECOR.Glace = function(zone: ZoneArea)
 	local c = zone.Center
-	for i = 1, 6 do
-		local angle = i / 6 * math.pi * 2 + random:NextNumber(-0.2, 0.2)
-		local distance = zone.Radius * random:NextNumber(0.6, 0.85)
-		terrain:FillBall(
-			c
-				+ Vector3.new(
-					math.cos(angle) * distance,
-					-random:NextNumber(10, 30),
-					math.sin(angle) * distance
-				),
-			random:NextNumber(45, 65),
-			Enum.Material.Snow
+	for i = 1, 7 do
+		local angle = i / 7 * math.pi * 2 + random:NextNumber(-0.2, 0.2)
+		local distance = zone.Radius * random:NextNumber(0.55, 0.85)
+		StyleKit.cliffCluster(
+			decor,
+			c + Vector3.new(math.cos(angle) * distance, 0, math.sin(angle) * distance),
+			angle,
+			random:NextNumber(30, 55),
+			random:NextNumber(26, 40)
 		)
 	end
-	terrain:FillCylinder(CFrame.new(c.X, -1, c.Z), 2, 40, Enum.Material.Ice)
+	local ice = StyleKit.disc(ground, c, 36, 0.7, 0.6, Color3.fromRGB(190, 230, 255), "Ice")
+	ice.Material = Enum.Material.Glass
+	ice.Transparency = 0.2
+	borderCliffs(zone, 18, 24)
 	scatter(zone, 30, function(p)
 		local spike = part({
 			Name = "IceSpike",
@@ -564,18 +371,18 @@ DECOR.Glace = function(zone: ZoneArea, _def: Config.Zone)
 			CFrame = CFrame.new(p) * CFrame.Angles(random:NextNumber(-0.3, 0.3), random:NextNumber(0, 6), 0),
 			Color = Color3.fromRGB(180, 225, 255),
 			Material = Enum.Material.Glass,
-			Transparency = 0.25,
+			Transparency = 0.2,
 		})
 		spike.Position += Vector3.new(0, spike.Size.Y * 0.35, 0)
 	end)
-	scatter(zone, 16, function(p)
-		tree(p, Color3.fromRGB(230, 240, 250), 0.8, Enum.Material.Snow)
+	scatter(zone, 14, function(p)
+		StyleKit.tree(decor, p, Color3.fromRGB(235, 245, 255), random:NextNumber(0.9, 1.2))
 	end)
 end
 
 DECOR.Orage = function(zone: ZoneArea, def: Config.Zone)
-	scatter(zone, 30, function(p)
-		rock(p, Color3.fromRGB(55, 58, 75), random:NextNumber(3, 8))
+	scatter(zone, 26, function(p)
+		StyleKit.rock(decor, p, random:NextNumber(3, 8), Color3.fromRGB(70, 72, 100))
 	end)
 	scatter(zone, 8, function(p)
 		local height = random:NextNumber(14, 20)
@@ -583,13 +390,11 @@ DECOR.Orage = function(zone: ZoneArea, def: Config.Zone)
 			Name = "Rod",
 			Size = Vector3.new(0.8, height, 0.8),
 			Position = p + Vector3.new(0, height / 2, 0),
-			Color = Color3.fromRGB(150, 150, 160),
-			Material = Enum.Material.Metal,
+			Color = Color3.fromRGB(150, 150, 170),
 		})
 		local tip = part({
 			Name = "RodTip",
-			Shape = Enum.PartType.Ball,
-			Size = Vector3.one * 1.6,
+			Size = Vector3.one * 1.8,
 			Position = p + Vector3.new(0, height, 0),
 			Color = def.Decor,
 			Material = Enum.Material.Neon,
@@ -601,12 +406,13 @@ DECOR.Orage = function(zone: ZoneArea, def: Config.Zone)
 	end)
 end
 
-DECOR.Brise = function(zone: ZoneArea, _def: Config.Zone)
+DECOR.Brise = function(zone: ZoneArea)
 	local c = zone.Center
 	for _ = 1, 10 do
 		local angle = random:NextNumber(0, math.pi * 2)
 		local distance = zone.Radius + random:NextNumber(10, 60)
-		cloud(
+		StyleKit.cloud(
+			decor,
 			c
 				+ Vector3.new(
 					math.cos(angle) * distance,
@@ -617,9 +423,11 @@ DECOR.Brise = function(zone: ZoneArea, _def: Config.Zone)
 		)
 	end
 	scatter(zone, 12, function(p)
-		tree(p, Color3.fromRGB(150, 225, 200), 0.9)
+		StyleKit.tree(decor, p, Color3.fromRGB(150, 225, 200), random:NextNumber(0.9, 1.2))
 	end)
-	scatter(zone, 60, flower)
+	scatter(zone, 60, function(p)
+		StyleKit.flower(decor, p)
+	end)
 end
 
 DECOR.Etoiles = function(zone: ZoneArea, def: Config.Zone)
@@ -627,13 +435,15 @@ DECOR.Etoiles = function(zone: ZoneArea, def: Config.Zone)
 	for _ = 1, 30 do
 		part({
 			Name = "Star",
-			Shape = Enum.PartType.Ball,
 			Size = Vector3.one * random:NextNumber(0.8, 2),
-			Position = c + Vector3.new(
-				random:NextNumber(-160, 160),
-				random:NextNumber(20, 90),
-				random:NextNumber(-160, 160)
-			),
+			CFrame = CFrame.new(
+				c
+					+ Vector3.new(
+						random:NextNumber(-160, 160),
+						random:NextNumber(20, 90),
+						random:NextNumber(-160, 160)
+					)
+			) * CFrame.Angles(0.6, 0.6, 0),
 			Color = Color3.fromRGB(255, 250, 220),
 			Material = Enum.Material.Neon,
 			CanCollide = false,
@@ -641,15 +451,75 @@ DECOR.Etoiles = function(zone: ZoneArea, def: Config.Zone)
 		})
 	end
 	scatter(zone, 24, function(p)
-		crystal(p, def.Decor:Lerp(Color3.new(1, 1, 1), random:NextNumber(0, 0.5)), random:NextNumber(3, 7))
+		StyleKit.crystal(
+			decor,
+			p,
+			def.Decor:Lerp(Color3.new(1, 1, 1), random:NextNumber(0, 0.5)),
+			random:NextNumber(3, 7)
+		)
 	end)
 end
 
-DECOR.Prisme = function(zone: ZoneArea, _def: Config.Zone)
+DECOR.Prisme = function(zone: ZoneArea)
+	-- Le cratère : une couronne de falaises, ouverte côté village.
+	borderCliffs(zone, 34, 34)
 	local hues = { 0, 0.08, 0.16, 0.33, 0.5, 0.66, 0.8 }
 	scatter(zone, 40, function(p)
-		crystal(p, Color3.fromHSV(hues[random:NextInteger(1, #hues)], 0.6, 1), random:NextNumber(4, 12))
+		StyleKit.crystal(
+			decor,
+			p,
+			Color3.fromHSV(hues[random:NextInteger(1, #hues)], 0.55, 1),
+			random:NextNumber(4, 12)
+		)
 	end)
+end
+
+-- Sol de chaque zone.
+local function zoneGround(def: Config.Zone)
+	local c = def.Center
+	if def.Floating then
+		floor(c, def.Radius, c.Y, def.Ground, 6)
+		for k = 1, 6 do
+			StyleKit.disc(
+				decor,
+				c,
+				def.Radius * (1 - k * 0.14),
+				c.Y - 6 - (k - 1) * 7,
+				7,
+				StyleKit.pick(palette.Cliff),
+				"IslandRock"
+			)
+		end
+	elseif c.Y > 0 then
+		-- Plateau : un grand bloc avec des falaises autour et une rampe côté village.
+		floor(c, def.Radius, c.Y, def.Ground, c.Y + 2)
+		for i = 1, 30 do
+			local angle = i / 30 * math.pi * 2
+			local edge = c + Vector3.new(math.cos(angle), 0, math.sin(angle)) * (def.Radius - 6)
+			StyleKit.cliffCluster(
+				decor,
+				Vector3.new(edge.X, 0, edge.Z),
+				angle,
+				c.Y + random:NextNumber(-4, 6),
+				random:NextNumber(18, 26)
+			)
+		end
+		local direction = zoneDirection(def)
+		local topPoint = flat(c) - direction * (def.Radius - 10)
+		local bottomPoint = topPoint - direction * 110
+		local middle = (topPoint + bottomPoint) / 2 + Vector3.new(0, c.Y / 2, 0)
+		local ramp = Instance.new("WedgePart")
+		ramp.Name = "Ramp"
+		ramp.Anchored = true
+		ramp.Material = Enum.Material.SmoothPlastic
+		ramp.Color = def.Ground
+		ramp.Size = Vector3.new(26, c.Y, 112)
+		-- Le haut d'un coin est du côté +Z : on tourne +Z vers le plateau.
+		ramp.CFrame = CFrame.lookAt(middle, middle - direction)
+		ramp.Parent = ground
+	else
+		floor(c, def.Radius, 0.4, def.Ground)
+	end
 end
 
 -- Abris : le monstre ne peut pas y entrer.
@@ -741,18 +611,6 @@ local function zoneSign(def: Config.Zone, position: Vector3, index: number)
 	sign(post, { def.Name, `Danger {danger}` }, Vector3.new(0, 8, 0), 140)
 end
 
--- Le terrain qu'on vient de remplir n'est touché par les rayons qu'après une
--- mise à jour de la physique : on attend un peu avant de poser le décor.
-local function waitForTerrain()
-	for _ = 1, 5 do
-		task.wait()
-	end
-	local deadline = os.clock() + 5
-	while not groundHit(0, 0, 50) and os.clock() < deadline do
-		task.wait(0.1)
-	end
-end
-
 local function buildZones()
 	for index, def in Config.Zones do
 		local zone: ZoneArea = {
@@ -764,10 +622,8 @@ local function buildZones()
 		}
 		table.insert(WorldService.Zones, zone)
 		zoneGround(def)
-		buildPath(def)
+		path(def)
 	end
-	waitForTerrain()
-	-- Le décor vient après tout le terrain (il se pose dessus).
 	for index, def in Config.Zones do
 		local zone = WorldService.Zones[index]
 		local builder = DECOR[def.Theme]
@@ -788,12 +644,12 @@ local function buildZones()
 		if def.Floating then
 			local below = flat(def.Center) + Vector3.new(0, 0, zone.Radius * 0.3)
 			local hit = groundHit(below.X, below.Z, 120)
-			local ground = if hit then hit.Position else below
+			local base = if hit then hit.Position else below
 			local top = WorldService:GroundAt(zone, def.Center.X, def.Center.Z + zone.Radius * 0.6)
 				or def.Center
-			lift(ground, top, "↑ " .. def.Name)
-			lift(top + Vector3.new(0, 0, 12), ground + Vector3.new(14, 0, 0), "↓ Redescendre")
-			zoneSign(def, ground + Vector3.new(10, 0, -8), index)
+			lift(base, top, "↑ " .. def.Name)
+			lift(top + Vector3.new(0, 0, 12), base + Vector3.new(14, 0, 0), "↓ Redescendre")
+			zoneSign(def, base + Vector3.new(10, 0, -8), index)
 		else
 			local direction = zoneDirection(def)
 			local edge = flat(def.Center) - direction * (def.Radius + 6)
@@ -809,7 +665,7 @@ local function buildVillage()
 	local spawnPoint = Instance.new("SpawnLocation")
 	spawnPoint.Anchored = true
 	spawnPoint.Size = Vector3.new(12, 1, 12)
-	spawnPoint.Position = Vector3.new(0, 0.5, 0)
+	spawnPoint.Position = Vector3.new(0, 1.2, 0)
 	spawnPoint.Color = Color3.fromRGB(255, 230, 140)
 	spawnPoint.Material = Enum.Material.SmoothPlastic
 	spawnPoint.Duration = 0
@@ -821,8 +677,7 @@ local function buildVillage()
 		Shape = Enum.PartType.Cylinder,
 		Size = Vector3.new(2, 14, 14),
 		CFrame = CFrame.new(0, 1, 18) * CFrame.Angles(0, 0, math.pi / 2),
-		Color = Color3.fromRGB(200, 195, 185),
-		Material = Enum.Material.Cobblestone,
+		Color = palette.Stone[1],
 	})
 	part({
 		Name = "FountainWater",
@@ -836,7 +691,7 @@ local function buildVillage()
 	for i = 1, 8 do
 		local angle = i / 8 * math.pi * 2
 		local position =
-			Vector3.new(math.cos(angle) * (PLAZA_RADIUS - 2), 0, math.sin(angle) * (PLAZA_RADIUS - 2))
+			Vector3.new(math.cos(angle) * (PLAZA_RADIUS - 2), 0.8, math.sin(angle) * (PLAZA_RADIUS - 2))
 		part({
 			Name = "LampPost",
 			Size = Vector3.new(0.6, 8, 0.6),
@@ -940,15 +795,51 @@ end
 
 local function setupLighting()
 	Lighting.ClockTime = 14.5
-	Lighting.Brightness = 2.2
-	Lighting.OutdoorAmbient = Color3.fromRGB(140, 140, 150)
+	Lighting.Brightness = 2.4
+	Lighting.Ambient = Color3.fromRGB(120, 115, 150)
+	Lighting.OutdoorAmbient = Color3.fromRGB(165, 160, 200)
+	Lighting.EnvironmentDiffuseScale = 0.6
 	local atmosphere = Lighting:FindFirstChildOfClass("Atmosphere") or Instance.new("Atmosphere")
-	atmosphere.Density = 0.28
-	atmosphere.Offset = 0.15
-	atmosphere.Color = Color3.fromRGB(200, 215, 235)
-	atmosphere.Decay = Color3.fromRGB(110, 130, 160)
-	atmosphere.Haze = 1.2
+	atmosphere.Density = 0.18
+	atmosphere.Offset = 0.1
+	atmosphere.Color = Color3.fromRGB(205, 210, 245)
+	atmosphere.Decay = Color3.fromRGB(150, 150, 200)
+	atmosphere.Haze = 0.6
 	atmosphere.Parent = Lighting
+	local bloom = Lighting:FindFirstChildOfClass("BloomEffect") or Instance.new("BloomEffect")
+	bloom.Intensity = 0.5
+	bloom.Size = 30
+	bloom.Threshold = 1.6
+	bloom.Parent = Lighting
+	local grading = Lighting:FindFirstChildOfClass("ColorCorrectionEffect")
+		or Instance.new("ColorCorrectionEffect")
+	grading.Saturation = 0.08
+	grading.TintColor = Color3.fromRGB(250, 246, 255)
+	grading.Parent = Lighting
+end
+
+-- La carte est fermée : grande ceinture de falaises et murs invisibles derrière.
+local function buildEnclosure()
+	floor(Vector3.zero, WORLD_RADIUS + 40, 0, StyleKit.pick(palette.Grass), 4)
+	StyleKit.cliffRing(decor, Vector3.zero, WORLD_RADIUS, 60, 2)
+	local wallRadius = WORLD_RADIUS + 90
+	local count = 48
+	for i = 1, count do
+		local angle = i / count * math.pi * 2
+		local position = Vector3.new(math.cos(angle), 0, math.sin(angle)) * wallRadius
+		part({
+			Name = "Boundary",
+			Size = Vector3.new(2 * math.pi * wallRadius / count + 4, 600, 4),
+			CFrame = CFrame.lookAt(position + Vector3.new(0, 300, 0), Vector3.new(0, 300, 0)),
+			Transparency = 1,
+			CanQuery = false,
+		})
+	end
+end
+
+local function buildVillageGround()
+	floor(Vector3.zero, VILLAGE_RADIUS, 0.4, palette.Grass[2])
+	StyleKit.slabPlaza(ground, Vector3.zero, 0.8, PLAZA_RADIUS)
 end
 
 -- API --------------------------------------------------------------------
@@ -1031,14 +922,18 @@ end
 function WorldService:Init()
 	world = Instance.new("Folder")
 	world.Name = "World"
+	ground = Instance.new("Folder")
+	ground.Name = "Ground"
+	ground.Parent = world
 	decor = Instance.new("Folder")
 	decor.Name = "Decor"
 	decor.Parent = world
 	world.Parent = workspace
 
 	setupLighting()
-	buildContinent()
+	buildEnclosure()
 	buildVillageGround()
+	rayParams.FilterDescendantsInstances = { ground }
 	buildZones()
 	buildVillage()
 end
