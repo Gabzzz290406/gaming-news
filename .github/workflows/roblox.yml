@@ -14,19 +14,27 @@ jobs:
         working-directory: jeu-roblox
     steps:
       - uses: actions/checkout@v4
-      - name: Installer Rokit et les outils
-        # Téléchargement authentifié : le script public de Rokit appelle l'API
-        # GitHub sans jeton et se fait parfois refuser (limite de requêtes).
+      - name: Installer Rojo, Selene et StyLua
+        # Versions lues dans rokit.toml, téléchargées avec le jeton GitHub
+        # (Rokit appelle l'API sans jeton et se fait refuser en 403).
         run: |
-          mkdir -p "$HOME/.rokit/bin"
-          gh release download --repo rojo-rbx/rokit --pattern "rokit-*-linux-x86_64.zip" --dir /tmp/rokit
-          unzip -o /tmp/rokit/*.zip -d "$HOME/.rokit/bin"
-          chmod +x "$HOME/.rokit/bin/rokit"
-          echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
-          "$HOME/.rokit/bin/rokit" self-install
-          "$HOME/.rokit/bin/rokit" install --no-trust-check
+          mkdir -p "$HOME/tools"
+          grep -E '^[a-z]+ = "' rokit.toml | while read -r name _ spec; do
+            spec=${spec//\"/}
+            repo=${spec%@*}
+            version=${spec#*@}
+            case "$name" in
+              rojo) pattern="rojo-*-linux-x86_64.zip" ;;
+              selene) pattern="selene-[0-9]*-linux.zip" ;;
+              stylua) pattern="stylua-linux-x86_64.zip" ;;
+            esac
+            gh release download "v$version" --repo "$repo" --pattern "$pattern" --dir "/tmp/$name" \
+              || gh release download "$version" --repo "$repo" --pattern "$pattern" --dir "/tmp/$name"
+            unzip -o "/tmp/$name"/*.zip -d "$HOME/tools"
+          done
+          chmod +x "$HOME/tools"/*
+          echo "$HOME/tools" >> "$GITHUB_PATH"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Formatage (StyLua)
         run: stylua --check src
