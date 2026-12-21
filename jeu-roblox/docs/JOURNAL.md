@@ -1,0 +1,22 @@
+# Journal du projet
+
+Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
+
+## 2026-12-21 : Graphe du projet (graphify)
+- Le graphe de connaissance du code et des docs est dans `jeu-roblox/graphify-out/` (`GRAPH_REPORT.md` à lire en premier, `graph.html` à ouvrir dans un navigateur).
+- Il se met à jour tout seul sur GitHub à chaque modification de `jeu-roblox/` sur `main` (workflow `graphify.yml`), sans IA ni clé d'API.
+
+## 2026-12-20 : Première version jouable (PR #1)
+- **Décision de gabin** : nouveau jeu de zéro (on ne reprend pas l'ancien jeu d'œufs du dossier local).
+- **Décision de gabin** : la boucle est « farmer et collecter des créatures qui rapportent de l'argent ».
+- Livré :
+  - Structure Rojo + Luau, services serveur et contrôleurs client chargés automatiquement, outils Rokit (Rojo, Selene, StyLua) et vérification GitHub.
+  - 12 créatures originales (Mousselin, Gloupi, Pétalou, Caillouc, Brindelune, Fumerolle, Cornichou, Ventouffe, Braisille, Astrelame, Grondoc, Solenne), 5 raretés.
+  - 4 zones à débloquer dans l'ordre : Prairie Douce, Forêt Lumineuse, Vallée de Braise, Cimes Étoilées.
+  - Capture en maintenant E (temps vérifié par le serveur), fuite des créatures rares, enclos qui rapporte chaque seconde, revente avec F.
+  - Améliorations : zones, places d'enclos (6 à 30), 5 filets.
+  - Sauvegarde DataStore de toute la progression.
+- Pas encore testé dans Roblox Studio.
+
+## Idées pas encore faites
+- Revenus hors ligne, créatures qui évoluent ou se combinent, événements et météo, boutique Robux, classements, tutoriel, sons, vrais modèles 3D.
