@@ -42,7 +42,7 @@ local Zones: { Zone } = {
 		Ground = Color3.fromRGB(90, 90, 150),
 		Decor = Color3.fromRGB(170, 200, 255),
 		MaxWild = 8,
-		Spawns = { "Ventouffe", "Braisille", "Astrelame", "Solenne" },
+		Spawns = { "Ventouffe", "Braisille", "Astrelame", "Solenne", "Houlegrand" },
 	},
 }
 

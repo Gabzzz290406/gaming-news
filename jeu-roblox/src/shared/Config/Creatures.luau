@@ -5,7 +5,8 @@
 -- Shape : "Ball" (boule), "Long" (corps allongé), "Rock" (bloc arrondi)
 -- Size : taille du corps en studs
 -- Features : morceaux ajoutés sur le corps (voir CreatureModel.luau)
---   Ears, Horns, Antlers, Leaves, Petals, Wings, Tail, Mane, Fins, Legs, Crystals, Antennae
+--   Ears, Horns, Antlers, Leaves, Petals, Wings, Tail, Mane, Fins, Legs, Crystals, Antennae,
+--   MantaFins, Crest, Spots, Belly, CrescentTail
 -- Float : la créature flotte au-dessus du sol
 -- IncomeFactor : multiplie le gain de base de sa rareté
 
@@ -143,6 +144,18 @@ local Creatures: { [string]: Creature } = {
 		Features = { "Wings", "Antennae", "Tail" },
 		Float = true,
 		Glow = true,
+	},
+	["Houlegrand"] = {
+		Rarity = "Mythique",
+		Description = "Une baleine-raie géante des abysses, couverte de taches dorées qui brillent.",
+		Shape = "Long",
+		Size = 5,
+		Body = Color3.fromRGB(25, 140, 150),
+		Accent = Color3.fromRGB(255, 210, 90),
+		Features = { "Belly", "MantaFins", "Crest", "Spots", "CrescentTail" },
+		Float = true,
+		Glow = true,
+		IncomeFactor = 1.25,
 	},
 }
 

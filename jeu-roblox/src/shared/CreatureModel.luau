@@ -265,6 +265,132 @@ builders.Antennae = function(model: Model, body: BasePart, def: any, s: Vector3)
 	end
 end
 
+local CORAL = Color3.fromRGB(255, 120, 110)
+local PEARL = Color3.fromRGB(235, 245, 240)
+
+-- Grandes nageoires plates en forme d'ailes de raie.
+builders.MantaFins = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		local inner = newPart(
+			model,
+			"MantaFin",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.9, s.Y * 0.08, s.Z * 0.55),
+			def.Body
+		)
+		at(
+			inner,
+			body,
+			CFrame.new(side * s.X * 0.75, -s.Y * 0.05, -s.Z * 0.05)
+				* CFrame.Angles(0, side * 0.25, side * -0.12)
+		)
+		local outer = newPart(
+			model,
+			"MantaFin",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.7, s.Y * 0.07, s.Z * 0.32),
+			def.Body
+		)
+		at(
+			outer,
+			inner,
+			CFrame.new(side * s.X * 0.7, s.Y * 0.04, s.Z * 0.12) * CFrame.Angles(0, side * 0.5, side * -0.15)
+		)
+		local edge = newPart(
+			model,
+			"FinEdge",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.6, s.Y * 0.09, s.Z * 0.06),
+			def.Accent
+		)
+		edge.Material = Enum.Material.Neon
+		at(edge, outer, CFrame.new(0, 0, -s.Z * 0.16))
+	end
+end
+
+-- Crête de corail sur le dos.
+builders.Crest = function(model: Model, body: BasePart, _def: any, s: Vector3)
+	for i = 1, 3 do
+		local z = -s.Z * 0.15 + (i - 1) * s.Z * 0.15
+		local height = s.Y * (0.55 - (i - 1) * 0.12)
+		local stem =
+			newPart(model, "Coral", Enum.PartType.Block, Vector3.new(s.X * 0.07, height, s.X * 0.07), CORAL)
+		at(stem, body, CFrame.new(0, s.Y * 0.45 + height * 0.4, z) * CFrame.Angles(0.35, 0, 0))
+		for _, side in { -1, 1 } do
+			local branch = newPart(
+				model,
+				"Coral",
+				Enum.PartType.Block,
+				Vector3.new(s.X * 0.05, height * 0.5, s.X * 0.05),
+				CORAL
+			)
+			at(
+				branch,
+				stem,
+				CFrame.new(side * s.X * 0.05, height * 0.15, 0) * CFrame.Angles(0, 0, side * -0.7)
+			)
+			local tip = newPart(
+				model,
+				"CoralTip",
+				Enum.PartType.Ball,
+				Vector3.one * s.X * 0.07,
+				CORAL:Lerp(Color3.new(1, 1, 1), 0.4)
+			)
+			at(tip, branch, CFrame.new(0, height * 0.25, 0))
+		end
+	end
+end
+
+-- Rangées de taches lumineuses sur les flancs.
+builders.Spots = function(model: Model, body: BasePart, def: any, s: Vector3)
+	for _, side in { -1, 1 } do
+		for i = 1, 4 do
+			local spot =
+				newPart(model, "Spot", Enum.PartType.Ball, Vector3.one * s.X * (0.13 - i * 0.015), def.Accent)
+			spot.Material = Enum.Material.Neon
+			at(spot, body, CFrame.new(side * s.X * 0.43, s.Y * 0.12, -s.Z * 0.2 + i * s.Z * 0.13))
+		end
+	end
+end
+
+-- Ventre clair.
+builders.Belly = function(model: Model, body: BasePart, _def: any, s: Vector3)
+	local belly =
+		newPart(model, "Belly", Enum.PartType.Ball, Vector3.new(s.X * 0.85, s.Y * 0.6, s.Z * 0.9), PEARL)
+	at(belly, body, CFrame.new(0, -s.Y * 0.2, -s.Z * 0.03))
+end
+
+-- Queue en croissant de lune, comme une baleine.
+builders.CrescentTail = function(model: Model, body: BasePart, def: any, s: Vector3)
+	local stalk = newPart(
+		model,
+		"TailStalk",
+		Enum.PartType.Ball,
+		Vector3.new(s.X * 0.4, s.Y * 0.35, s.Z * 0.5),
+		def.Body
+	)
+	at(stalk, body, CFrame.new(0, s.Y * 0.05, s.Z * 0.6))
+	for _, side in { -1, 1 } do
+		local lobe = newPart(
+			model,
+			"TailLobe",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.75, s.Y * 0.07, s.Z * 0.18),
+			def.Body
+		)
+		at(lobe, stalk, CFrame.new(side * s.X * 0.3, 0, s.Z * 0.2) * CFrame.Angles(0, side * -0.6, 0))
+		local tip = newPart(
+			model,
+			"TailTip",
+			Enum.PartType.Block,
+			Vector3.new(s.X * 0.25, s.Y * 0.08, s.Z * 0.12),
+			def.Accent
+		)
+		tip.Material = Enum.Material.Neon
+		at(tip, lobe, CFrame.new(side * s.X * 0.35, 0, 0))
+	end
+end
+
 local function bodySize(def: Config.Creature): Vector3
 	local size: number = def.Size
 	if def.Shape == "Long" then

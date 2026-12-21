@@ -2,6 +2,11 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Houlegrand, légendaire des océans
+- gabin a demandé un modèle 3D à partir d'une image de Kyogre (Pokémon). On ne copie pas de créature existante : j'ai créé une créature originale inspirée de l'idée « géant des océans ».
+- **Houlegrand** (Mythique, flotte) : baleine-raie turquoise, ventre nacré, grandes nageoires de raie bordées d'or, crête de corail rose, taches dorées lumineuses, queue en croissant. Apparaît dans les Cimes Étoilées.
+- Nouveaux morceaux 3D réutilisables dans `CreatureModel` : MantaFins, Crest, Spots, Belly, CrescentTail.
+
 ## 2026-12-21 : Graphe du projet (graphify)
 - Le graphe de connaissance du code et des docs est dans `jeu-roblox/graphify-out/` (`GRAPH_REPORT.md` à lire en premier, `graph.html` à ouvrir dans un navigateur).
 - Il se met à jour tout seul sur GitHub à chaque modification de `jeu-roblox/` sur `main` (workflow `graphify.yml`), sans IA ni clé d'API.

@@ -1,17 +1,17 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 21 files · ~9,217 words
+- 21 files · ~9,902 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
 ## Summary
-- 97 nodes · 141 edges · 14 communities (8 shown, 6 thin omitted)
+- 98 nodes · 142 edges · 14 communities (8 shown, 6 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7564a4a6`
+- Built from commit: `d5b95fd3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -32,21 +32,21 @@
 3. `Remotes.event()` - 6 edges
 4. `buy()` - 5 edges
 5. `step()` - 5 edges
-6. `ShopController:Start()` - 4 edges
-7. `adjustPrompt()` - 4 edges
-8. `Attributes.number()` - 4 edges
-9. `tryCapture()` - 4 edges
-10. `WildService:Start()` - 4 edges
+6. `addEyes()` - 4 edges
+7. `ShopController:Start()` - 4 edges
+8. `adjustPrompt()` - 4 edges
+9. `Attributes.number()` - 4 edges
+10. `tryCapture()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `spawnWild()` --calls--> `CreatureModel.AddLabel()`  [INFERRED]
+  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
+- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
   jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `ShopController:Start()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/client/Controllers/ShopController.luau → jeu-roblox/src/shared/Remotes.luau
 - `adjustPrompt()` --calls--> `Config.CaptureTimeOf()`  [INFERRED]
   jeu-roblox/src/client/Controllers/WorldController.luau → jeu-roblox/src/shared/Config/init.luau
-- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
-  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `EnclosureService:Init()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/server/Services/EnclosureService.luau → jeu-roblox/src/shared/Remotes.luau
 
@@ -84,8 +84,8 @@ Cohesion: 0.40
 Nodes (5): EnclosureService:Init(), UpgradeService:Init(), WildService:Init(), getFolder(), Remotes.event()
 
 ### Community 13 - "Journal du projet"
-Cohesion: 0.40
-Nodes (4): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Graphe du projet (graphify), Idées pas encore faites, Journal du projet
+Cohesion: 0.33
+Nodes (5): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, Idées pas encore faites, Journal du projet
 
 ## Knowledge Gaps
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -94,12 +94,12 @@ Nodes (4): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Graphe d
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Config.CaptureTimeOf()` connect `WildService.luau` to `replicatedstorage_shared_config`, `init.luau`?**
-  _High betweenness centrality (0.070) - this node is a cross-community bridge._
+  _High betweenness centrality (0.068) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `spawnWild()` (e.g. with `Config.CaptureTimeOf()` and `CreatureModel.AddLabel()`) actually correct?**
   _`spawnWild()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Why does `spawnWild()` connect `WildService.luau` to `CreatureModel.luau`?**
-  _High betweenness centrality (0.058) - this node is a cross-community bridge._
+  _High betweenness centrality (0.057) - this node is a cross-community bridge._
 - **Are the 4 inferred relationships involving `Remotes.event()` (e.g. with `ShopController:Start()` and `EnclosureService:Init()`) actually correct?**
   _`Remotes.event()` has 4 INFERRED edges - model-reasoned connections that need verification._
 - **Why does `Remotes.event()` connect `Remotes.event` to `replicatedstorage_shared_config`?**
-  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+  _High betweenness centrality (0.041) - this node is a cross-community bridge._

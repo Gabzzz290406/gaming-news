@@ -42,7 +42,7 @@ Un service a deux fonctions facultatives : `Init()` (préparer, appelé pour tou
 | Prairie Douce | gratuite | Mousselin, Gloupi, Pétalou, Caillouc, Brindelune |
 | Forêt Lumineuse | 1 500 $ | Pétalou, Brindelune, Cornichou, Fumerolle, Ventouffe |
 | Vallée de Braise | 25 000 $ | Caillouc, Fumerolle, Braisille, Grondoc |
-| Cimes Étoilées | 400 000 $ | Ventouffe, Braisille, Astrelame, Solenne |
+| Cimes Étoilées | 400 000 $ | Ventouffe, Braisille, Astrelame, Solenne, Houlegrand |
 
 | Rareté | Gain | Temps de capture | Chance de fuite |
 |---|---|---|---|
