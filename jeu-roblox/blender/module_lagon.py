@@ -266,9 +266,8 @@ for ri, (r0, r1, count) in enumerate(rings):
         a0 = (k + offset) / count * 2 * math.pi + gap / mid
         a1 = (k + 1 + offset) / count * 2 * math.pi - gap / mid
         o = sector(f"Dalle_{ri}_{k}", r0, r1, a0, a1, 0.35 + random.uniform(-0.04, 0.05), material)
-        o.rotation_euler = (random.uniform(-0.01, 0.01), random.uniform(-0.01, 0.01), 0)
 # Cercle gravé entre l'intérieur et l'extérieur.
-cylinder("Joint", 19.5, 0.3, (0, 0, 0.05), GROUT, verts=64)
+cylinder("Joint", 19.5, 0.16, (0, 0, 0.0), GROUT, verts=64)
 # Bordure en blocs autour de la place.
 for k in range(36):
     a0 = k / 36 * 2 * math.pi + 0.006
