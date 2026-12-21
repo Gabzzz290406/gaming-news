@@ -2,6 +2,14 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio)
+- **Carte** : un continent en terrain sculpté (mer, plages, collines). Village au centre avec 6 parcelles en cercle et une place (zone sûre). Les 9 zones sont autour : Prairie au sud, Forêt à l'ouest, Lagon sur la côte est avec de la vraie eau, Vallée de Braise avec un volcan, Pics Gelés en montagnes, Plaines Orageuses sur un plateau avec une rampe, Hautes Brises et Cimes Étoilées en îles volantes (on y monte par un courant ascendant), Faille Prismatique dans un cratère. Il y a des chemins depuis le village, des panneaux « Danger ★ » et 2 abris par zone.
+- **Plus de portes** (décision de gabin) : toutes les zones sont ouvertes.
+- **Œufs** (décision de gabin) : ils apparaissent dans les zones, se ramassent en maintenant E et vont dans le sac (3 à 18 places). Chaque œuf pèse selon sa rareté et ralentit le joueur. Une fois ramenés à la parcelle, ils sont posés dans l'enclos et éclosent après 5 s à 3 min selon la rareté. La créature reste une surprise.
+- **Monstres** (décision de gabin) : un par zone, de Grignoc (lent) à Fractaal (très rapide, 3 dans la Faille). Ils repèrent, poursuivent, et s'ils t'attrapent, tu perds 30 % à 100 % de ton sac et tu retournes au village. Ils n'entrent ni au village ni dans les abris. Leurs modèles sont provisoires, en attendant Blender.
+- Améliorations : l'enclos, le sac et les bottes (vitesse) remplacent les zones et le filet. La sauvegarde passe à `Farm_v2`.
+- Testé dans Studio via Studio MCP : un œuf ramassé (vitesse 16 → 15,2), une poursuite par Grignoc puis la capture (œuf perdu, retour au village), un œuf posé qui éclot, et +1 $/s.
+
 ## 2026-12-21 : Outils installés sur le PC de gabin
 - Blender 5.3, uv et l'addon MCP for Blender (activé) ; serveurs MCP « blender » et « Roblox_Studio » ajoutés à la config de l'app Claude.
 - Rokit avec Rojo 7.8.1, Selene 0.33.0, StyLua 2.7.0 ; plugin Rojo réinstallé dans Studio.

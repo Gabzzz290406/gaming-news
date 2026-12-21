@@ -53,8 +53,8 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 
 ## 3. Monde et zones
 - [x] 9 zones à débloquer dans l'ordre : Prairie Douce, Forêt Lumineuse, Lagon Profond (mer), Vallée de Braise (volcan), Pics Gelés (glace), Plaines Orageuses (foudre), Hautes Brises (air), Cimes Étoilées (cieux), Faille Prismatique (prisme)
-- [x] ~~Portes qui s'ouvrent seulement pour le joueur qui a payé~~ (remplacé : voir le monstre poursuivant ci-dessous)
-- [ ] **P1** **Décision de gabin** : plus de portes à débloquer. Toutes les zones sont ouvertes, mais **un monstre nous poursuit**, de plus en plus dangereux selon la zone. Proposition de fonctionnement :
+- [x] ~~Portes qui s'ouvrent seulement pour le joueur qui a payé~~ (supprimées le 2026-12-21)
+- [x] **P1** **Décision de gabin** : plus de portes à débloquer. Toutes les zones sont ouvertes, mais **un monstre nous poursuit**, de plus en plus dangereux selon la zone. Proposition de fonctionnement :
   - Un monstre par zone (créature originale, à dessiner dans Blender plus tard), qui rôde, repère le joueur et le poursuit
   - Plus la zone est loin, plus il est rapide, voit de loin, est nombreux et reste longtemps en chasse
   - Les œufs ramassés vont dans un **sac** ; ils ne sont en sécurité qu'une fois ramenés à l'enclos
@@ -66,19 +66,19 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
   - Remplace les portes dans le code actuel (WorldService, UpgradeService, WorldController)
 - [x] Décor simple généré (arbres, rochers)
 - [ ] **P1** Vrai décor par zone (ambiance, couleurs, sons, lumière)
-- [ ] **P1** Idée de gabin : la carte est **une grande terre** (un continent) au lieu d'une ligne de zones. Proposition de disposition :
+- [x] **P1** Idée de gabin : la carte est **une grande terre** (un continent) au lieu d'une ligne de zones. Proposition de disposition :
   - Village central avec les parcelles des joueurs
   - Prairie Douce et Forêt Lumineuse autour du village (début du jeu)
   - Lagon Profond sur la côte, Vallée de Braise au pied d'un volcan, Pics Gelés dans les montagnes
   - Plaines Orageuses sur un plateau, Hautes Brises et Cimes Étoilées sur des îles flottantes au-dessus du continent
   - Faille Prismatique dans un grand cratère au centre ou au bout du monde (zone finale)
   - Frontières naturelles entre les zones (rivières, falaises, ponts) au lieu de murs ; pas de portes, c'est le monstre qui rend chaque zone dangereuse
-- [ ] **P1** Chemins et repères visibles de loin (volcan, montagne, îles) pour se repérer
+- [x] **P1** Chemins et repères visibles de loin (volcan, montagne, îles) pour se repérer *(chemins de terre depuis le village, panneaux, volcan et montagnes ; à embellir)*
 - [ ] **P2** Carte du monde à l'écran et téléportation vers les zones débloquées
-- [ ] **P2** Terrain Roblox (Terrain) sculpté plutôt que des blocs : relief, eau, herbe
+- [x] **P2** Terrain Roblox (Terrain) sculpté plutôt que des blocs : relief, eau, herbe *(première version générée par le code)*
 - [x] Zone océan pour Houlegrand (Lagon Profond)
 - [ ] **P1** Vraie eau dans le Lagon Profond et créatures aquatiques en plus
-- [ ] **P1** Décor propre à chaque zone élémentaire (lave, neige, orage, nuages, cristaux)
+- [x] **P1** Décor propre à chaque zone élémentaire (lave, neige, orage, nuages, cristaux) *(première version : lave, neige, cristaux, palmiers, nuages, paratonnerres)*
 - [ ] **P2** Cycle jour / nuit (certaines créatures sortent la nuit, comme Brindelune)
 - [ ] **P2** Météo (pluie, orage, neige) qui fait apparaître des créatures spéciales
 - [ ] **P3** Zones secrètes cachées
@@ -210,6 +210,9 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
 - [ ] **P3** Présence de l'équipe sur Discord et YouTube (annonces de mises à jour)
 
 ## 13. Idées en vrac (pas encore classées)
+- [ ] À faire après le premier test (2026-12-21) : modèle Blender des 9 monstres (Grignoc, Ombrefeuille, Mâchemarée, Cendragor, Givrecroc, Foudrogue, Rafaleur, Nébulos, Fractaal), sons de poursuite, animation d'éclosion
+- [ ] Idée Claude : montagnes et plateau plus naturels (Terrain sculpté à la main dans Studio ou heightmap)
+- [ ] Idée Claude : flèche ou boussole vers sa parcelle quand le sac est plein
 - [ ] Idée (question de gabin, 2026-12-21) : style « voxel / pixel art » comme certains jeux de farm : sol en cases avec petites textures pixel (16×16 / 32×32) faites dans Blender ou MagicaVoxel, ambiance sombre avec lumières colorées, Neon et Bloom
 - [ ] Idée de gabin : échelle de rareté complète et lisible. Proposition : ajouter « Peu commun » entre Commun et Rare, et « Secret » entre Mythique et Gardien, avec une couleur et un effet visuel par palier (contour, aura, particules), affichés partout (étiquette, index, annonces)
 - [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
