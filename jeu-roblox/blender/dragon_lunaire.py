@@ -156,7 +156,7 @@ def aura_mat(name, color, strength=4.0):
     L.new(lw.outputs["Facing"], pw.inputs[0])
     mul = N.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 0.3
+    mul.inputs[1].default_value = 0.12
     L.new(pw.outputs[0], mul.inputs[0])
     mx = N.new("ShaderNodeMixShader")
     L.new(mul.outputs[0], mx.inputs["Fac"])
@@ -170,16 +170,16 @@ def aura_mat(name, color, strength=4.0):
     return m
 
 
-SKIN = skin("L_Ecailles", srgb(34, 44, 110), srgb(210, 225, 255), dots=7, size=0.18, belly=srgb(70, 90, 170))
+SKIN = skin("L_Ecailles", srgb(52, 68, 158), srgb(220, 232, 255), dots=7, size=0.16, belly=srgb(95, 120, 200))
 BELLY = skin("L_Ventre", srgb(90, 110, 190), srgb(200, 215, 255), dots=9, coat=0.2)
 WING = membrane("L_Aile", srgb(40, 55, 140))
 HORN = skin("L_Corne", srgb(255, 214, 120), srgb(255, 245, 200), dots=10, coat=0.7, emit=0.8)
 EYE_GLOW = flat("L_Oeil", srgb(190, 235, 255), emit=8)
 PUPIL = flat("D_Pupille", srgb(20, 20, 50))
-BOLT = flat("L_Energie", srgb(215, 235, 255), emit=14)
-CORE = flat("L_Energie_Coeur", srgb(255, 255, 255), emit=22)
-CREST = flat("L_Criniere", srgb(235, 245, 255), emit=9)
-GOLD = flat("L_Or", srgb(255, 200, 90), 0.25, emit=6)
+BOLT = flat("L_Energie", srgb(215, 235, 255), emit=8)
+CORE = flat("L_Energie_Coeur", srgb(255, 255, 255), emit=12)
+CREST = flat("L_Criniere", srgb(200, 225, 255), emit=2.5)
+GOLD = flat("L_Or", srgb(255, 200, 90), 0.25, emit=3)
 
 
 # ---------------------------------------------------------------- outils
@@ -323,8 +323,8 @@ for i in range(16):
     for k in range(2):
         f = empty("Criniere", (random.uniform(-0.18, 0.18), y + random.uniform(-0.1, 0.1), z), body,
                   rot=(0.5 + random.uniform(-0.3, 0.3), random.uniform(-0.6, 0.6), 0))
-        length = random.uniform(0.6, 1.3) * (1.2 - t * 0.5)
-        flame = cone("Criniere_Flamme", 0.09, 0.0, length, (0, 0, length / 2), CREST, f, seg=6, subsurf=0)
+        length = random.uniform(0.35, 0.75) * (1.2 - t * 0.5)
+        flame = cone("Criniere_Flamme", 0.06, 0.0, length, (0, 0, length / 2), CREST, f, seg=6, subsurf=0)
         flame.visible_shadow = False
         mane.append(f)
 
@@ -465,10 +465,10 @@ rings = []
 for i, (tilt, radius, speed) in enumerate(((0.35, 2.4, 1), (1.2, 2.0, -1), (-0.8, 2.7, 1))):
     pivot = empty("Anneau_Pivot", (0, 0, 0.2), body, rot=(tilt, 0.3 * i, 0))
     spin = empty("Anneau", (0, 0, 0), pivot)
-    torus("Anneau_Or", radius, 0.035, spin, GOLD)
+    torus("Anneau_Or", radius, 0.024, spin, GOLD)
     for k in range(3):  # petites perles lumineuses sur l'anneau
         a = k / 3 * 2 * math.pi
-        sphere("Anneau_Perle", 0.09, (math.cos(a) * radius, math.sin(a) * radius, 0), CORE, spin, seg=10, subsurf=0)
+        sphere("Anneau_Perle", 0.07, (math.cos(a) * radius, math.sin(a) * radius, 0), CORE, spin, seg=10, subsurf=0)
     for f in range(0, LOOP + 1, 8):
         spin.rotation_euler.z = speed * f / LOOP * 2 * math.pi
         spin.keyframe_insert("rotation_euler", index=2, frame=f + 1)
@@ -478,7 +478,7 @@ for i, (tilt, radius, speed) in enumerate(((0.35, 2.4, 1), (1.2, 2.0, -1), (-0.8
     rings.append(spin)
 
 # Aura douce : halo bleu-blanc autour du corps.
-aura = sphere("Aura", 2.2, (0, 0, 0.1), aura_mat("L_Aura", srgb(150, 190, 255), strength=3.0), body,
+aura = sphere("Aura", 2.2, (0, 0, 0.1), aura_mat("L_Aura", srgb(150, 190, 255), strength=1.5), body,
               scale=(1.0, 1.5, 0.85), seg=32, subsurf=0)
 aura.visible_shadow = False
 
@@ -602,7 +602,7 @@ if OUT:
                              ("lunaire_trois_quarts", 58, (10, -10, 5))):
         scene.frame_set(frame)
         target = root.matrix_world.translation
-        cam.location = target + root.matrix_world.to_3x3() @ Vector(off) / 1.3
+        cam.location = target + root.matrix_world.to_3x3() @ Vector(off) * 1.0
         cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
         scene.render.filepath = os.path.join(OUT, f"{name}.png")
         bpy.ops.render.render(write_still=True)
