@@ -1,17 +1,17 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 23 files · ~15,383 words
+- 23 files · ~15,651 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
 ## Summary
-- 120 nodes · 166 edges · 15 communities (9 shown, 6 thin omitted)
+- 121 nodes · 167 edges · 15 communities (9 shown, 6 thin omitted)
 - Extraction: 90% EXTRACTED · 10% INFERRED · 0% AMBIGUOUS · INFERRED: 16 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a0aff7aa`
+- Built from commit: `9cccdd12`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -89,8 +89,8 @@ Cohesion: 0.20
 Nodes (8): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), 2026-12-21 : Un gardien légendaire par zone, Idées, Journal du projet
 
 ### Community 14 - "Checklist du jeu"
-Cohesion: 0.14
-Nodes (14): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sortie, 13. Idées en vrac (pas encore classées), 1. Boucle de jeu principale, 2. Créatures, 3. Monde et zones, 4. Progression et économie (+6 more)
+Cohesion: 0.13
+Nodes (15): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sortie, 13. Idées en vrac (pas encore classées), 14. Mutations à fabriquer (idée de gabin), 1. Boucle de jeu principale, 2. Créatures, 3. Monde et zones (+7 more)
 
 ## Knowledge Gaps
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -99,12 +99,12 @@ Nodes (14): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sort
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Config.CaptureTimeOf()` connect `WildService.luau` to `replicatedstorage_shared_config`, `init.luau`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+  _High betweenness centrality (0.048) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `spawnWild()` (e.g. with `Config.CaptureTimeOf()` and `CreatureModel.AddLabel()`) actually correct?**
   _`spawnWild()` has 3 INFERRED edges - model-reasoned connections that need verification._
 - **Should `Checklist du jeu` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.13333333333333333 - nodes in this community are weakly interconnected._
 - **Why does `spawnWild()` connect `WildService.luau` to `CreatureModel.luau`?**
   _High betweenness centrality (0.043) - this node is a cross-community bridge._
 - **Why does `Checklist du jeu` connect `Checklist du jeu` to `Journal du projet`?**
-  _High betweenness centrality (0.030) - this node is a cross-community bridge._
+  _High betweenness centrality (0.032) - this node is a cross-community bridge._

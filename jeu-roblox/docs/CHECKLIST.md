@@ -125,6 +125,18 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P2** Bêta avec quelques joueurs, puis équilibrage
 - [ ] **P2** Publication publique
 
+## 14. Mutations à fabriquer (idée de gabin)
+Contrairement aux autres jeux, les mutations ne tombent pas au hasard : on les **fabrique** avec des ressources qu'on **farme**.
+- [ ] **P1** Ressources par zone (« essences ») à récolter : fleurs de la Prairie, sève de la Forêt, perles du Lagon, pierres de lave, éclats de givre, étincelles d'orage, plumes de vent, poussière d'étoile, fragments de prisme
+- [ ] **P1** Points de récolte dans chaque zone (plantes, rochers, cristaux) qui repoussent avec le temps ; les créatures capturées donnent aussi un peu d'essence
+- [ ] **P1** Atelier de mutation sur la parcelle : on choisit une créature + une recette, la fabrication prend du temps
+- [ ] **P1** Mutations élémentaires : Givrée, Ardente, Orageuse, Abyssale, Venteuse, Céleste, Prismatique (bonus de gain + look : couleur, aura, particules)
+- [ ] **P2** Combinaisons : deux mutations sur une créature donnent une mutation supérieure (ex. Givrée + Ardente = Vapeur)
+- [ ] **P2** Livre de recettes : les recettes se découvrent en essayant, puis restent notées
+- [ ] **P2** Cœurs de gardien : ressource rare obtenue grâce aux gardiens, nécessaire pour les meilleures mutations
+- [ ] **P2** Améliorer l'atelier (fabrication plus rapide, plusieurs à la fois)
+- [ ] **P3** Mutations d'événement (saisons, météo)
+
 ## 13. Idées en vrac (pas encore classées)
 - [ ] Idée de gabin : échelle de rareté complète et lisible. Proposition : ajouter « Peu commun » entre Commun et Rare, et « Secret » entre Mythique et Gardien, avec une couleur et un effet visuel par palier (contour, aura, particules), affichés partout (étiquette, index, annonces)
 - [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
