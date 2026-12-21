@@ -492,8 +492,8 @@ DECOR.Lagon = function(zone: ZoneArea, _def: Config.Zone)
 	-- Le lagon s'ouvre vers la mer (côté +X) ; la plage reste côté village.
 	local water = c + Vector3.new(60, 0, 0)
 	local radius = zone.Radius * 0.75
-	terrain:FillCylinder(CFrame.new(water.X, -0.5, water.Z), 3, radius, Enum.Material.Air)
-	terrain:FillCylinder(CFrame.new(water.X, -12, water.Z), 20, radius, Enum.Material.Water)
+	terrain:FillCylinder(CFrame.new(water.X, 2, water.Z), 12, radius, Enum.Material.Air)
+	terrain:FillCylinder(CFrame.new(water.X, -14, water.Z), 20, radius, Enum.Material.Water)
 	terrain:FillBall(water + Vector3.new(20, -24, -20), 30, Enum.Material.Sand)
 	palm(water + Vector3.new(20, 4, -20))
 	palm(water + Vector3.new(26, 3, -12))
