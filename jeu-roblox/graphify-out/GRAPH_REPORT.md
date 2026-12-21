@@ -1,17 +1,17 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 22 files · ~11,576 words
+- 22 files · ~11,657 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
 ## Summary
-- 115 nodes · 161 edges · 15 communities (9 shown, 6 thin omitted)
+- 116 nodes · 162 edges · 15 communities (9 shown, 6 thin omitted)
 - Extraction: 91% EXTRACTED · 9% INFERRED · 0% AMBIGUOUS · INFERRED: 15 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ce24ec57`
+- Built from commit: `933308f6`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -57,11 +57,11 @@
 ## Communities (15 total, 6 thin omitted)
 
 ### Community 0 - "replicatedstorage_shared_config"
-Cohesion: 0.17
+Cohesion: 0.25
 Nodes (6): corner(), ShopController:Start(), adjustPrompt(), updateGates(), WorldController:Start(), Attributes.number()
 
 ### Community 1 - "UpgradeService.luau"
-Cohesion: 0.20
+Cohesion: 0.14
 Nodes (6): EnclosureService:Sell(), buy(), UpgradeService:BuyNet(), UpgradeService:BuySlot(), UpgradeService:UnlockZone(), Config.FormatMoney()
 
 ### Community 2 - "WildService.luau"
@@ -86,11 +86,11 @@ Nodes (5): EnclosureService:Init(), UpgradeService:Init(), WildService:Init(), g
 
 ### Community 13 - "Journal du projet"
 Cohesion: 0.22
-Nodes (7): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), Idées pas encore faites, Journal du projet
+Nodes (7): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2), Idées, Journal du projet
 
 ### Community 14 - "Checklist du jeu"
-Cohesion: 0.15
-Nodes (13): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sortie, 1. Boucle de jeu principale, 2. Créatures, 3. Monde et zones, 4. Progression et économie, 5. Collection et objectifs (+5 more)
+Cohesion: 0.14
+Nodes (14): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sortie, 13. Idées en vrac (pas encore classées), 1. Boucle de jeu principale, 2. Créatures, 3. Monde et zones, 4. Progression et économie (+6 more)
 
 ## Knowledge Gaps
 - **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
@@ -99,10 +99,14 @@ Nodes (13): 10. Technique et sécurité, 11. Outils sur le PC de gabin, 12. Sort
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Config.CaptureTimeOf()` connect `WildService.luau` to `replicatedstorage_shared_config`, `init.luau`?**
-  _High betweenness centrality (0.050) - this node is a cross-community bridge._
+  _High betweenness centrality (0.049) - this node is a cross-community bridge._
 - **Are the 3 inferred relationships involving `spawnWild()` (e.g. with `Config.CaptureTimeOf()` and `CreatureModel.AddLabel()`) actually correct?**
   _`spawnWild()` has 3 INFERRED edges - model-reasoned connections that need verification._
+- **Should `UpgradeService.luau` be split into smaller, more focused modules?**
+  _Cohesion score 0.14210526315789473 - nodes in this community are weakly interconnected._
 - **Why does `spawnWild()` connect `WildService.luau` to `CreatureModel.luau`?**
-  _High betweenness centrality (0.043) - this node is a cross-community bridge._
-- **Why does `Remotes.event()` connect `Remotes.event` to `replicatedstorage_shared_config`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Should `Checklist du jeu` be split into smaller, more focused modules?**
+  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
+- **Why does `Checklist du jeu` connect `Checklist du jeu` to `Journal du projet`?**
   _High betweenness centrality (0.030) - this node is a cross-community bridge._

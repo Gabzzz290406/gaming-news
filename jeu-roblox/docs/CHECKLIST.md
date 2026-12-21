@@ -2,7 +2,7 @@
 
 Tout ce que le jeu doit contenir pour être un vrai jeu de farm de créatures. `[x]` = fait, `[ ]` = à faire.
 Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3** plus tard.
-À mettre à jour à chaque PR, avec le [journal](JOURNAL.md).
+À mettre à jour à chaque PR, avec le [journal](JOURNAL.md). **Toute nouvelle idée est ajoutée ici**, même si elle n'est pas encore décidée.
 
 ## 1. Boucle de jeu principale
 - [x] Parcelle par joueur avec enclos (6 parcelles par serveur)
@@ -108,3 +108,7 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P1** Description de la page du jeu
 - [ ] **P2** Bêta avec quelques joueurs, puis équilibrage
 - [ ] **P2** Publication publique
+
+## 13. Idées en vrac (pas encore classées)
+- [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
+- [ ] Rendu d'aperçus 3D des créatures hors de Studio pour valider les modèles avant de jouer (déjà possible côté Claude)

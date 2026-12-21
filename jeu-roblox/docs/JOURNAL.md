@@ -3,6 +3,8 @@
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
 ## 2026-12-21 : Checklist du jeu
+- Règle de gabin : toutes les idées vont dans la checklist et dans le graphe. Ajoutée à `CLAUDE.md`.
+- Décision de gabin : le jeu reste en 3D (question sur la 2D posée, écartée).
 - gabin a demandé une checklist de tout ce que le jeu doit contenir : `docs/CHECKLIST.md`, 12 catégories, fait / à faire, priorités P1 à P3.
 - Installations sur le PC de gabin reportées : PC perso éteint, PC pro refusé. À faire ce soir quand il l'allume.
 
@@ -34,5 +36,5 @@ Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compl
   - Sauvegarde DataStore de toute la progression.
 - Pas encore testé dans Roblox Studio.
 
-## Idées pas encore faites
-- Revenus hors ligne, créatures qui évoluent ou se combinent, événements et météo, boutique Robux, classements, tutoriel, sons, vrais modèles 3D.
+## Idées
+Toutes les idées sont dans [CHECKLIST.md](CHECKLIST.md) (règle de gabin, 2026-12-21).
