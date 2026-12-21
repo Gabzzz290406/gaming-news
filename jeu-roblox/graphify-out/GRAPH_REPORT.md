@@ -1,22 +1,22 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 31 files · ~36,467 words
+- 33 files · ~37,888 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: .toml 3, (none) 2)
 
 ## Summary
-- 287 nodes · 482 edges · 14 communities (10 shown, 4 thin omitted)
+- 304 nodes · 507 edges · 15 communities (11 shown, 4 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 19 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `cc9a51ca`
+- Built from commit: `b06d9d8a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- EnclosureService.luau
+- DataService.luau
 - WorldService.luau
 - module_lagon.py
 - EggService.luau
@@ -24,6 +24,7 @@
 - dragon_lunaire.py
 - creatures_communs.py
 - Jeu Roblox de farm
+- kit_textures.py
 - WorldController.luau
 - Journal du projet
 - Checklist du jeu
@@ -41,8 +42,6 @@
 10. `buildZones()` - 7 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `buy()` --calls--> `Config.FormatMoney()`  [INFERRED]
-  src/server/Services/UpgradeService.luau → src/shared/Config/init.luau
 - `WorldService:IsSafe()` --calls--> `flat()`  [INFERRED]
   src/server/Services/WorldService.luau → src/server/Services/MonsterService.luau
 - `WorldService:ZoneAt()` --calls--> `flat()`  [INFERRED]
@@ -51,15 +50,17 @@
   src/server/Services/EggService.luau → src/shared/EggModel.luau
 - `spawnEgg()` --calls--> `EggModel.Build()`  [INFERRED]
   src/server/Services/EggService.luau → src/shared/EggModel.luau
+- `buildEnclosure()` --calls--> `StyleKit.pick()`  [INFERRED]
+  src/server/Services/WorldService.luau → src/server/World/StyleKit.luau
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 4 thin omitted)
+## Communities (15 total, 4 thin omitted)
 
-### Community 0 - "EnclosureService.luau"
-Cohesion: 0.12
-Nodes (12): DataService:Start(), DataService:Sync(), defaultData(), load(), reconcile(), save(), withRetries(), EnclosureService:Sell() (+4 more)
+### Community 0 - "DataService.luau"
+Cohesion: 0.33
+Nodes (6): DataService:Start(), defaultData(), load(), reconcile(), save(), withRetries()
 
 ### Community 1 - "WorldService.luau"
 Cohesion: 0.11
@@ -70,8 +71,8 @@ Cohesion: 0.09
 Nodes (17): bevel(), box(), cliff_cluster(), cylinder(), link(), mix_out(), sector(), sock() (+9 more)
 
 ### Community 3 - "EggService.luau"
-Cohesion: 0.07
-Nodes (20): corner(), ShopController:Start(), capacity(), EggService:UpdateSpeed(), pickCreature(), remove(), spawnEgg(), tryPick() (+12 more)
+Cohesion: 0.05
+Nodes (26): corner(), ShopController:Start(), DataService:Sync(), capacity(), EggService:UpdateSpeed(), pickCreature(), remove(), spawnEgg() (+18 more)
 
 ### Community 4 - "dragon_eclair.py"
 Cohesion: 0.12
@@ -89,9 +90,13 @@ Nodes (27): aura(), aura_mat(), caillouc(), cone(), cyclic(), empty(), eyes(), f
 Cohesion: 0.25
 Nodes (7): Comment on joue, Installer les outils (une seule fois), Jeu Roblox de farm, Organisation, Où changer les réglages, Systèmes, Travailler
 
+### Community 8 - "kit_textures.py"
+Cohesion: 0.15
+Nodes (5): _mix_out(), _sock(), srgb(), studs_material(), _test_scene()
+
 ### Community 13 - "Journal du projet"
-Cohesion: 0.12
-Nodes (17): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Dragon bleu des éclairs dans Blender (demande de gabin, à valider), 2026-12-21 : Dragon lunaire, notre version (demande de gabin, à valider), 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2) (+9 more)
+Cohesion: 0.11
+Nodes (18): 2026-12-20 : Première version jouable (PR #1), 2026-12-21 : Checklist du jeu, 2026-12-21 : Dragon bleu des éclairs dans Blender (demande de gabin, à valider), 2026-12-21 : Dragon lunaire, notre version (demande de gabin, à valider), 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio), 2026-12-21 : Graphe du projet (graphify), 2026-12-21 : Houlegrand, légendaire des océans, 2026-12-21 : Houlegrand refait (v2) (+10 more)
 
 ### Community 14 - "Checklist du jeu"
 Cohesion: 0.11
@@ -105,15 +110,15 @@ _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `Journal du projet` connect `Journal du projet` to `Checklist du jeu`?**
   _High betweenness centrality (0.010) - this node is a cross-community bridge._
-- **Should `EnclosureService.luau` be split into smaller, more focused modules?**
-  _Cohesion score 0.11688311688311688 - nodes in this community are weakly interconnected._
 - **Should `WorldService.luau` be split into smaller, more focused modules?**
-  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10668563300142248 - nodes in this community are weakly interconnected._
 - **Should `module_lagon.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.08558558558558559 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09090909090909091 - nodes in this community are weakly interconnected._
 - **Should `EggService.luau` be split into smaller, more focused modules?**
-  _Cohesion score 0.0666049953746531 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.05084745762711865 - nodes in this community are weakly interconnected._
 - **Should `dragon_eclair.py` be split into smaller, more focused modules?**
   _Cohesion score 0.12 - nodes in this community are weakly interconnected._
 - **Should `dragon_lunaire.py` be split into smaller, more focused modules?**
   _Cohesion score 0.11692307692307692 - nodes in this community are weakly interconnected._
+- **Should `creatures_communs.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.11627906976744186 - nodes in this community are weakly interconnected._

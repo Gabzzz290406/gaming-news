@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797876906.9019094,
-    "seen": 1797876907.7512398,
-    "ast_hash": "7f163873867be43b5a853655a18015c8",
+    "mtime": 1797880229.193019,
+    "seen": 1797880230.0231802,
+    "ast_hash": "e93b02488be217a92c653e54802901f3",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797879724.9371378,
-    "seen": 1797879725.585764,
-    "ast_hash": "b97679df0fa2ea4cb9114665b94f3c96",
+    "mtime": 1797880229.193443,
+    "seen": 1797880230.0231793,
+    "ast_hash": "387131b196e3195ffb28b2e3f808bd9e",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
@@ -150,9 +150,9 @@
     "semantic_hash": ""
   },
   "src/server/World/StyleKit.luau": {
-    "mtime": 1797871331.2208958,
-    "seen": 1797871712.302171,
-    "ast_hash": "cd033454e83766f16fcc870d7262b214",
+    "mtime": 1797880216.1730697,
+    "seen": 1797880230.0231612,
+    "ast_hash": "5fff507db203d7aad873aa7eeb52f5e9",
     "semantic_hash": ""
   },
   "src/shared/EggModel.luau": {
@@ -183,6 +183,24 @@
     "mtime": 1797876888.1393514,
     "seen": 1797876907.7512004,
     "ast_hash": "a13c137a09b797c73771b6a215d72183",
+    "semantic_hash": ""
+  },
+  "blender/kit_textures.py": {
+    "mtime": 1797880190.4514923,
+    "seen": 1797880230.02314,
+    "ast_hash": "9baa1e487e5ddba7d276bc209f89ca3f",
+    "semantic_hash": ""
+  },
+  "tools/make_studs_texture.py": {
+    "mtime": 1797880190.451359,
+    "seen": 1797880230.0231767,
+    "ast_hash": "fde8b8f2a8941944e75e03817c95c107",
+    "semantic_hash": ""
+  },
+  "assets/textures/studs_overlay.png": {
+    "mtime": 1797880190.5719793,
+    "seen": 1797880230.0231817,
+    "ast_hash": "5565f48f90582b94f9c41719f92ba553",
     "semantic_hash": ""
   }
 }

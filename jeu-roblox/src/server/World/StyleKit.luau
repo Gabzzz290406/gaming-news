@@ -47,6 +47,29 @@ function StyleKit.part(parent: Instance, props: { [string]: any }): Part
 	return p
 end
 
+-- Texture « studs » (texture n°1 du kit, voir tools/make_studs_texture.py et
+-- assets/textures/studs_overlay.png) : image transparente posée sur les 6 faces,
+-- la couleur de la pièce donne la teinte. Il faut d'abord importer l'image dans
+-- Roblox (Gestionnaire de ressources de Studio) et coller son id ici ; tant que
+-- c'est vide, StyleKit.studs ne fait rien.
+StyleKit.STUDS_TEXTURE = ""
+
+function StyleKit.studs(part: BasePart, tile: number?)
+	if StyleKit.STUDS_TEXTURE == "" then
+		return
+	end
+	local size = tile or 2
+	for _, face in Enum.NormalId:GetEnumItems() do
+		local t = Instance.new("Texture")
+		t.Name = "Studs"
+		t.Texture = StyleKit.STUDS_TEXTURE
+		t.Face = face
+		t.StudsPerTileU = size
+		t.StudsPerTileV = size
+		t.Parent = part
+	end
+end
+
 -- Disque plat (cylindre couché) dont le dessus est à la hauteur `top`.
 function StyleKit.disc(
 	parent: Instance,

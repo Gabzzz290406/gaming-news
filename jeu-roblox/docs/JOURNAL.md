@@ -2,6 +2,12 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Texture « studs » recréée (demande de gabin, à valider)
+- **Demande de gabin** : reproduire le mur à carreaux qu'on voit dans beaucoup de jeux Roblox récents. D'après le DevForum, c'est la texture de la Baseplate avec la vieille texture « Studs » posée par-dessus en semi-transparence.
+- On l'a refaite nous-mêmes : `tools/make_studs_texture.py` dessine `assets/textures/studs_overlay.png` (un carreau transparent : joints, plot carré au centre, reflet clair en haut et en bas, bords bleutés, ombre douce). La couleur vient de dessous, donc une seule image sert pour toutes les couleurs.
+- Blender : `blender/kit_textures.py`, `studs_material(nom, couleur, tile)` (projection boîte, légère variation de teinte par carreau, petit relief). Lancé seul, il rend un mur test orange/brun.
+- Roblox : `StyleKit.studs(part, tile)` pose la texture sur les 6 faces. Inactif tant que l'image n'est pas importée dans Roblox et son id collé dans `StyleKit.STUDS_TEXTURE`.
+
 ## 2026-12-21 : Dragon lunaire, notre version (demande de gabin, à valider)
 - **Demande de gabin** : s'approcher le plus possible d'un dragon lunaire vu dans un autre jeu, avec une petite aura et une animation de vol. On ne copie pas la créature d'un autre jeu : on fait un dragon **original** dans le même esprit.
 - `blender/dragon_lunaire.py` (collection `Dragon_Lunaire`, repris de `dragon_eclair.py`) : corps bleu nuit moucheté d'étoiles, ventre plus clair, cornes dorées courbées en croissant de lune, crinière d'énergie blanche qui ondule et crépite le long du cou et du dos, petit croissant de lune doré au bout de la queue, deux anneaux dorés avec perles lumineuses qui tournent autour de lui, aura fine sur les bords, lumière lunaire qui respire, étincelles. Ambiance de nuit pour les rendus.
