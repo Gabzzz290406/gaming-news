@@ -181,8 +181,8 @@ if globals().get("DRAGON_STUDS", True):
         _here = r"C:\Users\gabin\Documents\gaming-news\jeu-roblox\blender"
     _kit = {"__file__": os.path.join(_here, "kit_textures.py"), "__name__": "kit_textures"}
     exec(open(_kit["__file__"], encoding="utf-8").read(), _kit)
-    SKIN = _kit["studs_material"]("L_Ecailles_Studs", (60, 78, 175), tile=0.3, rough=0.45, variation=0.1)
-    BELLY = _kit["studs_material"]("L_Ventre_Studs", (120, 140, 220), tile=0.3, rough=0.5)
+    SKIN = _kit["studs_material"]("L_Ecailles_Studs", (78, 100, 212), tile=0.3, rough=0.45, variation=0.1)
+    BELLY = _kit["studs_material"]("L_Ventre_Studs", (150, 168, 240), tile=0.3, rough=0.5)
     WING = _kit["studs_material"]("L_Aile_Studs", (95, 115, 215), tile=0.35, rough=0.5)
 HORN = skin("L_Corne", srgb(255, 214, 120), srgb(255, 245, 200), dots=10, coat=0.7, emit=0.8)
 EYE_GLOW = flat("L_Oeil", srgb(190, 235, 255), emit=3)
