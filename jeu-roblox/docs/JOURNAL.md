@@ -2,6 +2,12 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Outils installés sur le PC de gabin
+- Blender 5.3, uv et l'addon MCP for Blender (activé) ; serveurs MCP « blender » et « Roblox_Studio » ajoutés à la config de l'app Claude.
+- Rokit avec Rojo 7.8.1, Selene 0.33.0, StyLua 2.7.0 ; plugin Rojo réinstallé dans Studio.
+- Projet cloné dans C:\Users\gabin\Documents\gaming-news. `stylua --check` et `rojo build` passent sur son PC.
+- Ajout de `.gitattributes` (fins de ligne LF) : sous Windows, git convertissait en CRLF et StyLua échouait.
+
 ## 2026-12-21 : Un monstre poursuivant à la place des portes
 - **Décision de gabin** : pas de portes à débloquer. Les zones sont ouvertes, mais un monstre poursuit le joueur, de plus en plus dangereux selon la zone.
 - **Idée de gabin** : on peut porter plusieurs œufs, mais ils alourdissent et font baisser la vitesse.

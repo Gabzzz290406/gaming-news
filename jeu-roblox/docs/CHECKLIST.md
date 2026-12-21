@@ -133,10 +133,10 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P2** Performances : limiter les créatures animées loin des joueurs
 
 ## 11. Outils sur le PC de gabin
-- [ ] Blender + Blender MCP
-- [ ] Roblox Studio MCP
-- [ ] Rokit, Rojo, Selene, StyLua + plugin Rojo dans Studio
-- [ ] Copie du projet sur le PC
+- [x] Blender 5.3 + Blender MCP (addon activé dans Blender, branché à Claude et VS Code)
+- [x] Roblox Studio MCP branché à Claude (reste à cocher « Enable Studio as MCP server » dans l'Assistant de Studio)
+- [x] Rokit, Rojo 7.8.1, Selene, StyLua + plugin Rojo dans Studio
+- [x] Copie du projet sur le PC : C:\Users\gabin\Documents\gaming-news (branche claude/project-thread-hi2720)
 
 ## 12. Sortie
 - [ ] **P1** Nom définitif du jeu
