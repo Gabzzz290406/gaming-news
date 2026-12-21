@@ -114,15 +114,15 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797880229.193019,
-    "seen": 1797880230.0231802,
-    "ast_hash": "e93b02488be217a92c653e54802901f3",
+    "mtime": 1797881338.9704254,
+    "seen": 1797881339.7812483,
+    "ast_hash": "d086cbed4d0f366f9a614d30388db012",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797880229.193443,
-    "seen": 1797880230.0231793,
-    "ast_hash": "387131b196e3195ffb28b2e3f808bd9e",
+    "mtime": 1797881338.97123,
+    "seen": 1797881339.7812474,
+    "ast_hash": "b3cb5b07b0bd4dc719da92ba218772b8",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
@@ -162,9 +162,9 @@
     "semantic_hash": ""
   },
   "blender/module_lagon.py": {
-    "mtime": 1797872964.8475914,
-    "seen": 1797873014.433533,
-    "ast_hash": "77df34acdc0f1fc07593a0b83404e380",
+    "mtime": 1797881274.5064352,
+    "seen": 1797881339.7812212,
+    "ast_hash": "3b837fc87ab6658ae46bf16a12db952b",
     "semantic_hash": ""
   },
   "blender/creatures_communs.py": {
@@ -186,9 +186,9 @@
     "semantic_hash": ""
   },
   "blender/kit_textures.py": {
-    "mtime": 1797880190.4514923,
-    "seen": 1797880230.02314,
-    "ast_hash": "9baa1e487e5ddba7d276bc209f89ca3f",
+    "mtime": 1797881274.5061276,
+    "seen": 1797881339.7812195,
+    "ast_hash": "941b573530db2a0a664fa8233f4f9173",
     "semantic_hash": ""
   },
   "tools/make_studs_texture.py": {

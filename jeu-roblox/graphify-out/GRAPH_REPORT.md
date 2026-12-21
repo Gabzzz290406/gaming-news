@@ -1,7 +1,7 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 33 files · ~37,888 words
+- 33 files · ~38,029 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 5 file(s) not represented in the graph (top: .toml 3, (none) 2)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `b06d9d8a`
+- Built from commit: `63014ff1`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -50,8 +50,8 @@
   src/server/Services/EggService.luau → src/shared/EggModel.luau
 - `spawnEgg()` --calls--> `EggModel.Build()`  [INFERRED]
   src/server/Services/EggService.luau → src/shared/EggModel.luau
-- `buildEnclosure()` --calls--> `StyleKit.pick()`  [INFERRED]
-  src/server/Services/WorldService.luau → src/server/World/StyleKit.luau
+- `borderCliffs()` --calls--> `flat()`  [INFERRED]
+  src/server/Services/WorldService.luau → src/server/Services/MonsterService.luau
 
 ## Import Cycles
 - None detected.
