@@ -9,11 +9,12 @@ local Zones = require(script.Zones)
 export type Creature = Creatures.Creature
 export type Rarity = Rarities.Rarity
 export type Zone = Zones.Zone
+export type Monster = Zones.Monster
 
 local Config = {}
 
 Config.GameName = "Jeu de farm" -- nom provisoire
-Config.SaveName = "Farm_v1" -- changer ce nom remet toutes les sauvegardes à zéro
+Config.SaveName = "Farm_v2" -- changer ce nom remet toutes les sauvegardes à zéro
 
 Config.Creatures = Creatures
 Config.Economy = Economy
@@ -30,14 +31,10 @@ function Config.IncomeOf(creatureName: string): number
 	return math.floor(rarity.Income * (creature.IncomeFactor or 1) * 10 + 0.5) / 10
 end
 
--- Temps de capture (en secondes) avec un niveau de filet donné.
-function Config.CaptureTimeOf(creatureName: string, netLevel: number): number
+-- Poids d'un œuf dans le sac.
+function Config.WeightOf(creatureName: string): number
 	local creature = Creatures[creatureName]
-	local net = Economy.Nets[netLevel] or Economy.Nets[1]
-	if not creature then
-		return 1
-	end
-	return Rarities[creature.Rarity].CaptureTime * net.CaptureFactor
+	return if creature then Rarities[creature.Rarity].Weight else 1
 end
 
 function Config.ZoneIndex(zoneName: string): number?
