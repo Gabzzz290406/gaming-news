@@ -2,6 +2,11 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Dragon lunaire, notre version (demande de gabin, à valider)
+- **Demande de gabin** : s'approcher le plus possible d'un dragon lunaire vu dans un autre jeu, avec une petite aura et une animation de vol. On ne copie pas la créature d'un autre jeu : on fait un dragon **original** dans le même esprit.
+- `blender/dragon_lunaire.py` (collection `Dragon_Lunaire`, repris de `dragon_eclair.py`) : corps bleu nuit moucheté d'étoiles, ventre plus clair, cornes dorées courbées en croissant de lune, crinière d'énergie blanche qui ondule et crépite le long du cou et du dos, petit croissant de lune doré au bout de la queue, deux anneaux dorés avec perles lumineuses qui tournent autour de lui, aura fine sur les bords, lumière lunaire qui respire, étincelles. Ambiance de nuit pour les rendus.
+- Premier essai trop éblouissant (crinière et aura cachaient le corps) : lueurs baissées, corps et ailes éclaircis, un anneau en moins.
+
 ## 2026-12-21 : Dragon bleu des éclairs dans Blender (demande de gabin, à valider)
 - **Demande de gabin** : un dragon bleu avec des éclairs autour de lui et une animation de vol, avec les mêmes textures que le reste.
 - `blender/dragon_eclair.py` (collection `Dragon_Eclair`) : peau bleue mouchetée faite en metaballs (corps, cou, tête et queue fusionnent sans coutures), ventre clair, yeux jaunes lumineux, cornes blanches, crête et pointe de queue dorées, grandes ailes à membrane, pattes repliées avec griffes.
