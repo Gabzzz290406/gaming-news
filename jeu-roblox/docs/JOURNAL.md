@@ -2,6 +2,12 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Vraies textures de Roblox Studio dans Blender (demande de gabin)
+- **Demande de gabin** : se baser sur les textures de base de Roblox Studio et les adapter à Blender.
+- Copiées depuis l'installation de Studio sur son PC vers `.studio/roblox_textures/` (hors GitHub, ce sont des fichiers de Roblox) : `studs.dds` (planche des surfaces : studs, inlets, soudures) et le matériau Plastic (couleur, relief). `.studio/convert_roblox_tex.py` en tire `studs_tile.png` (2 x 2 plots), `studs_normal.png` (relief, recalculé depuis le format compressé de Roblox) et `joints.png` (nos lignes de joint).
+- `kit_textures.studs_material` les utilise automatiquement quand elles sont présentes (sinon notre dessin maison) : plots en « Overlay » sur la couleur comme Roblox teinte ses pièces, vrai relief des plots, joints. Piège : les images grises doivent être lues en Non-Color, sinon tout devient trop sombre.
+- Module Lagon et dragon v2 refaits avec ces textures, rechargés dans le Blender de gabin.
+
 ## 2026-12-21 : Dragon v2 « Nocturne », style massif en studs (demande de gabin, à valider)
 - **Avis de gabin** : le dragon lunaire « ne ressemble pas à un dragon du tout ». Il a montré un monstre d'un autre jeu comme exemple de niveau attendu (gros, détaillé, propre, en studs). On ne copie pas ce monstre : on garde l'esprit (silhouette massive, couleurs très contrastées, détails dorés).
 - Nouvelle méthode, `blender/dragon_v2.py` (collection `Dragon_V2`) : un squelette de points avec une épaisseur par point, habillé par le modificateur Skin puis lissé. Ça donne une vraie silhouette de dragon : long cou, tête avec museau, gueule ouverte et mâchoire, poitrail, pattes avant et arrière, longue queue.

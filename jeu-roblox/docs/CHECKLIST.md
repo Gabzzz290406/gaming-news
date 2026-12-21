@@ -222,6 +222,8 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
     - [x] Dragon lunaire passé en studs (à valider)
     - [x] Dragon v2 « Nocturne » : nouvelle méthode (squelette Skin), massif et détaillé, en studs (à valider ; ensuite : vol, et même méthode pour les autres monstres)
     - [ ] DÉCISION de gabin (2026-12-21) : les monstres auront « un peu » cette texture studs aussi (carreaux plus petits et plus discrets sur les corps arrondis). À appliquer aux 4 communs et aux dragons quand il dit « vas-y »
+    - [x] Vraies textures Roblox Studio (studs.dds + relief Plastic) branchées dans le kit Blender (demande de gabin)
+    - [ ] Côté Roblox : avec les vrais studs, on peut utiliser directement les surfaces/matériaux Roblox au lieu d'importer notre image (à décider)
     - [ ] Importer studs_overlay.png dans Roblox (gabin, Studio) et coller l'id dans StyleKit.STUDS_TEXTURE ; décider où l'utiliser (falaises, dalles, enclos ?)
   - [ ] Pipeline IA choisi par gabin (2026-12-21) : image concept (FLUX) de notre créature, puis modèle 3D texturé (Hunyuan3D-2.1), puis aura et vol dans Blender. Concepts du dragon lunaire faits ; il faut un jeton Hugging Face gratuit pour la 3D (quota anonyme épuisé). Clé d'essai Rodin de l'addon : vide
   - [ ] Avis de gabin (2026-12-21) : dragon v1 « pas de belle qualité ». Idée : passer par un générateur 3D par IA (Meshy, Tripo, Rodin, déjà reliés à l'addon Blender ; ou Roblox Cube dans Studio ; ou Hunyuan3D gratuit), puis retouche, rig et animation dans Blender
