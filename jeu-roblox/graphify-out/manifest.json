@@ -120,9 +120,9 @@
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797877685.4933662,
-    "seen": 1797877686.0765767,
-    "ast_hash": "b14325287899c10d16dbad191c860bd7",
+    "mtime": 1797879637.6292074,
+    "seen": 1797879638.262094,
+    "ast_hash": "a504e9b16282029b269ee0196b391ac2",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
