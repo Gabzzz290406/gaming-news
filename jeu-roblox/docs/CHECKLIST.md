@@ -126,5 +126,6 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P2** Publication publique
 
 ## 13. Idées en vrac (pas encore classées)
+- [ ] Idée de gabin : échelle de rareté complète et lisible. Proposition : ajouter « Peu commun » entre Commun et Rare, et « Secret » entre Mythique et Gardien, avec une couleur et un effet visuel par palier (contour, aura, particules), affichés partout (étiquette, index, annonces)
 - [ ] Vraie créature « géant des océans » en modèle 3D Blender (suite de Houlegrand)
 - [ ] Rendu d'aperçus 3D des créatures hors de Studio pour valider les modèles avant de jouer (déjà possible côté Claude)
