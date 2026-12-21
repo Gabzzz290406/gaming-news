@@ -2,6 +2,15 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Style low-poly pastel et map fermée (testé dans Studio)
+- **Décision de gabin** : le terrain réaliste ne lui plaît pas. Il a envoyé une image de référence : dalles de pierre lavande en cercles, falaises en blocs empilés avec de l'herbe dessus, eau turquoise plate, lumière douce. Il veut aussi une **map fermée**.
+- Le style a d'abord été validé dans Blender (`blender/style_test.py`, rendu sans écran). gabin : « C'est génial, c'est un meilleur rendu ».
+- Dans Roblox, la carte est refaite en pièces (plus de Terrain) avec `server/World/StyleKit` : palette pastel, place en dalles concentriques, falaises en blocs, arbres et fleurs en cubes, eau plate, nénuphars, cristaux.
+- **Map fermée** : une cuvette d'herbe entourée de 3 rangées de falaises en terrasses (rayon 860), avec des murs invisibles derrière. Plus de mer à l'horizon.
+- Le sol est dans un dossier `Ground` : les œufs et les monstres se posent dessus par rayon, et l'eau est ignorée.
+- Testé dans Studio : la carte se construit (505 pièces de sol, ~4 500 de décor, 110 œufs, 17 monstres). La boucle complète marche toujours : ramasser, poursuite par Grignoc, dépôt, éclosion, +1 $/s.
+- Prochaine étape annoncée par gabin : les animaux dans Blender.
+
 ## 2026-12-21 : Grande carte, œufs et monstres (testé dans Studio)
 - **Carte** : un continent en terrain sculpté (mer, plages, collines). Village au centre avec 6 parcelles en cercle et une place (zone sûre). Les 9 zones sont autour : Prairie au sud, Forêt à l'ouest, Lagon sur la côte est avec de la vraie eau, Vallée de Braise avec un volcan, Pics Gelés en montagnes, Plaines Orageuses sur un plateau avec une rampe, Hautes Brises et Cimes Étoilées en îles volantes (on y monte par un courant ascendant), Faille Prismatique dans un cratère. Il y a des chemins depuis le village, des panneaux « Danger ★ » et 2 abris par zone.
 - **Plus de portes** (décision de gabin) : toutes les zones sont ouvertes.

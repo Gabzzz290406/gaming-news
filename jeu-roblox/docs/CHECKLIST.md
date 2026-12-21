@@ -210,6 +210,12 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
 - [ ] **P3** Présence de l'équipe sur Discord et YouTube (annonces de mises à jour)
 
 ## 13. Idées en vrac (pas encore classées)
+- [x] Décision de gabin (2026-12-21) : style low-poly pastel (dalles lavande, falaises en blocs, eau turquoise plate), validé dans Blender puis fait dans Roblox
+- [x] Décision de gabin (2026-12-21) : map fermée par une ceinture de falaises
+- [ ] Prochaine étape (gabin) : modéliser les animaux dans Blender
+- [ ] Idée : remplacer plus tard les pièces du décor par de vrais modèles Blender importés (falaises, dalles, arbres) pour encore plus de détails
+- [ ] Idée : mieux ajuster les dalles de la place (formes en trapèze, sans trous triangulaires)
+- [ ] Idée : ajouter du relief et des petits détails entre les zones (le sol entre elles est encore plat et vide)
 - [ ] À faire après le premier test (2026-12-21) : modèle Blender des 9 monstres (Grignoc, Ombrefeuille, Mâchemarée, Cendragor, Givrecroc, Foudrogue, Rafaleur, Nébulos, Fractaal), sons de poursuite, animation d'éclosion
 - [ ] Idée Claude : montagnes et plateau plus naturels (Terrain sculpté à la main dans Studio ou heightmap)
 - [ ] Idée Claude : flèche ou boussole vers sa parcelle quand le sac est plein
