@@ -22,8 +22,16 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [x] Modèles en pièces Roblox, générés par le code
 - [x] Houlegrand v2 (formes lisses)
 - [x] Idée de gabin : un gardien légendaire par zone élémentaire (rareté « Gardien »)
-- [x] Gardiens v1 : Houlegrand (Mer), Fournaise (Volcan), Givrecorne (Glace), Tonnebouc (Foudre), Tourbillon (Air), Lumirion (Cieux), Iridor (Prisme)
-- [ ] **P1** Gardiens v2 : peaufiner les modèles après retour de gabin (puis version Blender)
+- [x] Gardiens ajoutés au jeu avec des modèles **provisoires** en pièces : Houlegrand (Mer), Fournaise (Volcan), Givrecorne (Glace), Tonnebouc (Foudre), Tourbillon (Air), Lumirion (Cieux), Iridor (Prisme)
+- [ ] **P1** Modèle 3D Blender de Houlegrand (Mer)
+- [ ] **P1** Modèle 3D Blender de Fournaise (Volcan)
+- [ ] **P1** Modèle 3D Blender de Givrecorne (Glace)
+- [ ] **P1** Modèle 3D Blender de Tonnebouc (Foudre)
+- [ ] **P1** Modèle 3D Blender de Tourbillon (Air)
+- [ ] **P1** Modèle 3D Blender de Lumirion (Cieux)
+- [ ] **P1** Modèle 3D Blender d'Iridor (Prisme)
+- [ ] **P1** Animations des gardiens (déplacement, attente, capture) faites dans Blender
+- [ ] **P1** Importer les modèles et animations dans Studio et remplacer les versions provisoires
 - [ ] **P2** Gardiens pour la Prairie Douce et la Forêt Lumineuse ?
 - [ ] **P2** Combat ou défi spécial pour capturer un gardien (au lieu d'un simple E)
 - [ ] **P2** Iridor qui change de couleur en continu (arc-en-ciel animé)

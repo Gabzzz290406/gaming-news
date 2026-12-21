@@ -7,7 +7,8 @@ Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compl
 - Nouvelle rareté **Gardien** (4 000 $/s, 9 s de capture, très rare, fuit souvent, annoncée au serveur).
 - 9 zones au lieu de 4 : Prairie Douce, Forêt Lumineuse, Lagon Profond (Houlegrand), Vallée de Braise (Fournaise), Pics Gelés (Givrecorne), Plaines Orageuses (Tonnebouc), Hautes Brises (Tourbillon), Cimes Étoilées (Lumirion), Faille Prismatique (Iridor).
 - Gardiens, tous originaux : Fournaise (bison d'obsidienne à bosse-volcan), Givrecorne (mammouth de neige à défenses de cristal), Tonnebouc (bélier-nuage d'orage aux cornes de cuivre), Tourbillon (chat volant aux oreilles-voiles), Lumirion (lion ailé d'ivoire et d'or à auréole), Iridor (dragon de cristal aux ailes-vitraux).
-- Silhouettes dans `src/shared/GuardianModels.luau`. Champs `Lift` (hauteur des pattes) et `Element` ajoutés aux créatures.
+- **Décision de gabin** : pas de modélisation des gardiens tant que Blender n'est pas installé ; le rendu et les animations seront faits dans Blender. Les silhouettes en pièces restent comme modèles provisoires pour pouvoir jouer.
+- Silhouettes provisoires dans `src/shared/GuardianModels.luau`. Champs `Lift` (hauteur des pattes) et `Element` ajoutés aux créatures.
 
 ## 2026-12-21 : Checklist du jeu
 - Règle de gabin : toutes les idées vont dans la checklist et dans le graphe. Ajoutée à `CLAUDE.md`.

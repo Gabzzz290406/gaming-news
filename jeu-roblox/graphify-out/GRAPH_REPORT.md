@@ -1,7 +1,7 @@
 # Graph Report - jeu-roblox  (2026-12-21)
 
 ## Corpus Check
-- 23 files · ~15,256 words
+- 23 files · ~15,383 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: .toml 3, (none) 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `ef98379d`
+- Built from commit: `a0aff7aa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -33,21 +33,21 @@
 3. `Remotes.event()` - 6 edges
 4. `buy()` - 5 edges
 5. `step()` - 5 edges
-6. `newPart()` - 4 edges
-7. `addEyes()` - 4 edges
-8. `oval()` - 4 edges
-9. `ShopController:Start()` - 4 edges
-10. `adjustPrompt()` - 4 edges
+6. `ShopController:Start()` - 4 edges
+7. `adjustPrompt()` - 4 edges
+8. `Attributes.number()` - 4 edges
+9. `tryCapture()` - 4 edges
+10. `WildService:Start()` - 4 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `spawnWild()` --calls--> `CreatureModel.AddLabel()`  [INFERRED]
-  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
-- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
   jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `ShopController:Start()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/client/Controllers/ShopController.luau → jeu-roblox/src/shared/Remotes.luau
 - `adjustPrompt()` --calls--> `Config.CaptureTimeOf()`  [INFERRED]
   jeu-roblox/src/client/Controllers/WorldController.luau → jeu-roblox/src/shared/Config/init.luau
+- `spawnWild()` --calls--> `CreatureModel.Build()`  [INFERRED]
+  jeu-roblox/src/server/Services/WildService.luau → jeu-roblox/src/shared/CreatureModel.luau
 - `EnclosureService:Init()` --calls--> `Remotes.event()`  [INFERRED]
   jeu-roblox/src/server/Services/EnclosureService.luau → jeu-roblox/src/shared/Remotes.luau
 
