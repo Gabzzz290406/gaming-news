@@ -152,11 +152,11 @@ def aura_mat(name, color, strength=4.0):
     lw.inputs["Blend"].default_value = 0.3
     pw = N.new("ShaderNodeMath")
     pw.operation = "POWER"
-    pw.inputs[1].default_value = 2.6
+    pw.inputs[1].default_value = 4.0
     L.new(lw.outputs["Facing"], pw.inputs[0])
     mul = N.new("ShaderNodeMath")
     mul.operation = "MULTIPLY"
-    mul.inputs[1].default_value = 0.12
+    mul.inputs[1].default_value = 0.06
     L.new(pw.outputs[0], mul.inputs[0])
     mx = N.new("ShaderNodeMixShader")
     L.new(mul.outputs[0], mx.inputs["Fac"])
@@ -172,9 +172,9 @@ def aura_mat(name, color, strength=4.0):
 
 SKIN = skin("L_Ecailles", srgb(52, 68, 158), srgb(220, 232, 255), dots=7, size=0.16, belly=srgb(95, 120, 200))
 BELLY = skin("L_Ventre", srgb(90, 110, 190), srgb(200, 215, 255), dots=9, coat=0.2)
-WING = membrane("L_Aile", srgb(40, 55, 140))
+WING = membrane("L_Aile", srgb(80, 100, 205))
 HORN = skin("L_Corne", srgb(255, 214, 120), srgb(255, 245, 200), dots=10, coat=0.7, emit=0.8)
-EYE_GLOW = flat("L_Oeil", srgb(190, 235, 255), emit=8)
+EYE_GLOW = flat("L_Oeil", srgb(190, 235, 255), emit=3)
 PUPIL = flat("D_Pupille", srgb(20, 20, 50))
 BOLT = flat("L_Energie", srgb(215, 235, 255), emit=8)
 CORE = flat("L_Energie_Coeur", srgb(255, 255, 255), emit=12)
@@ -462,13 +462,13 @@ def torus(name, major, minor, parent, mat):
 
 
 rings = []
-for i, (tilt, radius, speed) in enumerate(((0.35, 2.4, 1), (1.2, 2.0, -1), (-0.8, 2.7, 1))):
+for i, (tilt, radius, speed) in enumerate(((0.35, 2.7, 1), (-0.9, 3.0, -1))):
     pivot = empty("Anneau_Pivot", (0, 0, 0.2), body, rot=(tilt, 0.3 * i, 0))
     spin = empty("Anneau", (0, 0, 0), pivot)
     torus("Anneau_Or", radius, 0.024, spin, GOLD)
     for k in range(3):  # petites perles lumineuses sur l'anneau
         a = k / 3 * 2 * math.pi
-        sphere("Anneau_Perle", 0.07, (math.cos(a) * radius, math.sin(a) * radius, 0), CORE, spin, seg=10, subsurf=0)
+        sphere("Anneau_Perle", 0.05, (math.cos(a) * radius, math.sin(a) * radius, 0), CORE, spin, seg=10, subsurf=0)
     for f in range(0, LOOP + 1, 8):
         spin.rotation_euler.z = speed * f / LOOP * 2 * math.pi
         spin.keyframe_insert("rotation_euler", index=2, frame=f + 1)
