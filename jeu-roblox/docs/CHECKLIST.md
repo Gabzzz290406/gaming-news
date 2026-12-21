@@ -213,6 +213,9 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
 - [x] Décision de gabin (2026-12-21) : style low-poly pastel (dalles lavande, falaises en blocs, eau turquoise plate), validé dans Blender puis fait dans Roblox
 - [x] Décision de gabin (2026-12-21) : map fermée par une ceinture de falaises
 - [ ] Prochaine étape (gabin) : modéliser les animaux dans Blender
+  - [x] v1 des 4 communs (Mousselin, Gloupi, Pétalou, Caillouc) : modèles, textures mouchetées, auras, étincelles, animations de déplacement (à valider par gabin)
+  - [ ] Ensuite : les rares, épiques, légendaires, mythiques, puis les 7 gardiens et les 9 monstres
+  - [ ] Passage dans Roblox : export FBX des modèles + animations, auras en ParticleEmitter / PointLight
 - [ ] Module Blender « Lagon » v1 (dalles mouchetées, bassin, falaises) : à valider par gabin, puis intégrer dans Roblox (export des textures en images ou des modèles)
 - [ ] Idée : remplacer plus tard les pièces du décor par de vrais modèles Blender importés (falaises, dalles, arbres) pour encore plus de détails
 - [ ] Idée : mieux ajuster les dalles de la place (formes en trapèze, sans trous triangulaires)

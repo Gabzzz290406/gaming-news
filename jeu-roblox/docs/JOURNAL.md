@@ -2,6 +2,16 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Les 4 créatures communes dans Blender (à valider par gabin)
+- **Feu vert de gabin** : intégrer les animaux avec de beaux rendus, de belles animations de déplacement, de belles textures et des auras lumineuses.
+- `blender/creatures_communs.py` (collection `Creatures_Communs`, posée sur la place du module Lagon) :
+  - **Mousselin** : boule de mousse mouchetée avec trois feuilles, avance en petits rebonds écrasés. Aura verte.
+  - **Gloupi** : goutte d'eau translucide avec un cœur lumineux et deux antennes brillantes, avance par grands sauts élastiques. Aura bleue.
+  - **Pétalou** : fleur qui marche (visage jaune, 8 pétales roses, tige, bras-feuilles), jambes en balancier et tête qui se dandine. Aura rose.
+  - **Caillouc** : caillou têtu avec sourcils froncés, tache de mousse et quatre pattes, se dandine. Aura dorée.
+- Pour tous : grands yeux avec reflet, joues roses, aura (bulle lumineuse sur les bords, cercle de lumière au sol, petite lampe colorée), étincelles qui flottent, effet de halo (bloom) au rendu. Les animations bouclent sur 4 s et chaque créature tourne autour de la place.
+- Rien n'est encore dans Roblox : gabin valide d'abord dans Blender.
+
 ## 2026-12-21 : Module Blender « Lagon » v1 (à valider par gabin)
 - Claude est maintenant branché au Blender ouvert de gabin (addon MCP, port 9876). Il a fallu recopier l'addon depuis Blender lui-même : l'app Claude range AppData dans son propre dossier.
 - **Demande de gabin** : des textures de qualité aux couleurs vives, avec les petits points visibles sur les plaques, et un module inspiré de son image (place en dalles, bassin turquoise, falaises herbues).
