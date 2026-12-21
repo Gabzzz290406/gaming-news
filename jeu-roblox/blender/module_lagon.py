@@ -225,18 +225,22 @@ def cylinder(name, radius, depth, loc, material, verts=32, bev=0.0):
 
 
 def sector(name, r0, r1, a0, a1, h, material, steps=5):
-    """Dalle en morceau d'anneau (bords qui suivent le cercle, joints réguliers)."""
+    """Dalle en morceau d'anneau. Dessus et dessous en bandes de quads (un seul polygone
+    concave se triangule mal et laissait des trous au rendu)."""
     bm = bmesh.new()
-    pts = [(r1 * math.cos(a0 + (a1 - a0) * i / steps), r1 * math.sin(a0 + (a1 - a0) * i / steps)) for i in range(steps + 1)]
-    pts += [(r0 * math.cos(a0 + (a1 - a0) * i / steps), r0 * math.sin(a0 + (a1 - a0) * i / steps)) for i in range(steps, -1, -1)]
-    top = [bm.verts.new((x, y, h)) for x, y in pts]
-    bot = [bm.verts.new((x, y, 0)) for x, y in pts]
-    bm.faces.new(top)
-    bm.faces.new(list(reversed(bot)))
-    n = len(pts)
-    for i in range(n):
-        j = (i + 1) % n
-        bm.faces.new((top[i], top[j], bot[j], bot[i]))
+    angles = [a0 + (a1 - a0) * i / steps for i in range(steps + 1)]
+    ot = [bm.verts.new((r1 * math.cos(a), r1 * math.sin(a), h)) for a in angles]
+    it = [bm.verts.new((r0 * math.cos(a), r0 * math.sin(a), h)) for a in angles]
+    ob = [bm.verts.new((r1 * math.cos(a), r1 * math.sin(a), 0)) for a in angles]
+    ib = [bm.verts.new((r0 * math.cos(a), r0 * math.sin(a), 0)) for a in angles]
+    for i in range(steps):
+        j = i + 1
+        bm.faces.new((it[i], ot[i], ot[j], it[j]))  # dessus
+        bm.faces.new((ib[j], ob[j], ob[i], ib[i]))  # dessous
+        bm.faces.new((ot[i], ob[i], ob[j], ot[j]))  # côté extérieur
+        bm.faces.new((it[j], ib[j], ib[i], it[i]))  # côté intérieur
+    bm.faces.new((it[0], ib[0], ob[0], ot[0]))
+    bm.faces.new((ot[-1], ob[-1], ib[-1], it[-1]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
