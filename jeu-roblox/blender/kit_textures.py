@@ -134,6 +134,7 @@ def _test_scene(out_dir):
     scene.camera = cam
     cam.data.lens = 35
     scene.render.engine = "BLENDER_EEVEE"
+    scene.view_settings.view_transform = "Standard"  # couleurs franches, comme dans Roblox
     scene.render.resolution_x = 1280
     scene.render.resolution_y = 720
     shots = (("studs_mur_face", (-1.5, -9, 2.6), (-1.5, 0, 3.0)), ("studs_mur_biais", (-8, -9, 3.5), (0, 0, 2.5)))

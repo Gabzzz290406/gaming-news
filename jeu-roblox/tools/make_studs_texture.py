@@ -50,14 +50,14 @@ img = Image.alpha_composite(img, shadow)
 d = ImageDraw.Draw(img)
 
 # 4. Le plot : intérieur un peu plus sombre.
-d.rectangle((px(a0), px(a0), px(a1), px(a1)), fill=(25, 10, 5, 60))
+d.rectangle((px(a0), px(a0), px(a1), px(a1)), fill=(25, 10, 5, 45))
 e = px(0.035)
 # Reflet blanc en haut, reflet plus doux en bas.
-d.rectangle((px(a0), px(a0), px(a1), px(a0) + e), fill=(255, 245, 230, 170))
-d.rectangle((px(a0), px(a1) - e, px(a1), px(a1)), fill=(255, 240, 225, 120))
+d.rectangle((px(a0), px(a0), px(a1), px(a0) + e), fill=(255, 245, 230, 115))
+d.rectangle((px(a0), px(a1) - e, px(a1), px(a1)), fill=(255, 240, 225, 70))
 # Bords gauche et droit bleutés (reflet du ciel), comme sur les vieux plots.
-d.rectangle((px(a0), px(a0) + e, px(a0) + e, px(a1) - e), fill=(70, 90, 210, 140))
-d.rectangle((px(a1) - e, px(a0) + e, px(a1), px(a1) - e), fill=(70, 90, 210, 100))
+d.rectangle((px(a0), px(a0) + e, px(a0) + e, px(a1) - e), fill=(70, 90, 210, 85))
+d.rectangle((px(a1) - e, px(a0) + e, px(a1), px(a1) - e), fill=(70, 90, 210, 60))
 
 img = img.resize((SIZE, SIZE), Image.LANCZOS)
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "textures", "studs_overlay.png")
