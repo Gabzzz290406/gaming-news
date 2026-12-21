@@ -49,7 +49,7 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P1** **Décision de gabin** : plus de portes à débloquer. Toutes les zones sont ouvertes, mais **un monstre nous poursuit**, de plus en plus dangereux selon la zone. Proposition de fonctionnement :
   - Un monstre par zone (créature originale, à dessiner dans Blender plus tard), qui rôde, repère le joueur et le poursuit
   - Plus la zone est loin, plus il est rapide, voit de loin, est nombreux et reste longtemps en chasse
-  - Les œufs ramassés vont dans un **sac** ; ils ne sont en sécurité qu'une fois ramenées à l'enclos
+  - Les œufs ramassés vont dans un **sac** ; ils ne sont en sécurité qu'une fois ramenés à l'enclos
   - **Idée de gabin** : on peut porter plusieurs œufs à la fois, mais chacun alourdit le joueur et fait baisser sa vitesse (plus on en porte, plus le monstre a de chances de nous rattraper). **Décidé** : le jeu passe aux œufs. On ramasse des œufs dans les zones, ils éclosent en créatures une fois ramenés à l'enclos (remplace la capture au filet dans le code actuel).
   - Si le monstre t'attrape : retour au village et tu perds tout ou partie du sac (risque contre récompense)
   - Zones sûres : le village et des abris (feux de camp, huttes) où le monstre ne rentre pas
