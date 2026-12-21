@@ -640,18 +640,20 @@ if OUT:
     scene.render.filepath = os.path.join(OUT, "crea_groupe.png")
     bpy.ops.render.render(write_still=True)
     if VIDEO:
+        # Images une par une (on voit l'avancement, et un plantage ne perd pas tout) ;
+        # la vidéo est assemblée ensuite avec ffmpeg.
         scene.render.resolution_x = 960
         scene.render.resolution_y = 540
-        if hasattr(scene.render.image_settings, "media_type"):
-            scene.render.image_settings.media_type = "VIDEO"  # Blender 5
-        scene.render.image_settings.file_format = "FFMPEG"
-        scene.render.ffmpeg.format = "MPEG4"
-        scene.render.ffmpeg.codec = "H264"
-        scene.render.ffmpeg.constant_rate_factor = "HIGH"
-        scene.render.filepath = os.path.join(OUT, "crea_video.mp4")
-        bpy.ops.render.render(animation=True)
-        if hasattr(scene.render.image_settings, "media_type"):
-            scene.render.image_settings.media_type = "IMAGE"
-        scene.render.image_settings.file_format = "PNG"
+        try:
+            scene.eevee.taa_render_samples = 24
+        except Exception:
+            pass
+        frames = os.path.join(OUT, "frames")
+        os.makedirs(frames, exist_ok=True)
+        for f in range(scene.frame_start, scene.frame_end + 1):
+            scene.frame_set(f)
+            scene.render.filepath = os.path.join(frames, f"f_{f:04d}.png")
+            bpy.ops.render.render(write_still=True)
+            print("image", f, flush=True)
     cam.location, cam.rotation_euler, cam.data.lens = saved
 print("Creatures_Communs OK", len(coll.objects), "objets")
