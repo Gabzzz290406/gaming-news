@@ -48,6 +48,16 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [x] Portes qui s'ouvrent seulement pour le joueur qui a payé
 - [x] Décor simple généré (arbres, rochers)
 - [ ] **P1** Vrai décor par zone (ambiance, couleurs, sons, lumière)
+- [ ] **P1** Idée de gabin : la carte est **une grande terre** (un continent) au lieu d'une ligne de zones. Proposition de disposition :
+  - Village central avec les parcelles des joueurs
+  - Prairie Douce et Forêt Lumineuse autour du village (début du jeu)
+  - Lagon Profond sur la côte, Vallée de Braise au pied d'un volcan, Pics Gelés dans les montagnes
+  - Plaines Orageuses sur un plateau, Hautes Brises et Cimes Étoilées sur des îles flottantes au-dessus du continent
+  - Faille Prismatique dans un grand cratère au centre ou au bout du monde (zone finale)
+  - Frontières naturelles entre les zones (rivières, falaises, ponts) au lieu de murs, portes magiques à débloquer
+- [ ] **P1** Chemins et repères visibles de loin (volcan, montagne, îles) pour se repérer
+- [ ] **P2** Carte du monde à l'écran et téléportation vers les zones débloquées
+- [ ] **P2** Terrain Roblox (Terrain) sculpté plutôt que des blocs : relief, eau, herbe
 - [x] Zone océan pour Houlegrand (Lagon Profond)
 - [ ] **P1** Vraie eau dans le Lagon Profond et créatures aquatiques en plus
 - [ ] **P1** Décor propre à chaque zone élémentaire (lave, neige, orage, nuages, cristaux)
