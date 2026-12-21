@@ -18,23 +18,35 @@ def srgb(r, g, b):
     return (c(r), c(g), c(b))
 
 
-def mat(name, rgb, rough=0.85, alpha=1.0):
+def mat(name, rgb, rough=0.85, alpha=1.0, grain=0.0):
+    """Matériau mat ; grain > 0 ajoute de légères taches (pierre usée)."""
     m = bpy.data.materials.new(name)
     m.use_nodes = True
-    b = m.node_tree.nodes["Principled BSDF"]
-    b.inputs["Base Color"].default_value = (*rgb, 1)
+    nodes, links = m.node_tree.nodes, m.node_tree.links
+    b = nodes["Principled BSDF"]
     b.inputs["Roughness"].default_value = rough
     if alpha < 1:
         b.inputs["Alpha"].default_value = alpha
+    if grain > 0:
+        noise = nodes.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value = 1.6
+        noise.inputs["Detail"].default_value = 3
+        ramp = nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (*[v * (1 - grain) for v in rgb], 1)
+        ramp.color_ramp.elements[1].color = (*[min(1, v * (1 + grain)) for v in rgb], 1)
+        links.new(noise.outputs["Fac"], ramp.inputs["Fac"])
+        links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    else:
+        b.inputs["Base Color"].default_value = (*rgb, 1)
     return m
 
 
-STONES = [mat(f"Stone{i}", srgb(*c)) for i, c in enumerate([
+STONES = [mat(f"Stone{i}", srgb(*c), grain=0.12) for i, c in enumerate([
     (150, 150, 196), (140, 140, 188), (158, 156, 204), (132, 134, 180), (146, 146, 192)])]
-GROUT = mat("Grout", srgb(70, 70, 110))
-CLIFF = [mat(f"Cliff{i}", srgb(*c)) for i, c in enumerate([(122, 118, 168), (112, 108, 158), (132, 126, 176)])]
+GROUT = mat("Grout", srgb(52, 50, 88))
+CLIFF = [mat(f"Cliff{i}", srgb(*c), grain=0.1) for i, c in enumerate([(122, 118, 168), (112, 108, 158), (132, 126, 176)])]
 GRASS = [mat(f"Grass{i}", srgb(*c)) for i, c in enumerate([(96, 170, 92), (110, 182, 98), (86, 158, 86)])]
-WATER = mat("Water", srgb(70, 200, 215), rough=0.1, alpha=0.85)
+WATER = mat("Water", srgb(90, 215, 225), rough=0.08, alpha=0.85)
 
 
 def bevel(obj, width=0.05):
@@ -82,7 +94,7 @@ def box(name, size, loc, rot_z=0.0, material=None):
 
 
 # Dalles en cercles concentriques.
-rings = [(0, 3.2, 1), (3.3, 6.4, 10), (6.5, 9.8, 16), (9.9, 13.4, 22), (13.5, 17.2, 28), (17.3, 21.2, 34)]
+rings = [(0, 3.1, 1), (3.4, 6.3, 10), (6.6, 9.7, 16), (10.0, 13.3, 22), (13.6, 17.1, 28), (17.4, 21.1, 34)]
 for ri, (r0, r1, count) in enumerate(rings):
     if count == 1:
         bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=r1, depth=0.4, location=(0, 0, 0.2))
@@ -92,13 +104,15 @@ for ri, (r0, r1, count) in enumerate(rings):
         continue
     offset = random.random()
     for k in range(count):
-        a0 = (k + offset) / count * 2 * math.pi + 0.012
-        a1 = (k + 1 + offset) / count * 2 * math.pi - 0.012
+        gap = 0.16 / ((r0 + r1) / 2)
+        a0 = (k + offset) / count * 2 * math.pi + gap
+        a1 = (k + 1 + offset) / count * 2 * math.pi - gap
         h = 0.4 + random.uniform(-0.05, 0.06)
         o = sector(f"Slab_{ri}_{k}", r0, r1, a0, a1, h)
         o.data.materials.append(random.choice(STONES))
-        bevel(o, 0.07)
-bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=21.4, depth=0.3, location=(0, 0, 0.1))
+        o.rotation_euler = (random.uniform(-0.012, 0.012), random.uniform(-0.012, 0.012), 0)
+        bevel(o, 0.09)
+bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=21.4, depth=0.3, location=(0, 0, 0.05))
 bpy.context.active_object.data.materials.append(GROUT)
 
 # Eau turquoise autour de la place.
@@ -121,30 +135,47 @@ for i in range(14):
         box("Moss", (s * 0.9, s * 0.8, 0.15), (d * math.cos(a), d * math.sin(a), hz / 2 - 0.25), rot,
             random.choice(GRASS))
 
-# Falaises en blocs avec de l'herbe dessus : la map est fermée.
-for i in range(46):
-    a = i / 46 * 2 * math.pi + random.uniform(-0.04, 0.04)
-    d = random.uniform(40, 46)
-    w = random.uniform(5, 9)
-    h = random.uniform(7, 16)
-    x, y = d * math.cos(a), d * math.sin(a)
-    rot = a + random.uniform(-0.3, 0.3)
-    o = box("Cliff", (w, w * random.uniform(0.7, 1.2), h), (x, y, h / 2 - 1), rot, random.choice(CLIFF))
-    bevel(o, 0.12)
-    g = box("CliffGrass", (w * 1.04, w * 1.0, 0.5), (x, y, h - 0.9), rot, random.choice(GRASS))
-    bevel(g, 0.1)
-    if random.random() < 0.6:
-        s = random.uniform(2, 4)
-        o2 = box("CliffBlock", (s, s, s * 1.2), (x * 0.94, y * 0.94, s * 0.6 - 0.5), rot + 0.4, random.choice(CLIFF))
-        bevel(o2, 0.1)
+# Falaises en blocs empilés avec de l'herbe dessus : la map est fermée.
+def cliff_cluster(x, y, base_rot, height):
+    for level in range(random.randint(2, 3)):
+        w = random.uniform(4.5, 8.5) * (1 - level * 0.18)
+        h = height * random.uniform(0.35, 0.55)
+        z = sum([0]) + level * height * 0.42
+        ox, oy = random.uniform(-1.5, 1.5), random.uniform(-1.5, 1.5)
+        rot = base_rot + random.uniform(-0.5, 0.5)
+        o = box("Cliff", (w, w * random.uniform(0.75, 1.2), h), (x + ox, y + oy, z + h / 2 - 1), rot,
+                random.choice(CLIFF))
+        o.rotation_euler.x = random.uniform(-0.06, 0.06)
+        o.rotation_euler.y = random.uniform(-0.06, 0.06)
+        bevel(o, 0.14)
+        g = box("CliffGrass", (w * 1.05, w * 1.0, 0.45), (x + ox, y + oy, z + h - 0.95), rot, random.choice(GRASS))
+        g.rotation_euler.x, g.rotation_euler.y = o.rotation_euler.x, o.rotation_euler.y
+        bevel(g, 0.12)
+
+
+for i in range(40):
+    a = i / 40 * 2 * math.pi + random.uniform(-0.04, 0.04)
+    d = random.uniform(40, 45)
+    cliff_cluster(d * math.cos(a), d * math.sin(a), a, random.uniform(12, 22))
+for i in range(26):
+    a = i / 26 * 2 * math.pi
+    cliff_cluster(52 * math.cos(a), 52 * math.sin(a), a, random.uniform(24, 34))
+# Petits rochers au pied des falaises.
 for i in range(30):
-    a = i / 30 * 2 * math.pi
-    w = random.uniform(9, 13)
-    h = random.uniform(16, 26)
-    o = box("CliffBack", (w, w, h), (52 * math.cos(a), 52 * math.sin(a), h / 2 - 1), a, random.choice(CLIFF))
-    bevel(o, 0.15)
-    box("CliffBackGrass", (w * 1.03, w * 1.03, 0.6), (52 * math.cos(a), 52 * math.sin(a), h - 0.8), a,
-        random.choice(GRASS))
+    a = random.uniform(0, 2 * math.pi)
+    d = random.uniform(36, 39)
+    s_ = random.uniform(1.2, 2.6)
+    o = box("Rock", (s_, s_ * 0.9, s_ * 0.8), (d * math.cos(a), d * math.sin(a), -0.2), random.uniform(0, 3),
+            random.choice(CLIFF))
+    bevel(o, 0.1)
+# Nénuphars.
+LILY = mat("Lily", srgb(110, 190, 100))
+for i in range(30):
+    a = random.uniform(0, 2 * math.pi)
+    d = random.uniform(23, 36)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=random.uniform(0.4, 0.8), depth=0.05,
+                                        location=(d * math.cos(a), d * math.sin(a), -0.55))
+    bpy.context.active_object.data.materials.append(LILY)
 
 # Lumière douce et ciel pastel.
 world = bpy.data.worlds.new("Sky")
@@ -165,6 +196,12 @@ cam.rotation_euler = (Vector((0, 0, -2)) - cam.location).to_track_quat("-Z", "Y"
 cam.data.lens = 26
 scene.camera = cam
 
+try:
+    scene.eevee.use_shadows = True
+    scene.eevee.use_raytracing = True
+    scene.eevee.fast_gi_method = "GLOBAL_ILLUMINATION"
+except Exception:
+    pass
 for engine in ("BLENDER_EEVEE", "BLENDER_EEVEE_NEXT"):
     try:
         scene.render.engine = engine
