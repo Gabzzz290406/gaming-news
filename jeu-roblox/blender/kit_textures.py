@@ -46,8 +46,8 @@ def _mix_out(node):
     return node.outputs[0]
 
 
-def studs_material(name, color, tile=1.0, rough=0.55, variation=0.06):
-    """color : (r, g, b) 0-255. tile : taille d'un carreau en mètres."""
+def studs_material(name, color, tile=1.0, rough=0.55, variation=0.06, linear=False):
+    """color : (r, g, b) 0-255, ou couleur linéaire (r, g, b, a) si linear=True. tile : taille d'un carreau en mètres."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
     m.use_nodes = True
     N, L = m.node_tree.nodes, m.node_tree.links
@@ -78,7 +78,7 @@ def studs_material(name, color, tile=1.0, rough=0.55, variation=0.06):
     var.data_type = "RGBA"
     var.blend_type = "OVERLAY"
     _sock(var, "Factor", "VALUE").default_value = variation
-    _sock(var, "A", "RGBA").default_value = srgb(*color)
+    _sock(var, "A", "RGBA").default_value = tuple(color) if linear else srgb(*color)
     L.new(vor.outputs["Color"], _sock(var, "B", "RGBA"))
 
     # Image posée par-dessus la couleur selon sa transparence.

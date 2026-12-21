@@ -164,6 +164,20 @@ def water_mat():
     return m
 
 
+# Texture « studs » du kit (choix de gabin) : les matériaux mouchetés deviennent
+# des carreaux studs de la même couleur. MODULE_STUDS = False pour revenir aux points.
+if globals().get("MODULE_STUDS", True):
+    _here = os.path.dirname(os.path.abspath(globals().get("__file__", "")))
+    if not os.path.exists(os.path.join(_here, "kit_textures.py")):
+        _here = r"C:\Users\gabin\Documents\gaming-news\jeu-roblox\blender"
+    _kit_path = os.path.join(_here, "kit_textures.py")
+    _kit = {"__file__": _kit_path, "__name__": "kit_textures"}
+    exec(open(_kit_path, encoding="utf-8").read(), _kit)
+
+    def speckled(name, base, dark, light, dots=3.2, dot_size=0.2, var=0.08, rough=0.8):  # noqa: F811
+        return _kit["studs_material"](name + "_Studs", base, tile=1.0, rough=min(rough, 0.6), linear=True)
+
+
 # Couleurs vives, proches de la référence.
 SLAB_IN = speckled("M_Dalle_Sombre", srgb(84, 80, 150), srgb(50, 46, 104), srgb(136, 132, 206))
 SLAB_OUT = speckled("M_Dalle_Claire", srgb(150, 144, 232), srgb(100, 94, 186), srgb(212, 208, 255))
