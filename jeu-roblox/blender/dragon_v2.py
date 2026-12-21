@@ -297,10 +297,10 @@ for side in (-1, 1):
 
 # Yeux en amande lumineux + pupille fendue + sourcils sombres (regard fâché).
 for side in (-1, 1):
-    ellipsoid("Oeil", (side * 0.4, -2.12, 5.98), (0.1, 0.2, 0.11), EYE, body_e, rot=(0.15, 0, side * 0.4))
-    ellipsoid("Pupille", (side * 0.47, -2.13, 5.98), (0.03, 0.07, 0.09), PUPIL, body_e, rot=(0.15, 0, side * 0.4))
+    ellipsoid("Oeil", (side * 0.5, -2.15, 5.88), (0.08, 0.2, 0.11), EYE, body_e, rot=(0.15, side * -0.5, side * 0.35))
+    ellipsoid("Pupille", (side * 0.56, -2.17, 5.86), (0.03, 0.06, 0.09), PUPIL, body_e, rot=(0.15, side * -0.5, side * 0.35))
     # Sourcil épais penché vers le museau : regard fâché.
-    ellipsoid("Sourcil", (side * 0.34, -2.12, 6.15), (0.11, 0.3, 0.07), DARK, body_e, rot=(-0.35, side * 0.35, side * 0.4))
+    ellipsoid("Sourcil", (side * 0.43, -2.15, 6.04), (0.09, 0.28, 0.06), DARK, body_e, rot=(-0.35, side * 0.35, side * 0.4))
     ellipsoid("Narine", (side * 0.14, -3.38, 5.7), (0.06, 0.05, 0.04), DARK, body_e)
 
 # Cornes dorées qui partent en arrière + petites cornes de joue.
