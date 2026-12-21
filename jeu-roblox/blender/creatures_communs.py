@@ -642,12 +642,16 @@ if OUT:
     if VIDEO:
         scene.render.resolution_x = 960
         scene.render.resolution_y = 540
+        if hasattr(scene.render.image_settings, "media_type"):
+            scene.render.image_settings.media_type = "VIDEO"  # Blender 5
         scene.render.image_settings.file_format = "FFMPEG"
         scene.render.ffmpeg.format = "MPEG4"
         scene.render.ffmpeg.codec = "H264"
         scene.render.ffmpeg.constant_rate_factor = "HIGH"
         scene.render.filepath = os.path.join(OUT, "crea_video.mp4")
         bpy.ops.render.render(animation=True)
+        if hasattr(scene.render.image_settings, "media_type"):
+            scene.render.image_settings.media_type = "IMAGE"
         scene.render.image_settings.file_format = "PNG"
     cam.location, cam.rotation_euler, cam.data.lens = saved
 print("Creatures_Communs OK", len(coll.objects), "objets")
