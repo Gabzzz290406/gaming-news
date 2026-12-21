@@ -1,0 +1,44 @@
+name: Jeu Roblox
+
+on:
+  push:
+    paths: ["jeu-roblox/**", ".github/workflows/roblox.yml"]
+  pull_request:
+    paths: ["jeu-roblox/**", ".github/workflows/roblox.yml"]
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: jeu-roblox
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Rojo, Selene et StyLua
+        # Versions lues dans rokit.toml, téléchargées avec le jeton GitHub
+        # (Rokit appelle l'API sans jeton et se fait refuser en 403).
+        run: |
+          mkdir -p "$HOME/tools"
+          grep -E '^[a-z]+ = "' rokit.toml | while read -r name _ spec; do
+            spec=${spec//\"/}
+            repo=${spec%@*}
+            version=${spec#*@}
+            case "$name" in
+              rojo) pattern="rojo-*-linux-x86_64.zip" ;;
+              selene) pattern="selene-[0-9]*-linux.zip" ;;
+              stylua) pattern="stylua-linux-x86_64.zip" ;;
+            esac
+            gh release download "v$version" --repo "$repo" --pattern "$pattern" --dir "/tmp/$name" \
+              || gh release download "$version" --repo "$repo" --pattern "$pattern" --dir "/tmp/$name"
+            unzip -o "/tmp/$name"/*.zip -d "$HOME/tools"
+          done
+          chmod +x "$HOME/tools"/*
+          echo "$HOME/tools" >> "$GITHUB_PATH"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Formatage (StyLua)
+        run: stylua --check src
+      - name: Analyse (Selene)
+        run: selene src
+      - name: Construction (Rojo)
+        run: rojo build -o jeu.rbxl

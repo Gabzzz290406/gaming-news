@@ -1,0 +1,42 @@
+name: Graphe du projet (graphify)
+
+# Reconstruit le graphe de jeu-roblox à chaque changement sur main et le
+# commite. Analyse du code seulement : pas d'IA, pas de clé d'API.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "jeu-roblox/**"
+      - "!jeu-roblox/graphify-out/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: graphify
+  cancel-in-progress: false
+
+jobs:
+  graphe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer graphify
+        run: pip install "graphifyy==0.9.132"
+      - name: Mettre à jour le graphe
+        run: graphify update jeu-roblox --force
+      - name: Commiter si le graphe a changé
+        run: |
+          git add jeu-roblox/graphify-out
+          if git diff --cached --quiet; then
+            echo "Graphe déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Met à jour le graphe du projet (graphify)"
+          git push
