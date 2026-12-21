@@ -42,6 +42,21 @@ for o in scene.objects:
 
 
 # ---------------------------------------------------------------- matériaux
+def sock(node, name, kind="RGBA"):
+    """Entrée d'un nœud Mix par nom ET type (le nœud a plusieurs entrées « A » / « B »)."""
+    for i in node.inputs:
+        if i.name == name and i.type == kind and i.enabled:
+            return i
+    return node.inputs[name]
+
+
+def mix_out(node):
+    for o in node.outputs:
+        if o.type == "RGBA" and o.enabled:
+            return o
+    return node.outputs["Result"]
+
+
 def speckled(name, base, dark, light, dots=3.2, dot_size=0.2, var=0.08, rough=0.8):
     """Matériau mat aux couleurs vives avec de petits points clairs et sombres (comme les dalles de la référence)."""
     m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
@@ -68,14 +83,14 @@ def speckled(name, base, dark, light, dots=3.2, dot_size=0.2, var=0.08, rough=0.
     mix_noise = N.new("ShaderNodeMix")
     mix_noise.data_type = "RGBA"
     mix_noise.blend_type = "MULTIPLY"
-    mix_noise.inputs["Factor"].default_value = 0.25
-    L.new(var_ramp.outputs["Color"], mix_noise.inputs["A"])
+    sock(mix_noise, "Factor", "VALUE").default_value = 0.25
+    L.new(var_ramp.outputs["Color"], sock(mix_noise, "A"))
     soft = N.new("ShaderNodeValToRGB")
     soft.color_ramp.elements[0].color = (0.8, 0.8, 0.8, 1)
     soft.color_ramp.elements[1].color = (1.15, 1.15, 1.15, 1)
     L.new(noise.outputs["Fac"], soft.inputs["Fac"])
-    L.new(soft.outputs["Color"], mix_noise.inputs["B"])
-    color = mix_noise.outputs["Result"]
+    L.new(soft.outputs["Color"], sock(mix_noise, "B"))
+    color = mix_out(mix_noise)
     # Petits points : deux Voronoi seuillés (clairs puis sombres).
     for tint, scale, seed_off in ((light, dots, 0.0), (dark, dots * 0.75, 7.3), (light, dots * 2.2, 3.1)):
         vor = N.new("ShaderNodeTexVoronoi")
@@ -100,10 +115,10 @@ def speckled(name, base, dark, light, dots=3.2, dot_size=0.2, var=0.08, rough=0.
         L.new(keep.outputs[0], both.inputs[1])
         mix = N.new("ShaderNodeMix")
         mix.data_type = "RGBA"
-        L.new(both.outputs[0], mix.inputs["Factor"])
-        L.new(color, mix.inputs["A"])
-        mix.inputs["B"].default_value = tint
-        color = mix.outputs["Result"]
+        L.new(both.outputs[0], sock(mix, "Factor", "VALUE"))
+        L.new(color, sock(mix, "A"))
+        sock(mix, "B").default_value = tint
+        color = mix_out(mix)
     L.new(color, bsdf.inputs["Base Color"])
     return m
 
