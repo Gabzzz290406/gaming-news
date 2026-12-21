@@ -131,9 +131,9 @@ def membrane(name, color):
     b = N.new("ShaderNodeBsdfPrincipled")
     b.inputs["Base Color"].default_value = color
     b.inputs["Roughness"].default_value = 0.35
-    b.inputs["Transmission Weight"].default_value = 0.35
+    b.inputs["Transmission Weight"].default_value = 0.15
     b.inputs["Emission Color"].default_value = color
-    b.inputs["Emission Strength"].default_value = 0.4
+    b.inputs["Emission Strength"].default_value = 0.8
     L.new(b.outputs["BSDF"], out.inputs["Surface"])
     return m
 
@@ -258,22 +258,47 @@ def key_wave(obj, path, index, amp, period, phase=0.0, base=0.0, step=3):
     cyclic(obj)
 
 
+META_COUNT = [0]
+
+
+def meta(r, loc, parent, scale=(1, 1, 1)):
+    """Morceau de corps en metaball : tous les morceaux fusionnent en une seule peau lisse
+    (corps, cou, tête et queue sans coutures), même quand ils bougent."""
+    i = META_COUNT[0]
+    META_COUNT[0] += 1
+    name = "DragonPeau" if i == 0 else f"DragonPeau.{i:03d}"
+    mb = bpy.data.metaballs.new(name)
+    mb.resolution = 0.12
+    mb.render_resolution = 0.06
+    mb.threshold = 0.6
+    el = mb.elements.new(type="ELLIPSOID")
+    el.radius = r * 1.35
+    el.size_x, el.size_y, el.size_z = scale
+    o = bpy.data.objects.new(name, mb)
+    coll.objects.link(o)
+    o.parent = parent
+    o.location = loc
+    if i == 0:
+        mb.materials.append(SKIN)
+    return o
+
+
 # ---------------------------------------------------------------- le dragon
 # Repère : l'avant du dragon regarde vers -Y, le haut est +Z.
 root = empty("Dragon")
 body = empty("Dragon_Corps", (0, 0, 0), root)
 
 # Corps : buste rond + ventre clair.
-sphere("Torse", 1.0, (0, 0, 0), SKIN, body, scale=(0.95, 1.45, 0.9), seg=28)
+meta(1.0, (0, 0, 0), body, scale=(0.95, 1.45, 0.9))
 sphere("Ventre", 0.9, (0, -0.15, -0.28), BELLY, body, scale=(0.75, 1.25, 0.65), seg=24)
 
 # Cou + tête.
 neck = empty("Cou", (0, -1.2, 0.45), body, rot=(0.6, 0, 0))
 for i in range(8):
-    sphere("Cou_Segment", 0.46 - i * 0.015, (0, -i * 0.17, i * 0.07), SKIN, neck, seg=18)
+    meta(0.42 - i * 0.012, (0, -i * 0.17, i * 0.07), neck)
 head = empty("Tete", (0, -1.25, 0.55), neck, rot=(-0.6, 0, 0))
-sphere("Crane", 0.55, (0, 0, 0), SKIN, head, scale=(1, 1.1, 0.9), seg=24)
-sphere("Museau", 0.4, (0, -0.55, -0.12), SKIN, head, scale=(0.85, 1.2, 0.7), seg=20)
+meta(0.55, (0, 0, 0), head, scale=(1, 1.1, 0.9))
+meta(0.4, (0, -0.55, -0.12), head, scale=(0.85, 1.2, 0.7))
 for side in (-1, 1):
     sphere("Narine", 0.05, (side * 0.14, -0.98, -0.02), PUPIL, head, seg=8, subsurf=0)
     eye = sphere("Oeil", 0.16, (side * 0.32, -0.32, 0.18), EYE_GLOW, head, scale=(0.8, 1, 1.1), seg=14)
@@ -302,7 +327,7 @@ parent = tail_root
 segments = []
 for i in range(10):
     seg_e = empty(f"Queue_{i}", (0, 0.3 if i else 0, 0), parent)
-    sphere("Queue_Segment", 0.42 * (1 - i * 0.075), (0, 0.15, 0), SKIN, seg_e, scale=(1, 1.4, 0.9), seg=16)
+    meta(0.4 * (1 - i * 0.075), (0, 0.15, 0), seg_e, scale=(1, 1.3, 0.9))
     segments.append(seg_e)
     parent = seg_e
 tip = empty("Queue_Bout", (0, 0.4, 0), parent)
