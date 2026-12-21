@@ -15,12 +15,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Installer Rokit et les outils
+        # Téléchargement authentifié : le script public de Rokit appelle l'API
+        # GitHub sans jeton et se fait parfois refuser (limite de requêtes).
         run: |
-          curl -sSf https://raw.githubusercontent.com/rojo-rbx/rokit/main/scripts/install.sh | bash
+          mkdir -p "$HOME/.rokit/bin"
+          gh release download --repo rojo-rbx/rokit --pattern "rokit-*-linux-x86_64.zip" --dir /tmp/rokit
+          unzip -o /tmp/rokit/*.zip -d "$HOME/.rokit/bin"
+          chmod +x "$HOME/.rokit/bin/rokit"
           echo "$HOME/.rokit/bin" >> "$GITHUB_PATH"
+          "$HOME/.rokit/bin/rokit" self-install
           "$HOME/.rokit/bin/rokit" install --no-trust-check
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Formatage (StyLua)
         run: stylua --check src
       - name: Analyse (Selene)
