@@ -155,8 +155,9 @@ def _roblox_studs(name, color, tile, rough, variation, linear):
     _sock(var, "A", "RGBA").default_value = tuple(color) if linear else srgb(*color)
     L.new(vor.outputs["Color"], _sock(var, "B", "RGBA"))
 
-    studs_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "studs_tile.png"))
-    joints_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "joints.png"))
+    # Lues en « Non-Color » : le gris 128 vaut alors 0,5, le neutre de l'Overlay.
+    studs_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "studs_tile.png"), non_color=True)
+    joints_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "joints.png"), non_color=True)
     normal_img = _box_image(N, L, vec, os.path.join(ROBLOX_TEX, "studs_normal.png"), non_color=True)
 
     over = N.new("ShaderNodeMix")
