@@ -32,49 +32,52 @@ Ces deux vérifications tournent aussi toutes seules sur GitHub à chaque PR.
 Un service a deux fonctions facultatives : `Init()` (préparer, appelé pour tous les services d'abord) puis `Start()` (démarrer). Un contrôleur client a `Start()`. Pour ajouter un système, il suffit de créer un nouveau fichier dans `Services/` ou `Controllers/` : il est chargé tout seul.
 
 ## Comment on joue
-1. Chaque joueur reçoit une **parcelle** avec un **enclos** (6 parcelles par serveur : mets **Max Players à 6** dans Game Settings).
-2. Des **créatures sauvages** se promènent dans les zones, à droite des parcelles. Approche-toi et maintiens **E** pour les capturer. Plus elles sont rares, plus c'est long, et les rares s'enfuient parfois quand tu arrives (elles se calment au bout de quelques secondes).
-3. Une créature capturée va dans ton enclos et rapporte de l'**argent chaque seconde**. Maintiens **F** sur une de tes créatures pour la revendre (30 secondes de son gain).
-4. Le bouton **Améliorations** (à gauche) sert à débloquer la zone suivante, agrandir l'enclos et améliorer le filet (capture plus rapide). On peut aussi débloquer une zone devant sa porte.
+1. Chaque joueur reçoit une **parcelle** avec un **enclos** au **village**, au centre du continent (6 parcelles par serveur : mets **Max Players à 6** dans Game Settings). Le village est une zone sûre.
+2. Des **œufs** apparaissent dans les 9 zones autour du village. Approche-toi et maintiens **E** pour les ramasser. Ils vont dans ton **sac**. Chaque œuf a un poids, alors plus tu en portes, plus tu ralentis.
+3. Chaque zone a son **monstre**, de plus en plus dangereux. S'il t'attrape, tu perds une partie de ton sac et tu retournes au village. Il ne peut entrer ni au village ni dans les **abris** (feux de camp).
+4. Ramène tes œufs à ta parcelle : ils sont posés dans l'enclos et **éclosent**. La créature reste une surprise jusque-là. Elle rapporte ensuite de l'**argent chaque seconde**. Maintiens **F** sur une créature pour la revendre (30 secondes de son gain).
+5. Le bouton **Améliorations** (à gauche) sert à agrandir l'enclos, prendre un plus grand sac et de meilleures bottes.
 
-| Zone | Prix | Gardien |
-|---|---|---|
-| Prairie Douce | gratuite | |
-| Forêt Lumineuse | 1 500 $ | |
-| Lagon Profond | 12 000 $ | Houlegrand (Mer) |
-| Vallée de Braise | 60 000 $ | Fournaise (Volcan) |
-| Pics Gelés | 250 000 $ | Givrecorne (Glace) |
-| Plaines Orageuses | 1 M $ | Tonnebouc (Foudre) |
-| Hautes Brises | 4 M $ | Tourbillon (Air) |
-| Cimes Étoilées | 15 M $ | Lumirion (Cieux) |
-| Faille Prismatique | 60 M $ | Iridor (Prisme) |
-
-La liste des créatures de chaque zone est dans `src/shared/Config/Zones.luau`.
-
-| Rareté | Gain | Temps de capture | Chance de fuite |
+| Zone | Où | Monstre | Gardien |
 |---|---|---|---|
-| Commun | 1 $/s | 1 s | jamais |
-| Rare | 6 $/s | 2 s | 30 % |
-| Épique | 30 $/s | 3 s | 50 % |
-| Légendaire | 150 $/s | 4,5 s | 65 % (annoncée au serveur) |
-| Mythique | 800 $/s | 6 s | 80 % (annoncée au serveur) |
-| Gardien | 4 000 $/s | 9 s | 85 % (un par zone, annoncé au serveur) |
+| Prairie Douce | au sud du village | Grignoc (lent) | |
+| Forêt Lumineuse | à l'ouest | Ombrefeuille | |
+| Lagon Profond | sur la côte est | Mâchemarée ×2 | Houlegrand (Mer) |
+| Vallée de Braise | au volcan | Cendragor ×2 | Fournaise (Volcan) |
+| Pics Gelés | dans les montagnes | Givrecroc ×2 | Givrecorne (Glace) |
+| Plaines Orageuses | sur un plateau | Foudrogue ×2 | Tonnebouc (Foudre) |
+| Hautes Brises | sur une île volante | Rafaleur ×2 | Tourbillon (Air) |
+| Cimes Étoilées | sur une île volante, plus haute | Nébulos ×2 | Lumirion (Cieux) |
+| Faille Prismatique | dans un cratère | Fractaal ×3 (le plus rapide) | Iridor (Prisme) |
+
+On rejoint les îles volantes grâce aux courants ascendants posés au sol. La liste des créatures de chaque zone est dans `src/shared/Config/Zones.luau`.
+
+| Rareté | Gain | Ramasser | Poids | Éclosion |
+|---|---|---|---|---|
+| Commun | 1 $/s | 0,5 s | 1 | 5 s |
+| Rare | 6 $/s | 1 s | 1,5 | 12 s |
+| Épique | 30 $/s | 1,5 s | 2 | 25 s |
+| Légendaire | 150 $/s | 2,5 s | 3 | 45 s (annoncé au serveur) |
+| Mythique | 800 $/s | 3,5 s | 4 | 1 min 30 (annoncé) |
+| Gardien | 4 000 $/s | 5 s | 6 | 3 min (un par zone, annoncé) |
 
 ## Où changer les réglages
 - `src/shared/Config/Creatures.luau` : les créatures (nom, rareté, couleurs, forme, morceaux).
-- `src/shared/Config/Zones.luau` : les zones, leur prix et les créatures qui y vivent.
-- `src/shared/Config/Rarities.luau` : gains, temps de capture, chances d'apparition et de fuite.
-- `src/shared/Config/Economy.luau` : argent de départ, places d'enclos, filets, revente.
+- `src/shared/Config/Zones.luau` : les zones (place, taille, décor), leur monstre et les créatures de leurs œufs.
+- `src/shared/Config/Rarities.luau` : gains, temps pour ramasser, chances d'apparition, poids, temps d'éclosion.
+- `src/shared/Config/Economy.luau` : argent de départ, places d'enclos, sacs, bottes, ralentissement, revente.
 
 ## Systèmes
 | Fichier | Rôle |
 |---|---|
 | `server/Services/DataService` | Sauvegarde (argent, créatures, améliorations), essais répétés, sauvegarde auto |
-| `server/Services/WorldService` | Construit la carte (parcelles, zones, portes, décor) et attribue les parcelles |
-| `server/Services/EnclosureService` | Affiche les créatures de l'enclos, verse l'argent chaque seconde, revente |
-| `server/Services/WildService` | Apparition, promenade, fuite et capture des créatures sauvages |
-| `server/Services/UpgradeService` | Achats : zones, places d'enclos, filets (tout est vérifié par le serveur) |
+| `server/Services/WorldService` | Construit le continent (terrain, village, parcelles, zones, décor, abris, courants ascendants) et attribue les parcelles |
+| `server/Services/EnclosureService` | Affiche les créatures et les œufs de l'enclos, éclosion, argent chaque seconde, revente |
+| `server/Services/EggService` | Œufs dans les zones, ramassage, sac, poids et vitesse, dépôt à la parcelle |
+| `server/Services/MonsterService` | Un monstre par zone : patrouille, poursuite, capture du joueur |
+| `server/Services/UpgradeService` | Achats : places d'enclos, sacs, bottes (tout est vérifié par le serveur) |
 | `shared/CreatureModel` | Fabrique le modèle 3D de chaque créature avec des pièces Roblox |
-| `client/Controllers/HudController` | Argent, gain par seconde, enclos, messages |
+| `client/Controllers/HudController` | Argent, gain par seconde, enclos, sac, zone actuelle, alerte de poursuite, messages |
 | `client/Controllers/ShopController` | Panneau Améliorations |
-| `client/Controllers/WorldController` | Portes traversables, temps de capture selon le filet |
+| `client/Controllers/WorldController` | Cache les invites de revente des autres joueurs |
+| `shared/EggModel` | Modèle des œufs (couleur selon la rareté) |
