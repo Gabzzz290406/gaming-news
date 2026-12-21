@@ -2,6 +2,10 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-21 : Un monstre poursuivant à la place des portes
+- **Décision de gabin** : pas de portes à débloquer. Les zones sont ouvertes, mais un monstre poursuit le joueur, de plus en plus dangereux selon la zone.
+- Proposition notée dans la checklist (section 3) : un monstre par zone, sac de créatures perdu si on se fait attraper, abris, équipement acheté avec l'argent. Rien n'est codé.
+
 ## 2026-12-21 : Idées des meilleurs jeux de farm
 - gabin m'a demandé de relever les bonnes idées des jeux de farm les plus joués. Sources : analyses de Grow a Garden, Bee Swarm Simulator, Pet Simulator 99 et Adopt Me.
 - Ajoutées dans la section 15 de la checklist (progression, collection, météo, social, confort, monétisation). Rien n'est codé.

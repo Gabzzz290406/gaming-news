@@ -45,7 +45,16 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 
 ## 3. Monde et zones
 - [x] 9 zones à débloquer dans l'ordre : Prairie Douce, Forêt Lumineuse, Lagon Profond (mer), Vallée de Braise (volcan), Pics Gelés (glace), Plaines Orageuses (foudre), Hautes Brises (air), Cimes Étoilées (cieux), Faille Prismatique (prisme)
-- [x] Portes qui s'ouvrent seulement pour le joueur qui a payé
+- [x] ~~Portes qui s'ouvrent seulement pour le joueur qui a payé~~ (remplacé : voir le monstre poursuivant ci-dessous)
+- [ ] **P1** **Décision de gabin** : plus de portes à débloquer. Toutes les zones sont ouvertes, mais **un monstre nous poursuit**, de plus en plus dangereux selon la zone. Proposition de fonctionnement :
+  - Un monstre par zone (créature originale, à dessiner dans Blender plus tard), qui rôde, repère le joueur et le poursuit
+  - Plus la zone est loin, plus il est rapide, voit de loin, est nombreux et reste longtemps en chasse
+  - Les créatures capturées vont dans un **sac** ; elles ne sont en sécurité qu'une fois ramenées à l'enclos
+  - Si le monstre t'attrape : retour au village et tu perds tout ou partie du sac (risque contre récompense)
+  - Zones sûres : le village et des abris (feux de camp, huttes) où le monstre ne rentre pas
+  - L'argent sert à s'équiper pour survivre plus loin : bottes de vitesse, répulsif, lanterne, bouclier, sac plus grand, filet plus rapide
+  - Le monstre réagit au bruit ou à la lumière (s'accroupir, se cacher dans les buissons)
+  - Remplace les portes dans le code actuel (WorldService, UpgradeService, WorldController)
 - [x] Décor simple généré (arbres, rochers)
 - [ ] **P1** Vrai décor par zone (ambiance, couleurs, sons, lumière)
 - [ ] **P1** Idée de gabin : la carte est **une grande terre** (un continent) au lieu d'une ligne de zones. Proposition de disposition :
@@ -54,7 +63,7 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
   - Lagon Profond sur la côte, Vallée de Braise au pied d'un volcan, Pics Gelés dans les montagnes
   - Plaines Orageuses sur un plateau, Hautes Brises et Cimes Étoilées sur des îles flottantes au-dessus du continent
   - Faille Prismatique dans un grand cratère au centre ou au bout du monde (zone finale)
-  - Frontières naturelles entre les zones (rivières, falaises, ponts) au lieu de murs, portes magiques à débloquer
+  - Frontières naturelles entre les zones (rivières, falaises, ponts) au lieu de murs ; pas de portes, c'est le monstre qui rend chaque zone dangereuse
 - [ ] **P1** Chemins et repères visibles de loin (volcan, montagne, îles) pour se repérer
 - [ ] **P2** Carte du monde à l'écran et téléportation vers les zones débloquées
 - [ ] **P2** Terrain Roblox (Terrain) sculpté plutôt que des blocs : relief, eau, herbe

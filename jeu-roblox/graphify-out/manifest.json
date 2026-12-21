@@ -120,15 +120,15 @@
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797855127.2217493,
-    "seen": 1797855127.8642883,
-    "ast_hash": "a43a788d652ef4ecf941c3c5abe8226b",
+    "mtime": 1797859029.9321246,
+    "seen": 1797859032.1758568,
+    "ast_hash": "2967076c73a24a9cf237ae05b1a8e801",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797855207.2064395,
-    "seen": 1797855207.837164,
-    "ast_hash": "9a57a6714af854979534c7832c0ded33",
+    "mtime": 1797859029.9317496,
+    "seen": 1797859032.175855,
+    "ast_hash": "c26d2cf122a9f4b7feae1752c9ad7e39",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
