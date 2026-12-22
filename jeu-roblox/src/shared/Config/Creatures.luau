@@ -6,7 +6,8 @@
 -- Size : taille du corps en studs
 -- Features : morceaux ajoutés sur le corps (voir CreatureModel.luau)
 --   Ears, Horns, Antlers, Leaves, Petals, Wings, Tail, Mane, Fins, Legs, Crystals, Antennae,
---   OceanGiant (silhouette complète de géant des mers), Crest, Spots
+--   OceanGiant (silhouette complète de géant des mers), Crest, Spots,
+--   ou une silhouette complète de ZoneCreatureModels.luau (PearlTurtle, LavaBeetle, SnowOwl...)
 -- Float : la créature flotte au-dessus du sol
 -- IncomeFactor : multiplie le gain de base de sa rareté
 
@@ -147,6 +148,68 @@ local Creatures: { [string]: Creature } = {
 		Features = { "Wings", "Antennae", "Tail" },
 		Float = true,
 		Glow = true,
+	},
+	-- Créatures propres à une zone élémentaire.
+	["Perlouche"] = {
+		Rarity = "Rare",
+		Description = "Un bébé tortue qui promène une perle sur sa carapace.",
+		Shape = "Long",
+		Size = 2.8,
+		Body = Color3.fromRGB(60, 165, 160),
+		Accent = Color3.fromRGB(250, 235, 245),
+		Features = { "PearlTurtle" },
+		CustomEyes = true,
+		IncomeFactor = 1.2,
+	},
+	["Scorillon"] = {
+		Rarity = "Rare",
+		Description = "Un petit scarabée de lave refroidie, encore chaud à l'intérieur.",
+		Shape = "Long",
+		Size = 2.8,
+		Body = Color3.fromRGB(58, 48, 54),
+		Accent = Color3.fromRGB(255, 115, 35),
+		Features = { "LavaBeetle" },
+		CustomEyes = true,
+		Lift = 0.16,
+		Glow = true,
+		IncomeFactor = 1.25,
+	},
+	["Flocouette"] = {
+		Rarity = "Rare",
+		Description = "Une chouette toute ronde, faite de neige fraîche.",
+		Shape = "Ball",
+		Size = 2.7,
+		Body = Color3.fromRGB(238, 245, 253),
+		Accent = Color3.fromRGB(120, 200, 255),
+		Features = { "SnowOwl" },
+		CustomEyes = true,
+		Lift = 0.08,
+		IncomeFactor = 1.25,
+	},
+	["Voltaupe"] = {
+		Rarity = "Épique",
+		Description = "Une taupe qui creuse avec des griffes chargées d'électricité.",
+		Shape = "Long",
+		Size = 3.4,
+		Body = Color3.fromRGB(100, 90, 135),
+		Accent = Color3.fromRGB(255, 230, 70),
+		Features = { "StormMole" },
+		CustomEyes = true,
+		Lift = 0.04,
+		Glow = true,
+		IncomeFactor = 1.1,
+	},
+	["Plumousse"] = {
+		Rarity = "Épique",
+		Description = "Un petit nuage à plumes qui se laisse porter par le vent.",
+		Shape = "Ball",
+		Size = 2.8,
+		Body = Color3.fromRGB(246, 249, 255),
+		Accent = Color3.fromRGB(130, 205, 245),
+		Features = { "FeatherCloud" },
+		CustomEyes = true,
+		Float = true,
+		IncomeFactor = 1.1,
 	},
 	-- Gardiens : un par zone élémentaire (idée de gabin).
 	["Houlegrand"] = {

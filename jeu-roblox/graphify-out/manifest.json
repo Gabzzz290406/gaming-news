@@ -1,212 +1,224 @@
 {
   "default.project.json": {
-    "mtime": 1797801122.4828198,
-    "seen": 1797846164.9761353,
+    "mtime": 1797923629.072047,
+    "seen": 1797923831.5492125,
     "ast_hash": "6086df91a98ed802e46fa2baab5239da",
     "semantic_hash": ""
   },
   "src/client/Controllers/HudController.luau": {
-    "mtime": 1797869901.3374414,
-    "seen": 1797871712.3021586,
+    "mtime": 1797923629.0781605,
+    "seen": 1797923831.5492125,
     "ast_hash": "918d12614ed4e6bf3a91ae1f73220643",
     "semantic_hash": ""
   },
   "src/client/Controllers/ShopController.luau": {
-    "mtime": 1797869903.3669221,
-    "seen": 1797871712.3021605,
+    "mtime": 1797923629.0781605,
+    "seen": 1797923831.5492125,
     "ast_hash": "e6575398804b5ad49a2c73141609383a",
     "semantic_hash": ""
   },
   "src/client/Controllers/WorldController.luau": {
-    "mtime": 1797869901.3257847,
-    "seen": 1797871712.3021615,
+    "mtime": 1797923629.0781605,
+    "seen": 1797923831.5492125,
     "ast_hash": "e455b6da684553d365504aa76e383dac",
     "semantic_hash": ""
   },
   "src/client/init.client.luau": {
-    "mtime": 1797801122.4962611,
-    "seen": 1797846164.9761446,
+    "mtime": 1797923629.0791607,
+    "seen": 1797923831.5492125,
     "ast_hash": "779714f96d37ef7d2419dadbfbc3fea4",
     "semantic_hash": ""
   },
   "src/server/Services/DataService.luau": {
-    "mtime": 1797869779.5194623,
-    "seen": 1797871712.3021646,
+    "mtime": 1797923629.0791607,
+    "seen": 1797923831.5492125,
     "ast_hash": "a2317d3124572332888eb4a5a7031115",
     "semantic_hash": ""
   },
   "src/server/Services/EnclosureService.luau": {
-    "mtime": 1797869818.0123208,
-    "seen": 1797871712.3021672,
+    "mtime": 1797923629.0791607,
+    "seen": 1797923831.5492125,
     "ast_hash": "9f40f83bf4a54f5bbdd08b4604acd300",
     "semantic_hash": ""
   },
   "src/server/Services/UpgradeService.luau": {
-    "mtime": 1797869789.2862296,
-    "seen": 1797871712.302169,
+    "mtime": 1797923629.0801804,
+    "seen": 1797923831.5492125,
     "ast_hash": "ab77344078d073ffffa853abef25ae62",
     "semantic_hash": ""
   },
   "src/server/Services/WorldService.luau": {
-    "mtime": 1797871331.2188554,
-    "seen": 1797871712.30217,
+    "mtime": 1797923629.0801804,
+    "seen": 1797923831.5492125,
     "ast_hash": "b74822b14d7f6d28724e10b075f05794",
     "semantic_hash": ""
   },
   "src/server/init.server.luau": {
-    "mtime": 1797801122.4951959,
-    "seen": 1797846164.97615,
+    "mtime": 1797923629.0814104,
+    "seen": 1797923831.5492125,
     "ast_hash": "b9c22e435727d663332d9712c534daa9",
     "semantic_hash": ""
   },
   "src/shared/Attributes.luau": {
-    "mtime": 1797802864.6330152,
-    "seen": 1797846164.976151,
+    "mtime": 1797923629.0814104,
+    "seen": 1797923831.5492125,
     "ast_hash": "0e8042fa222301d424f722b82cc49683",
     "semantic_hash": ""
   },
   "src/shared/Config/Creatures.luau": {
-    "mtime": 1797848270.8342867,
-    "seen": 1797848312.2642927,
-    "ast_hash": "807859cb871f5d4ec11064fd57bd7f5c",
+    "mtime": 1797923739.3469305,
+    "seen": 1797923831.5492125,
+    "ast_hash": "8df480675b66bb885d77ece96f6e353a",
     "semantic_hash": ""
   },
   "src/shared/Config/Economy.luau": {
-    "mtime": 1797869456.416703,
-    "seen": 1797871712.3021758,
+    "mtime": 1797923629.0814104,
+    "seen": 1797923831.5492125,
     "ast_hash": "1c03514467186327ff51a8ed8f6e87fa",
     "semantic_hash": ""
   },
   "src/shared/Config/Rarities.luau": {
-    "mtime": 1797869424.1173093,
-    "seen": 1797871712.3021765,
+    "mtime": 1797923629.0824149,
+    "seen": 1797923831.5492125,
     "ast_hash": "a279b23bc4ff17aed7f2b8868aad9a2a",
     "semantic_hash": ""
   },
   "src/shared/Config/Zones.luau": {
-    "mtime": 1797871001.5655208,
-    "seen": 1797871712.3021774,
-    "ast_hash": "e8fce8fb32a35faa57f1afd9fee7a8c6",
+    "mtime": 1797923739.348295,
+    "seen": 1797923831.5492125,
+    "ast_hash": "50f28cba6b140ef4a3c5a71da08e1021",
     "semantic_hash": ""
   },
   "src/shared/Config/init.luau": {
-    "mtime": 1797869456.4293451,
-    "seen": 1797871712.3021786,
+    "mtime": 1797923629.0824149,
+    "seen": 1797923831.5492125,
     "ast_hash": "4f31ed5d78e5725204638bb1c978c0ce",
     "semantic_hash": ""
   },
   "src/shared/CreatureModel.luau": {
-    "mtime": 1797848171.8012967,
-    "seen": 1797848312.2642975,
-    "ast_hash": "752542ae7e50892c5c952b5305eed036",
+    "mtime": 1797923739.3469305,
+    "seen": 1797923831.5492125,
+    "ast_hash": "6ec2a095bc2cf32167d914e18a8b2455",
     "semantic_hash": ""
   },
   "src/shared/Remotes.luau": {
-    "mtime": 1797801122.494157,
-    "seen": 1797846164.9761574,
+    "mtime": 1797923629.0839207,
+    "seen": 1797923831.5492125,
     "ast_hash": "96aaa8d8b2a450118eaceda8db6d0de9",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797870406.811584,
-    "seen": 1797871712.3021834,
+    "mtime": 1797923629.0596602,
+    "seen": 1797923831.5492125,
     "ast_hash": "020beeb80311a434cfb609fb33b8b7d5",
     "semantic_hash": ""
   },
   "docs/JOURNAL.md": {
-    "mtime": 1797887073.8868728,
-    "seen": 1797887074.7992795,
-    "ast_hash": "f9769eae4c4bb8e78d360a77af3b0b5b",
+    "mtime": 1797935547.6432319,
+    "seen": 1797935548.6109574,
+    "ast_hash": "b9377ff41729a0438d7c84c346231140",
     "semantic_hash": ""
   },
   "docs/CHECKLIST.md": {
-    "mtime": 1797887073.8877306,
-    "seen": 1797887074.7992783,
-    "ast_hash": "e18eedf6f3c728380a29c9c3e6cdcc7d",
+    "mtime": 1797935547.6432319,
+    "seen": 1797935548.6109574,
+    "ast_hash": "4d4d22b17650a4a538e8d920860774aa",
     "semantic_hash": ""
   },
   "src/shared/GuardianModels.luau": {
-    "mtime": 1797848282.7874074,
-    "seen": 1797848312.2642984,
+    "mtime": 1797923629.0839207,
+    "seen": 1797923831.5492125,
     "ast_hash": "787446c66359ba799269f150bfa3141f",
     "semantic_hash": ""
   },
   "blender/style_test.py": {
-    "mtime": 1797870850.3753142,
-    "seen": 1797871712.302149,
+    "mtime": 1797923629.072047,
+    "seen": 1797923831.5492125,
     "ast_hash": "c3235c0ad4eea9e00100ec95fad767ef",
     "semantic_hash": ""
   },
   "src/server/Services/EggService.luau": {
-    "mtime": 1797870042.533397,
-    "seen": 1797871712.3021657,
+    "mtime": 1797923629.0791607,
+    "seen": 1797923831.5492125,
     "ast_hash": "47b1d7972f326a14a680508644af307c",
     "semantic_hash": ""
   },
   "src/server/Services/MonsterService.luau": {
-    "mtime": 1797869903.3429222,
-    "seen": 1797871712.3021681,
+    "mtime": 1797923629.0801804,
+    "seen": 1797923831.5492125,
     "ast_hash": "509cc41cae20d97362901a21bc8ce429",
     "semantic_hash": ""
   },
   "src/server/World/StyleKit.luau": {
-    "mtime": 1797880216.1730697,
-    "seen": 1797880230.0231612,
+    "mtime": 1797923629.0801804,
+    "seen": 1797923831.5492125,
     "ast_hash": "5fff507db203d7aad873aa7eeb52f5e9",
     "semantic_hash": ""
   },
   "src/shared/EggModel.luau": {
-    "mtime": 1797869903.322922,
-    "seen": 1797871712.3021805,
+    "mtime": 1797923629.0834115,
+    "seen": 1797923831.5492125,
     "ast_hash": "56c6e3546a44325588e7dfbfc4b30b36",
     "semantic_hash": ""
   },
   "blender/module_lagon.py": {
-    "mtime": 1797881274.5064352,
-    "seen": 1797881339.7812212,
+    "mtime": 1797923629.072047,
+    "seen": 1797923831.5492125,
     "ast_hash": "3b837fc87ab6658ae46bf16a12db952b",
     "semantic_hash": ""
   },
   "blender/creatures_communs.py": {
-    "mtime": 1797874256.3694646,
-    "seen": 1797875190.3581893,
+    "mtime": 1797923629.070037,
+    "seen": 1797923831.5492125,
     "ast_hash": "0ac8aaaefa1128fa51c23e8abe8e022d",
     "semantic_hash": ""
   },
   "blender/dragon_eclair.py": {
-    "mtime": 1797875174.1538298,
-    "seen": 1797875190.3581939,
+    "mtime": 1797923629.070037,
+    "seen": 1797923831.5492125,
     "ast_hash": "6938d14736718898e7f2b66ee49dd2c3",
     "semantic_hash": ""
   },
   "blender/dragon_lunaire.py": {
-    "mtime": 1797882314.7434802,
-    "seen": 1797882330.4832258,
+    "mtime": 1797923629.0710418,
+    "seen": 1797923831.5492125,
     "ast_hash": "8b4fb812cd3801d5fdbd1b1557d4c49d",
     "semantic_hash": ""
   },
   "blender/kit_textures.py": {
-    "mtime": 1797886899.2224133,
-    "seen": 1797887074.7992458,
+    "mtime": 1797923629.072047,
+    "seen": 1797923831.5492125,
     "ast_hash": "7e4dfb87d79a22c9f61fb685be93d4bf",
     "semantic_hash": ""
   },
   "tools/make_studs_texture.py": {
-    "mtime": 1797880190.451359,
-    "seen": 1797880230.0231767,
+    "mtime": 1797923629.0839207,
+    "seen": 1797923831.5492125,
     "ast_hash": "fde8b8f2a8941944e75e03817c95c107",
     "semantic_hash": ""
   },
   "assets/textures/studs_overlay.png": {
-    "mtime": 1797880190.5719793,
-    "seen": 1797880230.0231817,
+    "mtime": 1797923629.070037,
+    "seen": 1797923831.5492125,
     "ast_hash": "5565f48f90582b94f9c41719f92ba553",
     "semantic_hash": ""
   },
   "blender/dragon_v2.py": {
-    "mtime": 1797883555.3326728,
-    "seen": 1797883691.759559,
+    "mtime": 1797923629.0710418,
+    "seen": 1797923831.5492125,
     "ast_hash": "b9a82a642c8c738a3ea1d8d0d353e61b",
+    "semantic_hash": ""
+  },
+  "src/shared/ZoneCreatureModels.luau": {
+    "mtime": 1797923806.9221997,
+    "seen": 1797923831.5492125,
+    "ast_hash": "67dd85325bdf584d83f50d201f476a83",
+    "semantic_hash": ""
+  },
+  "blender/creatures_zones.py": {
+    "mtime": 1797935534.3522813,
+    "seen": 1797935548.6109574,
+    "ast_hash": "14baae66ee8c06f129c4d3b286d3b22a",
     "semantic_hash": ""
   }
 }

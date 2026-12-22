@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Config = require(ReplicatedStorage.Shared.Config)
 local GuardianModels = require(ReplicatedStorage.Shared.GuardianModels)
+local ZoneCreatureModels = require(ReplicatedStorage.Shared.ZoneCreatureModels)
 
 local CreatureModel = {}
 
@@ -478,6 +479,7 @@ builders.Spots = function(model: Model, body: BasePart, def: any, s: Vector3)
 end
 
 GuardianModels.register(builders, { newPart = newPart, at = at })
+ZoneCreatureModels.register(builders, { newPart = newPart, at = at, addEyes = addEyes })
 
 local function bodySize(def: Config.Creature): Vector3
 	local size: number = def.Size

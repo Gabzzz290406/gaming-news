@@ -2,6 +2,18 @@
 
 Tout ce qui a été décidé et livré, du plus récent au plus ancien. À compléter à chaque PR : ce fichier est lu par graphify et sert de mémoire au projet.
 
+## 2026-12-22 : Les 5 créatures de zone dans Blender, en textures Roblox (pas encore rendu)
+- **Demande de gabin** : utiliser directement les textures de Roblox Studio dans Blender, sur son PC de bureau.
+- `blender/creatures_zones.py` (collection `Creatures_Zones`) : lit les formes et couleurs dans `ZoneCreatureModels.luau`, donc Blender suit le jeu sans rien recopier. Plots de 0,3 (comme le dragon) sur les grandes pièces ; yeux, griffes, perle et lumières restent lisses. S'arrête avec un message si `.studio/roblox_textures/` manque, au lieu de prendre le dessin maison.
+- Écrit sur un PC sans Blender : formes, positions et couleurs contrôlées, mais le script n'a jamais tourné dans Blender. À lancer sur le PC de bureau.
+
+## 2026-12-22 : Cinq créatures de zone (à tester dans Studio)
+- **Feu vert de gabin** pour un premier lot de 5 créatures originales, une par zone élémentaire. Noms provisoires.
+- **Perlouche** (Rare, Lagon) : bébé tortue avec une perle. **Scorillon** (Rare, Volcan) : scarabée de lave refroidie. **Flocouette** (Rare, Glace) : chouette de neige. **Voltaupe** (Épique, Foudre) : taupe aux griffes électriques. **Plumousse** (Épique, Air) : nuage à plumes qui flotte.
+- Silhouettes dans `src/shared/ZoneCreatureModels.luau` (20 à 30 pièces chacune), sur le même principe que les gardiens. Ajoutées aux œufs de leur zone.
+- Comme elles partagent les tirages de la zone, les autres créatures y sortent un peu moins souvent. Le plus visible : Tourbillon passe d'environ 2,6 % à 1,6 % des œufs des Hautes Brises.
+- Codé sur un PC sans Studio, Rojo, StyLua ni Selene : géométrie vérifiée par un aperçu 3D, pas encore essayée en jeu.
+
 ## 2026-12-21 : Vraies textures de Roblox Studio dans Blender (demande de gabin)
 - **Demande de gabin** : se baser sur les textures de base de Roblox Studio et les adapter à Blender.
 - Copiées depuis l'installation de Studio sur son PC vers `.studio/roblox_textures/` (hors GitHub, ce sont des fichiers de Roblox) : `studs.dds` (planche des surfaces : studs, inlets, soudures) et le matériau Plastic (couleur, relief). `.studio/convert_roblox_tex.py` en tire `studs_tile.png` (2 x 2 plots), `studs_normal.png` (relief, recalculé depuis le format compressé de Roblox) et `joints.png` (nos lignes de joint).

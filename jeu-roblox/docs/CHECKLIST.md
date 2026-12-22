@@ -18,7 +18,11 @@ Priorité : **P1** avant la première sortie publique, **P2** juste après, **P3
 - [ ] **P3** Créatures qui évoluent avec le temps (bébé → adulte → forme ultime)
 
 ## 2. Créatures
-- [x] 19 créatures originales, 6 raretés (Commun → Mythique, plus Gardien)
+- [x] 24 créatures originales, 6 raretés (Commun → Mythique, plus Gardien)
+- [x] Lot 1 des créatures de zone (feu vert de gabin, 2026-12-22) : Perlouche (Lagon), Scorillon (Volcan), Flocouette (Glace), Voltaupe (Foudre), Plumousse (Air), en pièces Roblox
+- [ ] **P1** Lot 1 : tester dans Studio et valider noms et looks (gabin)
+- [ ] Idée Claude : même chose pour les Cimes Étoilées et la Faille Prismatique, qui n'ont pas encore de petite créature à elles
+- [ ] Idée Claude : que le tirage d'un gardien ait une chance fixe, pour qu'ajouter des créatures à une zone ne le rende pas plus rare
 - [x] Modèles en pièces Roblox, générés par le code
 - [x] Houlegrand v2 (formes lisses)
 - [x] Idée de gabin : un gardien légendaire par zone élémentaire (rareté « Gardien »)
@@ -223,6 +227,8 @@ Mécaniques qui font le succès de Grow a Garden, Bee Swarm Simulator, Pet Simul
     - [x] Dragon v2 « Nocturne » : nouvelle méthode (squelette Skin), massif et détaillé, en studs (à valider ; ensuite : vol, et même méthode pour les autres monstres)
     - [ ] DÉCISION de gabin (2026-12-21) : les monstres auront « un peu » cette texture studs aussi (carreaux plus petits et plus discrets sur les corps arrondis). À appliquer aux 4 communs et aux dragons quand il dit « vas-y »
     - [x] Vraies textures Roblox Studio (studs.dds + relief Plastic) branchées dans le kit Blender (demande de gabin)
+    - [ ] 5 créatures de zone en textures Roblox : script `blender/creatures_zones.py` écrit, à lancer sur le PC de bureau de gabin puis à valider
+    - [ ] Retouches proposées par Claude (à décider) : éclaircir Scorillon, remonter les disques des yeux de Flocouette, ajouter un sourire à Perlouche
     - [ ] Côté Roblox : avec les vrais studs, on peut utiliser directement les surfaces/matériaux Roblox au lieu d'importer notre image (à décider)
     - [ ] Importer studs_overlay.png dans Roblox (gabin, Studio) et coller l'id dans StyleKit.STUDS_TEXTURE ; décider où l'utiliser (falaises, dalles, enclos ?)
   - [ ] Pipeline IA choisi par gabin (2026-12-21) : image concept (FLUX) de notre créature, puis modèle 3D texturé (Hunyuan3D-2.1), puis aura et vol dans Blender. Concepts du dragon lunaire faits ; il faut un jeton Hugging Face gratuit pour la 3D (quota anonyme épuisé). Clé d'essai Rodin de l'addon : vide
